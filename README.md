@@ -10,6 +10,10 @@ Carnet de défis pour travailler l'étude n°3 en la majeur (Andantino), op. 60 
 - **Métronome** avec triolets et paliers à débloquer (♩ = 40 à 72), règle des trois exécutions sans faute.
 - **Sections** notées en étoiles, **séance du jour**, rangs et badges.
 
+## Onglet « Audition valse »
+
+Préparation d'une audition sur une valse (mardi 15 décembre 2026) : compte à rebours, plan de bataille jour par jour avec la dernière partie en priorité, notes d'aisance de 1 à 5 par partie et par jonction, test de filage complet (prêt après trois filages sans arrêt), points de reprise tirés au hasard, métronome 3/4. Accessible aussi par l'adresse `#valse`.
+
 ## Synchronisation
 
 La progression est gardée dans le navigateur, et synchronisée sur Supabase (projet « Music Noel », table `andantino_progress`) grâce à un code de synchronisation saisi sur chaque appareil. La table n'est pas lisible directement : l'accès passe uniquement par les fonctions `andantino_get(p_code)` et `andantino_save(p_code, p_state)`. La clé publiable incluse dans la page est prévue pour un usage côté navigateur.

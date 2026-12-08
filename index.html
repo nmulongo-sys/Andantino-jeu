@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Andantino en jeu</title>
-<meta name="claude:search" content="Carnet de défis ludique pour travailler l'étude n°3 en la majeur (Andantino) de l'op. 60 de Carcassi à la guitare classique. On répond à des échauffements de pré-étude qui débloquent les phrases de l'étude, à des quiz sur les armures et les accords, on rejoue la gamme de la majeur sur un manche interactif, on valide des paliers au métronome intégré et on gagne des points, des rangs et des badges, avec une progression synchronisée entre appareils. Ressemble à un jeu de progression façon tableau de quêtes, aux couleurs d'une table d'harmonie et d'un manche en palissandre.">
+<meta name="claude:search" content="Carnet de défis ludique pour travailler l'étude n°3 en la majeur (Andantino) de l'op. 60 de Carcassi à la guitare classique. On répond à des échauffements de pré-étude qui débloquent les phrases de l'étude, à des quiz sur les armures et les accords, on rejoue la gamme de la majeur sur un manche interactif, on valide des paliers au métronome intégré et on gagne des points, des rangs et des badges, avec une progression synchronisée entre appareils. Un second onglet prépare une audition sur une valse : plan jour par jour, notes d'aisance par partie, filages et points de reprise. Ressemble à un jeu de progression façon tableau de quêtes, aux couleurs d'une table d'harmonie et d'un manche en palissandre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -81,6 +81,21 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .w.m{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
 .w .u{font-size:13px;color:var(--muted)}
 .lock{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{background:transparent;color:var(--pearl);border-color:#6a4a3a}
+.tabs button[aria-selected=true]{background:var(--pearl);color:#3b2219;border-color:var(--pearl)}
+.vhead{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:18px;align-items:start}
+.inp{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.inp.num{width:5em}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.day{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
+.day.today{border:2px solid var(--acc)}
+.day.past{opacity:.7}
+.day h3 span{font:400 13px Inter,sans-serif;color:var(--muted)}
+.day .check{padding:5px 0}
+.spark{display:flex;gap:3px;align-items:flex-end;height:28px}
+.spark i{width:8px;background:var(--acc);border-radius:2px}
+.rl{margin:0;padding-left:1.2em}.rl li{padding:4px 0}.rl button{min-height:32px;padding:2px 8px;margin-left:8px;font-size:13px}
 .beat{display:flex;gap:8px}.beat i{width:26px;height:26px;border-radius:50%;background:var(--line)}.beat i.on{background:var(--acc)}
 @media(max-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}}
@@ -90,6 +105,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 <body>
 <header class="band top"><div class="wrap">
   <div>
+    <div class="tabs" role="tablist"><button role="tab" id="tab-and" aria-selected="true">Étude n°3</button><button role="tab" id="tab-val" aria-selected="false">Audition valse</button></div>
     <h1>Andantino en jeu</h1>
     <p class="sub">Carcassi, op. 60 n°3 en la majeur. Chaque défi réussi rapporte des points ; les paliers de métronome se débloquent comme des niveaux.</p>
   </div>
@@ -100,6 +116,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
     <div class="badges" id="bdg"></div>
   </div>
 </div></header>
+<div id="v-and">
 <nav class="scroll" aria-label="Niveaux">
   <a href="#pre">Pré-étude</a><a href="#armure">1. L'armure</a><a href="#gamme">2. La gamme</a><a href="#accords">3. Les accords</a><a href="#tempo">4. Métronome</a><a href="#sections">5. Sections</a><a href="#seance">Séance du jour</a>
 </nav>
@@ -190,6 +207,54 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 </section>
 
 </div></main>
+</div>
+<div id="v-val" hidden>
+<nav class="scroll" aria-label="Audition"><a href="#v-plan">Plan de bataille</a><a href="#v-eval">Aisance</a><a href="#v-filage">Filages</a><a href="#v-rep">Points de reprise</a><a href="#v-met">Métronome 3/4</a></nav>
+<main class="band"><div class="wrap grid">
+<section class="card wide" id="v-top">
+  <div class="lvl"><h2>Audition : <span id="vt">la valse</span></h2><span class="tag">Mardi 15 décembre 2026</span></div>
+  <div class="vhead">
+    <div><span class="big" id="vj">J-7</span><p class="note" id="vjn"></p></div>
+    <div><span class="big" id="vr">0 %</span><p class="note">Indice de préparation : moyenne des dernières notes d'aisance et filages sans arrêt.</p></div>
+    <div style="display:grid;gap:8px"><label class="note" for="vname">Titre et compositeur de la valse</label><input id="vname" type="text" class="inp" placeholder="ex. Valse en mi mineur, Tárrega"></div>
+  </div>
+</section>
+<section class="card wide" id="v-plan">
+  <div class="lvl"><h2>Plan de bataille, jour par jour</h2><span class="tag">+10 par tâche cochée</span></div>
+  <p>La partie C, moins sûre, passe en premier chaque jour, quand l'attention est fraîche. A et B restent entretenues par un passage par jour. À partir de samedi, on ne construit plus : on filme, on répare, on se repose.</p>
+  <div class="days" id="vdays"></div>
+</section>
+<section class="card" id="v-eval">
+  <div class="lvl"><h2>Aisance par partie</h2><span class="tag">Note du jour, de 1 à 5</span></div>
+  <p class="note">1 = je m'arrête, 2 = je passe avec des accrocs, 3 = propre mais tendu, 4 = propre et détendu, 5 = je peux jouer en pensant à la musique. Objectif : 4 partout le samedi.</p>
+  <table><thead><tr><th>Partie</th><th>Note du jour</th><th>Évolution</th></tr></thead><tbody id="vev"></tbody></table>
+</section>
+<section class="card" id="v-filage">
+  <div class="lvl"><h2>Test de filage complet</h2><span class="tag">+20 par filage noté</span></div>
+  <p>Joue toute la valse une fois, sans t'arrêter quoi qu'il arrive, comme devant le jury. Puis note honnêtement.</p>
+  <div class="row"><label class="note" for="vstop">Arrêts</label><input id="vstop" type="number" min="0" max="20" value="0" class="inp num"><label class="note" for="verr">Accrocs</label><input id="verr" type="number" min="0" max="50" value="0" class="inp num"><label class="note" for="vwhere">Où ?</label><input id="vwhere" type="text" class="inp" placeholder="ex. C, mesure 5" style="flex:1 1 10em"></div>
+  <div class="row"><button class="pri" id="vadd">Enregistrer le filage</button><span class="msg" id="vfm"></span></div>
+  <div class="dots" id="vdots" title="Trois filages de suite sans arrêt"><i></i><i></i><i></i></div>
+  <p class="note">Prêt pour le jury : trois filages de suite sans arrêt.</p>
+  <table class="stack"><thead><tr><th>Date</th><th>Arrêts</th><th>Accrocs</th><th>Où</th></tr></thead><tbody id="vruns"></tbody></table>
+</section>
+<section class="card" id="v-rep">
+  <div class="lvl"><h2>Points de reprise</h2><span class="tag">Ton filet de sécurité</span></div>
+  <p>Un point de reprise est un endroit où tu sais repartir instantanément si tu te perds : début de phrase, retour du thème, basse marquante. Prévois-en au moins deux par partie, surtout dans C, et entraîne-toi à y sauter à froid.</p>
+  <div class="row"><input id="vrin" type="text" class="inp" placeholder="ex. C, mesure 9 : retour de la basse mi" style="flex:1 1 14em"><button id="vradd">Ajouter</button></div>
+  <ul id="vrl" class="rl"></ul>
+  <button id="vrdraw">Tirer un point au hasard</button><span class="msg" id="vrm"></span>
+</section>
+<section class="card" id="v-met">
+  <div class="lvl"><h2>Métronome 3/4</h2><span class="tag">Premier temps marqué</span></div>
+  <p class="note">Travaille C à 70 %, puis 85 %, puis au tempo d'audition. Le jour J, joue au tempo que tu maîtrises, jamais plus vite.</p>
+  <div class="row"><span class="big" id="vbpm">120</span><span>♩ par minute</span></div>
+  <input type="range" id="vsl" min="60" max="200" value="120" aria-label="Tempo de la valse">
+  <div class="row"><button class="pri" id="vmp">Démarrer</button><span class="note">Tempo d'audition :</span><button id="vset">Retenir ce tempo</button><b id="vtar"></b></div>
+  <div class="beat" id="vbt"><i></i><i></i><i></i></div>
+</section>
+</div></main>
+</div>
 <script>
 {
 const KEY='andantino-jeu-v1';
@@ -216,7 +281,7 @@ const BADGES=[
  ['str','Régularité','7 jours de suite',s=>streak(s)>=7],
  ['all','Étude complète','Trois étoiles partout',s=>SECS.every(x=>stars(s.sec[x[0]]||0)===3)]
 ];
-const def=()=>({ts:0,wu:{},xp:0,q1s:0,q1best:0,q3ok:0,scale:0,scaleGuitar:0,pal:[],cur:40,cnt:0,sec:{},days:[],today:{d:'',c:[]},badges:[]});
+const def=()=>({v:null,ts:0,wu:{},xp:0,q1s:0,q1best:0,q3ok:0,scale:0,scaleGuitar:0,pal:[],cur:40,cnt:0,sec:{},days:[],today:{d:'',c:[]},badges:[]});
 let S=def();
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -324,6 +389,52 @@ $('mp').onclick=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioCo
 $('ok').onclick=()=>{if(S.pal.includes(S.cur)&&S.cnt===0){$('m4').textContent='Palier déjà validé : passe au suivant.';$('m4').className='msg ok';return}S.cnt++;
  if(S.cnt>=3){S.cnt=0;if(!S.pal.includes(S.cur)){S.pal.push(S.cur);$('m4').textContent='Palier ♩ = '+S.cur+' validé ! +40';$('m4').className='msg ok';gain(40)}}else{$('m4').textContent=S.cnt+' sur 3, continue.';$('m4').className='msg ok';save()}renderPal()};
 $('ko').onclick=()=>{S.cnt=0;$('m4').textContent='Compteur remis à zéro. Respire et recommence.';$('m4').className='msg ko';save();renderPal()};
+/* ---------- Audition valse ---------- */
+const VD=['2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14','2026-12-15'];
+const VPLAN=[
+ ['Diagnostic',['Filage complet enregistré, sans s\'arrêter','Noter l\'aisance de A, B, C et des jonctions','Entourer sur la partition les 3 passages les plus fragiles de C']],
+ ['C au ralenti',['C phrase par phrase à 60 % du tempo, doigtés vérifiés','Jonction B → C : 2 mesures avant, 2 après, 10 fois','A et B : un passage chacune, au tempo']],
+ ['C par la fin',['C en partant de la dernière phrase, puis les deux dernières, etc.','C entière à 75 %, trois fois sans faute','Un filage complet à 85 %']],
+ ['Souder',['C à 90 %','Jonctions A → B et B → C au tempo','Deux filages complets, le 2e enregistré']],
+ ['Audition blanche',['Changer les cordes aujourd\'hui au plus tard, si nécessaire','Audition blanche : debout, entrée, saluer, jouer une fois sans arrêt, filmé','Écouter la vidéo et noter les 3 endroits à réparer']],
+ ['Réparer',['Travailler seulement les 3 endroits notés hier','Sauter à froid sur chaque point de reprise','Filage mental sans guitare, partition fermée']],
+ ['Veille, léger',['Un filage lent, un filage au tempo, pas plus','Jouer devant quelqu\'un','Ongles limés, affaires prêtes, coucher tôt']],
+ ['Jour J',['Échauffement 15 min : gamme, arpèges, début de chaque partie lentement','Un seul passage calme à 80 %, rien de nouveau','Respiration lente avant d\'entrer ; premier temps posé, tempo choisi, pas plus vite']]
+];
+const VP=[['A','Partie A'],['B','Partie B'],['C','Dernière partie'],['AB','Jonction A → B'],['BC','Jonction B → C'],['T','Valse entière']];
+const vdef=()=>({name:'',plan:{},ev:{},runs:[],rep:[],tar:0,bpm:120});
+function V(){if(!S.v)S.v=vdef();return S.v}
+const WD=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const pd=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+function vReady(){const v=V(),last={};Object.keys(v.ev).sort().forEach(d=>Object.assign(last,v.ev[d]));const n=VP.map(p=>last[p[0]]||0);const ease=n.reduce((a,b)=>a+b,0)/(VP.length*5);let k=0;for(let i=v.runs.length-1;i>=0&&v.runs[i].s===0;i--)k++;return Math.round((ease*0.7+Math.min(k,3)/3*0.3)*100)}
+function renderVal(){const v=V(),t=today();
+ $('vname').value=v.name;$('vt').textContent=v.name||'la valse';
+ const dd=Math.round((pd('2026-12-15')-pd(t))/864e5);$('vj').textContent=dd>0?'J-'+dd:dd===0?'Jour J':'Passée';$('vjn').textContent=dd>0?dd+' jour(s) avant l\'audition, mardi 15 décembre.':dd===0?'C\'est aujourd\'hui : échauffe-toi et fais confiance à ton travail.':'L\'audition est passée.';
+ $('vr').textContent=vReady()+' %';
+ $('vdays').innerHTML=VD.map((d,i)=>{const dt=pd(d),c=v.plan[d]||[];return '<div class="day'+(d===t?' today':d<t?' past':'')+'"><h3>'+esc(VPLAN[i][0])+' <span>'+WD[dt.getDay()]+' '+dt.getDate()+' déc.</span></h3>'+VPLAN[i][1].map((x,j)=>'<label class="check"><input type="checkbox" id="vp-'+i+'-'+j+'" data-d="'+d+'" data-j="'+j+'"'+(c.includes(j)?' checked':'')+'><span>'+esc(x)+'</span></label>').join('')+'</div>'}).join('');
+ const days=Object.keys(v.ev).sort().slice(-8),cur=v.ev[t]||{};
+ $('vev').innerHTML=VP.map(p=>'<tr><td>'+esc(p[1])+'</td><td><select class="inp" id="ve-'+p[0]+'" data-p="'+p[0]+'" aria-label="Aisance '+esc(p[1])+'"><option value="0">–</option>'+[1,2,3,4,5].map(n=>'<option'+(cur[p[0]]===n?' selected':'')+'>'+n+'</option>').join('')+'</select></td><td><div class="spark">'+days.map(d=>{const n=(v.ev[d]||{})[p[0]]||0;return '<i style="height:'+(n*20)+'%" title="'+d+' : '+n+'"></i>'}).join('')+'</div></td></tr>').join('');
+ let k=0;for(let i=v.runs.length-1;i>=0&&v.runs[i].s===0;i--)k++;[...$('vdots').children].forEach((x,i)=>x.classList.toggle('f',i<Math.min(k,3)));
+ $('vruns').innerHTML=v.runs.slice(-8).reverse().map(r=>'<tr><td style="white-space:nowrap">'+esc(r.d)+'</td><td>'+r.s+'</td><td>'+r.e+'</td><td>'+esc(r.w||'')+'</td></tr>').join('')||'<tr><td colspan="4" class="note">Aucun filage noté pour l\'instant.</td></tr>';
+ $('vrl').innerHTML=v.rep.map((r,i)=>'<li>'+esc(r)+'<button data-i="'+i+'" aria-label="Retirer">Retirer</button></li>').join('');
+ $('vbpm').textContent=v.bpm;$('vsl').value=v.bpm;$('vtar').textContent=v.tar?'♩ = '+v.tar:'pas encore fixé';
+}
+$('vname').addEventListener('change',e=>{V().name=e.target.value.trim();save();renderVal()});
+$('vdays').addEventListener('change',e=>{const d=e.target.dataset.d;if(!d)return;const j=+e.target.dataset.j,v=V(),c=v.plan[d]||(v.plan[d]=[]);if(e.target.checked){if(!c.includes(j)){c.push(j);gain(10)}}else{v.plan[d]=c.filter(x=>x!==j);save()}});
+$('vev').addEventListener('change',e=>{const p=e.target.dataset.p;if(!p)return;const v=V(),t=today();(v.ev[t]||(v.ev[t]={}))[p]=+e.target.value;save();renderVal()});
+$('vadd').onclick=()=>{const v=V(),s=Math.max(0,+$('vstop').value||0),er=Math.max(0,+$('verr').value||0);const d=new Date();v.runs.push({d:d.toLocaleDateString('fr-BE',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}),s,e:er,w:$('vwhere').value.trim()});$('vwhere').value='';$('vstop').value=0;$('verr').value=0;$('vfm').textContent=s===0?'Filage sans arrêt, bravo ! +20':'Noté. Travaille l\'endroit indiqué, puis refile. +20';$('vfm').className='msg '+(s===0?'ok':'ko');gain(20);renderVal()};
+$('vradd').onclick=()=>{const x=$('vrin').value.trim();if(!x)return;V().rep.push(x);$('vrin').value='';save();renderVal()};
+$('vrl').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;V().rep.splice(+b.dataset.i,1);save();renderVal()});
+$('vrdraw').onclick=()=>{const r=V().rep;$('vrm').textContent=r.length?' Repars de : '+r[Math.floor(Math.random()*r.length)]:' Ajoute d\'abord des points de reprise.';$('vrm').className='msg'};
+let vrun=false,vT=null,vNext=0,vSub=0;
+$('vsl').oninput=e=>{V().bpm=+e.target.value;$('vbpm').textContent=V().bpm};$('vsl').onchange=()=>save();
+$('vset').onclick=()=>{V().tar=V().bpm;save();renderVal()};
+function vTick(){const dt=60/V().bpm;while(vNext<ac.currentTime+0.12){const b=vSub%3;click(vNext,b===0?2:1);const d=(vNext-ac.currentTime)*1000;setTimeout(()=>[...$('vbt').children].forEach((x,i)=>x.classList.toggle('on',i===b)),Math.max(0,d));vNext+=dt;vSub++}}
+$('vmp').onclick=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}vrun=!vrun;$('vmp').textContent=vrun?'Arrêter':'Démarrer';if(vrun){vNext=ac.currentTime+0.05;vSub=0;vT=setInterval(vTick,25)}else{clearInterval(vT);[...$('vbt').children].forEach(x=>x.classList.remove('on'))}};
+function showTab(val){$('v-and').hidden=val;$('v-val').hidden=!val;$('tab-and').setAttribute('aria-selected',String(!val));$('tab-val').setAttribute('aria-selected',String(val));document.querySelector('h1').textContent=val?'Audition valse':'Andantino en jeu';document.querySelector('.sub').textContent=val?'Plan de bataille jusqu\'à mardi 15 décembre : la dernière partie d\'abord, puis des filages complets notés.':'Carcassi, op. 60 n°3 en la majeur. Chaque défi réussi rapporte des points ; les paliers de métronome se débloquent comme des niveaux.';if(val)renderVal()}
+$('tab-and').onclick=()=>{history.replaceState(null,'','#etude');showTab(false)};
+$('tab-val').onclick=()=>{history.replaceState(null,'','#valse');showTab(true)};
+window.addEventListener('hashchange',()=>showTab(location.hash.startsWith('#v')));
 /* ---------- Pré-étude ---------- */
 function renderWU(){$('wu').innerHTML=WU.map(w=>{const d=S.wu[w[0]]||[],m=d.length>=3,done=d.includes(today());return '<div class="w'+(m?' m':'')+'"><h3>'+esc(w[1])+'</h3><p>'+esc(w[2])+'</p><span class="u">Ouvre : '+esc(w[3])+'</span><span class="u">Réussi '+d.length+' jour(s)'+(m?' · maîtrisé':'')+'</span><button id="wb-'+w[0]+'" data-w="'+w[0]+'"'+(done?' disabled':'')+'>'+(done?'Réussi aujourd\'hui':'3 fois sans faute : valider')+'</button></div>'}).join('')}
 $('wu').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b||b.disabled)return;const k=b.dataset.w;const d=S.wu[k]||(S.wu[k]=[]);if(!d.includes(today()))d.push(today());renderWU();renderSec();gain(20)});
@@ -339,7 +450,7 @@ $('chk').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.target.c
 let armed=false;
 $('rs').onclick=()=>{if(!armed){armed=true;$('rs').textContent='Confirmer la remise à zéro';$('m6').textContent='Clique encore pour tout effacer.';$('m6').className='msg ko';setTimeout(()=>{armed=false;$('rs').textContent='Tout remettre à zéro'},4000);return}
  armed=false;S=def();save();$('rs').textContent='Tout remettre à zéro';$('m6').textContent='Progression effacée.';$('m6').className='msg';boot()};
-function boot(){renderWU();checkBadges();renderTop();renderPal();setBpm(S.cur);renderSec();renderDay();$('s1').textContent=S.q1s;$('r1').textContent=S.q1best;$('g2').textContent=S.scale;newQ1();newQ3();drawNeck()}
+function boot(){if(!S.v)S.v=vdef();renderWU();renderVal();showTab(location.hash==='#valse'||location.hash.startsWith('#v-'));checkBadges();renderTop();renderPal();setBpm(S.cur);renderSec();renderDay();$('s1').textContent=S.q1s;$('r1').textContent=S.q1best;$('g2').textContent=S.scale;newQ1();newQ3();drawNeck()}
 $('cg').onclick=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let c='';const r=new Uint32Array(16);crypto.getRandomValues(r);for(let i=0;i<16;i++)c+=a[r[i]%a.length];$('code').value=c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8,12)+'-'+c.slice(12);syMsg('Code créé : note-le, puis clique Synchroniser.')};
 $('cs').onclick=()=>{const c=$('code').value.trim();if(c.length<12){syMsg('Le code doit faire au moins 12 caractères.',false);return}code=c;try{localStorage.setItem(CK,code)}catch(e){}pull()};
 function start(d){load();if(d&&d.xp!==undefined)S=Object.assign(def(),d);boot();$('code').value=code;pull()}
