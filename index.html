@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Andantino en jeu</title>
-<meta name="claude:search" content="Cahier de travail pour guitare classique, présenté comme une méthode gravée en noir sur blanc. Un onglet détaille l'étude n°3 en la majeur (Andantino) de l'op. 60 de Carcassi : formule de main droite, carte mesure par mesure, exercices préparatoires avec geste, consigne et critère de réussite, gamme sur un manche, métronome à paliers. Un second onglet prépare une audition sur une valse anonyme du XIXe siècle : carte des 48 mesures, travail par passage, plan jour par jour, notes d'aisance, filages. Points, rangs et progression synchronisée entre appareils.">
+<meta name="claude:search" content="Cahier de travail pour guitare classique, présenté comme une méthode gravée en noir sur blanc. Un onglet détaille l'étude n°3 en la majeur (Andantino) de l'op. 60 de Carcassi : formule de main droite, carte mesure par mesure, exercices préparatoires avec geste, consigne et critère de réussite, gamme sur un manche, métronome à paliers. Un second onglet prépare une audition sur une valse anonyme du XIXe siècle : carte des 48 mesures, travail par passage, plan jour par jour, notes d'aisance, filages. Chaque passage est donné en portée et en toutes lettres. Un journal d'efforts note tempo et essais réussis. Points, rangs et progression synchronisée entre appareils.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -102,6 +102,10 @@ select,.inp{font:16px "Source Serif 4",serif;min-height:44px;border-radius:2px;b
 .itin i{position:absolute;bottom:-9px;width:16px;height:16px;border-radius:50%;background:var(--red);transform:translateX(-50%)}
 .itin span{position:absolute;bottom:14px;transform:translateX(-50%);font-size:13.5px;text-align:center;white-space:nowrap;line-height:1.2}
 .itin em{position:absolute;bottom:-26px;transform:translateX(-50%);font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.nt{background:#fff;color:#000;border:1px solid var(--line);min-height:150px}
+.nt svg{display:block}
+.txt{font-size:14.5px;margin:0}
+.txt b{font-weight:600}
 .lock{color:var(--muted);font-size:14px}
 .stars{white-space:nowrap;letter-spacing:2px}
 @media(max-width:900px){.hd,.two,.exs,.days{grid-template-columns:minmax(0,1fr)}}
@@ -124,7 +128,7 @@ select,.inp{font:16px "Source Serif 4",serif;min-height:44px;border-radius:2px;b
 </div></header>
 
 <div id="v-and">
-<nav class="scroll" aria-label="Sommaire de l'étude"><a href="#a-form">La formule</a><a href="#a-carte">Carte des 24 mesures</a><a href="#pre">Exercices préparatoires</a><a href="#gamme">Gamme</a><a href="#tempo">Métronome</a><a href="#sections">Validation</a><a href="#quiz">Questions</a><a href="#seance">Séance</a></nav>
+<nav class="scroll" aria-label="Sommaire de l'étude"><a href="#a-form">La formule</a><a href="#a-carte">Carte des 24 mesures</a><a href="#pre">Exercices préparatoires</a><a href="#gamme">Gamme</a><a href="#tempo">Métronome</a><a href="#sections">Validation</a><a href="#quiz">Questions</a><a href="#seance">Séance</a><a href="#journal">Journal</a></nav>
 <main><div class="wrap">
 
 <section id="a-form">
@@ -160,6 +164,9 @@ select,.inp{font:16px "Source Serif 4",serif;min-height:44px;border-radius:2px;b
   <div class="row"><button id="gv">Voir la gamme</button><button id="gc">Montrer le chemin</button><button id="gd">Défi : cliquer les notes dans l'ordre (+50)</button><span class="msg" id="m2"></span></div>
   <div class="scroll"><div class="fig fret" style="min-width:560px"><svg id="neck" role="img" aria-label="Manche de guitare avec la gamme de la majeur"></svg></div></div>
   <p class="note">La ligne relie les notes dans l'ordre de jeu, du grave vers l'aigu. Chiffres : doigts de la main gauche. Cercles creux : cordes à vide. Gammes réussies au défi : <b id="g2">0</b>.</p>
+  <h3>La gamme écrite (position I)</h3>
+  <div class="scroll"><div class="nt" id="nt-scale"></div></div>
+  <p class="txt" id="tx-scale"></p>
   <h3>Progression de travail</h3>
   <ol class="path">
     <li><b>Une corde à la fois</b>, aller-retour, en nommant chaque note à voix haute. Réussi : aucune hésitation sur un nom.</li>
@@ -236,7 +243,7 @@ select,.inp{font:16px "Source Serif 4",serif;min-height:44px;border-radius:2px;b
 </div>
 
 <div id="v-val" hidden>
-<nav class="scroll" aria-label="Sommaire de l'audition"><a href="#v-top">État</a><a href="#v-form">La formule</a><a href="#v-carte">Carte des 48 mesures</a><a href="#v-pass">Travail par passage</a><a href="#v-plan">Plan jusqu'à mardi</a><a href="#v-eval">Aisance</a><a href="#v-filage">Filages</a><a href="#v-rep">Reprises</a><a href="#v-met">Métronome</a></nav>
+<nav class="scroll" aria-label="Sommaire de l'audition"><a href="#v-top">État</a><a href="#v-form">La formule</a><a href="#v-carte">Carte des 48 mesures</a><a href="#v-pass">Travail par passage</a><a href="#v-plan">Plan jusqu'à mardi</a><a href="#v-eval">Aisance</a><a href="#v-filage">Filages</a><a href="#v-rep">Reprises</a><a href="#v-met">Métronome</a><a href="#journal">Journal</a></nav>
 <main><div class="wrap">
 
 <section id="v-top">
@@ -329,6 +336,21 @@ select,.inp{font:16px "Source Serif 4",serif;min-height:44px;border-radius:2px;b
 </div></main>
 </div>
 
+<div class="wrap" style="padding-bottom:60px"><section id="journal">
+  <h2>Journal d'efforts</h2>
+  <p>Après chaque passage travaillé, note ce que tu as réellement fait : le tempo, le nombre d'essais et combien étaient sans faute. C'est ce journal, synchronisé, qui sert au contrôle : il montre ce qui progresse et ce qui stagne.</p>
+  <div class="row">
+    <select id="jp" aria-label="Passage travaillé" style="flex:1 1 16em"></select>
+    <label class="note" for="jb">Tempo</label><input id="jb" type="number" min="30" max="220" value="120" class="inp num">
+    <label class="note" for="jn">Essais</label><input id="jn" type="number" min="1" max="50" value="5" class="inp num">
+    <label class="note" for="jo">Sans faute</label><input id="jo" type="number" min="0" max="50" value="0" class="inp num">
+    <label class="note" for="jm">Minutes</label><input id="jm" type="number" min="1" max="120" value="5" class="inp num">
+  </div>
+  <div class="row"><input id="jt" type="text" class="inp" placeholder="remarque : ce qui a accroché, ce qui a aidé" style="flex:1 1 16em"><button class="pri" id="ja">Noter (+5)</button><span class="msg" id="jmsg"></span></div>
+  <p class="note" id="jsum"></p>
+  <div class="scroll"><table><thead><tr><th>Date</th><th>Passage</th><th>Tempo</th><th>Sans faute</th><th>Min.</th><th>Remarque</th><th></th></tr></thead><tbody id="jl"></tbody></table></div>
+</section></div>
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
 <script>
 {
 const KEY='andantino-jeu-v1';
@@ -448,7 +470,7 @@ const VPLAN=[
 const VP=[['A','A (m1–16)'],['B','B (m17–32)'],['C1','C, 1re phrase (m33–40)'],['C2','C, 2e phrase (m41–48)'],['C','C entière avec reprise'],['AB','A → B (m15–18)'],['BC','B → C (m31–34)'],['DC','Retour da capo (m47 → m1)'],['T','Valse entière']];
 const VREP=['m1 : début, ré aigu sur basse ré','m9 : retour du thème 1','m17 : thème 2, si sur basse mi (mp)','m25 : thème 2 repris','m33 : trio en do, mi sur basse do (mf)','m37 : fa sur basse ré','m41 : 2e phrase du trio','m45 : cadence finale'];
 const vdef=()=>({name:'Valse, anonyme (XIXe siècle)',plan:{},ev:{},runs:[],rep:VREP.slice(),repInit:true,tar:72,bpm:72,bar:true,pass:{},planV:2});
-const def=()=>({v:null,ts:0,wu:{},xp:0,q1s:0,q1best:0,q3ok:0,scale:0,scaleGuitar:0,pal:[],cur:40,cnt:0,sec:{},days:[],today:{d:'',c:[]},badges:[]});
+const def=()=>({log:[],v:null,ts:0,wu:{},xp:0,q1s:0,q1best:0,q3ok:0,scale:0,scaleGuitar:0,pal:[],cur:40,cnt:0,sec:{},days:[],today:{d:'',c:[]},badges:[]});
 let S=def();
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -488,8 +510,45 @@ mtype($('mtV'),3,[['1er temps',1],['2e temps',1],['3e temps',1]],[
 $('itin').innerHTML=[[10,'ré','m1 · d2'],[12,'mi','m2 · d4'],[7,'si','m3 · d4 glisse'],[3,'sol','m4 · d4 glisse'],[2,'fa♯','m5 · d3']].map(p=>{const x=(p[0]-1)/11*100;return '<i style="left:'+x+'%"></i><span style="left:'+x+'%"><b>'+p[1]+'</b><br>'+p[2]+'</span><em style="left:'+x+'%">case '+p[0]+'</em>'}).join('');
 function mapRows(M,cols){return M.map(r=>r.length===1?'<tr class="ph"><td colspan="'+cols+'">'+esc(r[0])+'</td></tr>':'<tr>'+r.map((c,i)=>'<td'+(i===0?' class="n"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')}
 $('mapA').innerHTML=mapRows(MAPA,5);$('mapV').innerHTML=mapRows(MAPV,6);
-function fiche(w,foot,cls){return '<div class="ex'+(cls||'')+'"><h3>'+esc(w[1])+'</h3><dl><dt>Mesures</dt><dd>'+esc(w[2])+'</dd><dt>But sonore</dt><dd>'+esc(w[3])+'</dd><dt>Geste</dt><dd>'+esc(w[4])+'</dd><dt>Consigne</dt><dd>'+esc(w[5])+'</dd><dt>Réussi quand</dt><dd class="r">'+esc(w[6])+'</dd><dt>Piège</dt><dd>'+esc(w[7])+'</dd></dl><div class="ft">'+foot+'</div></div>'}
-function renderWU(){$('wu').innerHTML=WU.map(w=>{const d=S.wu[w[0]]||[],m=d.length>=3,done=d.includes(today());return fiche(w,'<span class="note">Réussi '+d.length+' jour(s)'+(m?' · acquis':'')+'</span><button id="wb-'+w[0]+'" data-w="'+w[0]+'"'+(done?' disabled':'')+'>'+(done?'Validé aujourd\'hui':'Critère rempli 3 fois : valider')+'</button>',m?' m':'')}).join('')}
+/* ---------- notation : mesure = {n, k (armure), t (mesure), w, v:[[sens de hampe, 'note:durée:doigt:main droite', ...]]} ---------- */
+const dd=(x,d)=>x.split(':').length>1?x:x+':'+d;
+const mV=(n,ch,ba,i1,i2,k)=>({n,k:k||'G',t:'3/4',v:[[1,dd(ch,'hd')],[-1,dd(ba,'hd')],[-1,'x:q',dd(i1,'q'),dd(i2,'q')]]});
+const N={
+ f:[mV('1','d/6:hd:2:a','d/4:hd::p','g/4:q::i','b/4:q::m')],
+ i:[mV('1','d/6:hd:2','d/4','g/4','b/4'),mV('2','e/6:hd:4','d/4','g/4','b/4'),mV('3','b/5:hd:4','d/4','g/4','b/4'),mV('4','g/5:hd:4','d/4','g/4','b/4'),mV('5','f#/5:hd:3','d/4','a/4:q:2','c/5:q:1')],
+ d:[mV('4','g/5:hd:4','d/4','g/4','b/4'),mV('5','f#/5:hd:3','d/4','a/4:q:2','c/5:q:1')],
+ k:[mV('13','f#/5:hd:3','d/4','a/4:q:2','c/5:q:1'),{n:'14',k:'G',t:'3/4',v:[[1,'f#/5:q:3:a','e/5:q:0:i','f#/5:q:3:m'],[-1,'d/4:hd']]},{n:'15',k:'G',t:'3/4',v:[[1,'g/4+b/4+g/5:hd:3'],[-1,'x:q','d/4:q:0:p','b/3:q:1:p']]},{n:'16',k:'G',t:'3/4',v:[[1,'g/4+b/4+g/5:h','r:q'],[-1,'g/3:h:3:p','x:q']]}],
+ b:[mV('17','b/5:hd:3','e/3','g/4','b/4'),mV('18','b/5','e/3','g/4','b/4'),mV('19','a/5','a/3','c/5','e/5'),mV('20','a/5','a/3','c/5','e/5'),mV('21','f#/5:hd:3','d/4','a/4:q:2','c/5:q:1')],
+ t:[{n:'31',k:'G',t:'3/4',v:[[1,'g/4+b/4+g/5:hd'],[-1,'x:q','d/4:q:0:p','b/3:q:1:p']]},{n:'32',k:'G',t:'3/4',v:[[1,'g/4+b/4+g/5:h','r:q'],[-1,'g/3:h:2:p','x:q']]},mV('33','e/5:hd:0','c/4:hd:3','g/4:q:0','c/5:q:1','C'),mV('34','g/5:hd:4','c/4','g/4','c/5','C')],
+ c:[mV('33','e/5:hd:0','c/4:hd:3','g/4:q:0','c/5:q:1','C'),mV('34','g/5:hd:4','c/4','g/4','c/5','C'),mV('35','f/5:hd:1','d/4','g/4','b/4','C'),mV('36','g/5:hd:4','d/4','g/4','b/4','C'),mV('37','f/5:hd:1','d/4','g/4','b/4','C')],
+ m:[mV('37','f/5:hd:1','d/4','g/4','b/4','C'),{n:'38',k:'C',t:'3/4',v:[[1,'a/5:q:4:a','g/5:q:1:i','f/5:q:1:m'],[-1,'g/4:hd:0']]},mV('39','e/5:hd:0','c/4:hd:3','g/4','c/5:q:1','C')],
+ e:[mV('45','f/5:hd:1','d/4','g/4','b/4','C'),{n:'46',k:'C',t:'3/4',v:[[1,'f/5:q:1:a','e/5:q:0:i','d/5:q:4:m'],[-1,'g/3:hd:3']]},{n:'47',k:'C',t:'3/4',v:[[1,'c/5:hd:1:a'],[-1,'c/4:hd:3:p'],[-1,'x:q','g/4:q:0:m','e/4:q:2:i']]},{n:'48',k:'C',t:'3/4',v:[[1,'c/5:h','r:q'],[-1,'c/4:h','x:q']]}],
+ AF:[{n:'à vide',k:'A',t:'4/4',w:600,tr:1,v:[[1,'a/3:8::p','g/4:8::i','b/4:8::m','e/5:8::a','g/4:8::i','b/4:8::m','e/5:8::a','g/4:8::i','b/4:8::m','a/3:8::p','g/4:8::i','b/4:8::m']]}],
+ A1:[{n:'1',k:'A',t:'4/4',w:600,tr:1,v:[[1,'a/3:8::p','a/4:8::i','c#/5:8::m','f#/5:8::a','a/4:8::i','c#/5:8::m','e/5:8::a','a/4:8::i','c#/5:8::m','a/3:8::p','a/4:8::i','c#/5:8::m']]}],
+ SC:[{n:'1',k:'A',t:'4/4',w:230,v:[[1,'a/3:q:0','b/3:q:2','c#/4:q:4','d/4:q:0']]},{n:'2',k:'A',t:'4/4',w:200,v:[[1,'e/4:q:2','f#/4:q:4','g#/4:q:1','a/4:q:2']]},{n:'3',k:'A',t:'4/4',w:200,v:[[1,'b/4:q:0','c#/5:q:2','d/5:q:3','e/5:q:0']]},{n:'4',k:'A',t:'4/4',w:190,v:[[1,'f#/5:q:2','g#/5:q:4','a/5:h:4']]}]
+};
+const NTX={AF:'t',A1:'b'};
+const FR={c:'do',d:'ré',e:'mi',f:'fa',g:'sol',a:'la',b:'si'};
+const frName=k=>{const m=k.split('/')[0];return FR[m[0]]+(m[1]==='#'?'♯':'')};
+function ntText(ms){const lab=ms[0].v.length===1?['']:['chant','basse','temps 2 et 3'];return ms.map(m=>'<b>m. '+esc(m.n)+'</b> '+m.v.map((v,i)=>{const it=v.slice(1).map(x=>x.split(':')).filter(a=>a[0]!=='x'&&a[0]!=='r').map(a=>(a[0].includes('+')?'accord '+a[0].split('+').map(frName).join('–'):frName(a[0]))+(a[2]?(a[2]==='0'?' (à vide)':' (d'+a[2]+')'):'')+(a[3]&&lab.length===1?' '+a[3]:''));return it.length?(lab[i]?lab[i]+' : ':'')+it.join(', '):''}).filter(Boolean).join(' · ')).join(' &nbsp;|&nbsp; ')}
+function drawNotes(el,ms){if(!el||!window.Vex)return;try{const VF=Vex.Flow;el.innerHTML='';const ws=ms.map((m,i)=>(m.w||150)+(i===0?70:0)+(i>0&&m.k!==ms[i-1].k?30:0)),W=ws.reduce((a,b)=>a+b,0)+12;
+ const r=new VF.Renderer(el,VF.Renderer.Backends.SVG);r.resize(W,178);const ctx=r.getContext();el.style.minWidth=W+'px';let x=6;
+ ms.forEach((m,i)=>{const st=new VF.Stave(x,34,ws[i]);if(i===0)st.addClef('treble').addKeySignature(m.k).addTimeSignature(m.t);else if(m.k!==ms[i-1].k)st.addKeySignature(m.k,ms[i-1].k);st.setMeasure(parseInt(m.n)||0);st.setContext(ctx).draw();x+=ws[i];
+  const beams=[],tups=[];const nb=+m.t.split('/')[0];
+  const voices=m.v.map(v=>{const dir=v[0];const notes=v.slice(1).map(x=>{const a=x.split(':'),d=a[1];if(a[0]==='x')return new VF.GhostNote({duration:d});if(a[0]==='r')return new VF.StaveNote({keys:['b/4'],duration:d+'r'});
+    const n=new VF.StaveNote({keys:a[0].split('+'),duration:d.replace('hd','h'),dots:d==='hd'?1:0,stem_direction:dir});if(d==='hd')VF.Dot.buildAndAttach([n],{all:true});
+    if(a[2]){const f=new VF.FretHandFinger(a[2]);f.setPosition(VF.Modifier.Position.LEFT);n.addModifier(f,a[0].includes('+')?a[0].split('+').length-1:0)}
+    if(a[3]){const an=new VF.Annotation(a[3]);an.setFont('serif',12,'normal','italic');an.setVerticalJustification(dir>0&&m.v.length>1?VF.Annotation.VerticalJustify.TOP:VF.Annotation.VerticalJustify.BOTTOM);n.addModifier(an,0)}
+    return n});
+   if(m.tr){for(let j=0;j<notes.length;j+=3){const g=notes.slice(j,j+3);beams.push(new VF.Beam(g));tups.push(new VF.Tuplet(g,{num_notes:3,notes_occupied:2,bracketed:false}))}}
+   const vo=new VF.Voice({num_beats:nb,beat_value:4});vo.setMode(VF.Voice.Mode.SOFT);vo.addTickables(notes);return vo});
+  VF.Accidental.applyAccidentals(voices,m.k);new VF.Formatter().format(voices,st.getNoteEndX()-st.getNoteStartX()-14);
+  voices.forEach(v=>v.draw(ctx,st));beams.forEach(b=>b.setContext(ctx).draw());tups.forEach(t=>t.setContext(ctx).draw())});
+ }catch(e){el.innerHTML='<p class="note" style="padding:8px">La portée n\'a pas pu être dessinée ici ; les notes sont écrites ci-dessous.</p>'}}
+function ntHTML(id){const ms=N[id];return ms?'<div class="scroll"><div class="nt" data-nt="'+id+'"></div></div><p class="txt">'+ntText(ms)+'</p>':''}
+function drawAll(root){root.querySelectorAll('.nt[data-nt]').forEach(el=>drawNotes(el,N[el.dataset.nt]))}
+function fiche(w,foot,cls,nid){return '<div class="ex'+(cls||'')+'"><h3>'+esc(w[1])+'</h3><dl><dt>Mesures</dt><dd>'+esc(w[2])+'</dd><dt>But sonore</dt><dd>'+esc(w[3])+'</dd><dt>Geste</dt><dd>'+esc(w[4])+'</dd><dt>Consigne</dt><dd>'+esc(w[5])+'</dd><dt>Réussi quand</dt><dd class="r">'+esc(w[6])+'</dd><dt>Piège</dt><dd>'+esc(w[7])+'</dd></dl>'+ntHTML(nid||'')+'<div class="ft">'+foot+'</div></div>'}
+function renderWU(){$('wu').innerHTML=WU.map(w=>{const d=S.wu[w[0]]||[],m=d.length>=3,done=d.includes(today());return fiche(w,'<span class="note">Réussi '+d.length+' jour(s)'+(m?' · acquis':'')+'</span><button id="wb-'+w[0]+'" data-w="'+w[0]+'"'+(done?' disabled':'')+'>'+(done?'Validé aujourd\'hui':'Critère rempli 3 fois : valider')+'</button>',m?' m':'',{t:'AF',c:'AF',b:'A1'}[w[0]])}).join('');drawAll($('wu'))}
 $('wu').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b||b.disabled)return;const k=b.dataset.w;const d=S.wu[k]||(S.wu[k]=[]);if(!d.includes(today()))d.push(today());renderWU();renderSec();gain(20)});
 const open=k=>(NEED[k]||[]).every(w=>(S.wu[w]||[]).length>0);
 function renderSec(){$('sec').innerHTML=SECS.map(x=>{if(!open(x[0])){const miss=NEED[x[0]].filter(w=>!(S.wu[w]||[]).length).map(w=>WU.find(z=>z[0]===w)[1]);return '<tr><td>'+esc(x[0])+'</td><td class="n">'+esc(x[1])+'</td><td class="lock" colspan="2">À ouvrir par : '+esc(miss.join(' ; '))+'</td></tr>'}const v=S.sec[x[0]]||0;return '<tr><td>'+esc(x[0])+'</td><td class="n">'+esc(x[1])+'</td><td><select data-k="'+esc(x[0])+'" id="sel-'+esc(x[0])+'" aria-label="Palier '+esc(x[0])+'"><option value="0">pas encore</option>'+PAL.map(t=>'<option value="'+t+'"'+(v===t?' selected':'')+'>♩ = '+t+'</option>').join('')+'</select></td><td class="stars">'+'★'.repeat(stars(v))+'☆'.repeat(3-stars(v))+'</td></tr>'}).join('')}
@@ -577,7 +636,7 @@ function renderVal(){const v=V(),t=today();
  $('vname').value=v.name;
  const dd=Math.round((pd('2026-12-15')-pd(t))/864e5);$('vj').textContent=dd>0?'J-'+dd:dd===0?'Jour J':'Passée';$('vjn').textContent=dd>0?'Audition mardi 15 décembre, dans '+dd+' jour(s).':dd===0?'C\'est aujourd\'hui. Suis la dernière fiche du plan, rien de plus.':'L\'audition est passée.';
  $('vr').textContent=vReady()+' %';
- $('vpass').innerHTML=VPASS.map(w=>{const d=v.pass[w[0]]||[],m=d.length>=3,done=d.includes(t);return fiche(w,'<span class="note">Réussi '+d.length+' jour(s)'+(m?' · acquis':'')+'</span><button id="vb-'+w[0]+'" data-w="'+w[0]+'"'+(done?' disabled':'')+'>'+(done?'Validé aujourd\'hui':'Critère rempli : valider (+15)')+'</button>',m?' m':'')}).join('');
+ $('vpass').innerHTML=VPASS.map(w=>{const d=v.pass[w[0]]||[],m=d.length>=3,done=d.includes(t);return fiche(w,'<span class="note">Réussi '+d.length+' jour(s)'+(m?' · acquis':'')+'</span><button id="vb-'+w[0]+'" data-w="'+w[0]+'"'+(done?' disabled':'')+'>'+(done?'Validé aujourd\'hui':'Critère rempli : valider (+15)')+'</button>',m?' m':'',w[0])}).join('');drawAll($('vpass'));
  $('vdays').innerHTML=VD.map((d,i)=>{const dt=pd(d),c=v.plan[d]||[];return '<div class="day'+(d===t?' today':d<t?' past':'')+'"><h3>'+esc(VPLAN[i][0])+' <span>'+WD[dt.getDay()]+' '+dt.getDate()+' décembre</span></h3>'+VPLAN[i][1].map((x,j)=>'<label class="check"><input type="checkbox" id="vp-'+i+'-'+j+'" data-d="'+d+'" data-j="'+j+'"'+(c.includes(j)?' checked':'')+'><span>'+esc(x[0])+' <small>'+esc(x[1])+'</small></span></label>').join('')+'</div>'}).join('');
  const days=Object.keys(v.ev).sort().slice(-8),cur=v.ev[t]||{};
  $('vev').innerHTML=VP.map(p=>'<tr><td>'+esc(p[1])+'</td><td><select id="ve-'+p[0]+'" data-p="'+p[0]+'" aria-label="Aisance '+esc(p[1])+'"><option value="0">–</option>'+[1,2,3,4,5].map(n=>'<option'+(cur[p[0]]===n?' selected':'')+'>'+n+'</option>').join('')+'</select></td><td><div class="spark">'+days.map(d=>{const n=(v.ev[d]||{})[p[0]]||0;return '<i style="height:'+(n*20)+'%" title="'+esc(d)+' : '+n+'"></i>'}).join('')+'</div></td></tr>').join('');
@@ -599,14 +658,24 @@ $('vbar').onchange=e=>{const v=V();v.bar=e.target.checked;v.bpm=v.bar?Math.max(4
 $('vset').onclick=()=>{const v=V();v.tar=v.bar?v.bpm:Math.round(v.bpm/3);save();renderVal()};
 function vTick(){const v=V(),dt=v.bar?60/v.bpm/3:60/v.bpm;while(vNext<ac.currentTime+0.12){const b=vSub%3;if(!v.bar||b===0)click(vNext,b===0?2:1);const d=(vNext-ac.currentTime)*1000;setTimeout(()=>[...$('vbt').children].forEach((x,i)=>x.classList.toggle('on',i===b)),Math.max(0,d));vNext+=dt;vSub++}}
 $('vmp').onclick=()=>{try{audio()}catch(e){return}vrun=!vrun;$('vmp').textContent=vrun?'Arrêter':'Démarrer';if(vrun){vNext=ac.currentTime+0.05;vSub=0;vT=setInterval(vTick,25)}else{clearInterval(vT);[...$('vbt').children].forEach(x=>x.classList.remove('on'))}};
+/* ---------- journal ---------- */
+function renderLog(){if(!S.log)S.log=[];const t=today();
+ if(!$('jp').options.length)$('jp').innerHTML='<optgroup label="Valse">'+VPASS.map(w=>'<option value="V'+w[0]+'">'+esc(w[1]+' ('+w[2]+')')+'</option>').join('')+'<option value="VT">Filage complet</option></optgroup><optgroup label="Andantino">'+WU.map(w=>'<option value="A'+w[0]+'">'+esc(w[1])+'</option>').join('')+SECS.map(x=>'<option value="P'+x[0]+'">'+esc('Phrase '+x[0]+' (m'+x[1]+')')+'</option>').join('')+'</optgroup>';
+ const td=S.log.filter(e=>e.d===t),min=td.reduce((a,e)=>a+(e.m||0),0),wk=new Set(S.log.map(e=>e.d)).size;
+ $('jsum').textContent='Aujourd\'hui : '+td.length+' passage(s) noté(s), '+min+' minute(s). Au total : '+S.log.length+' entrée(s) sur '+wk+' jour(s).';
+ $('jl').innerHTML=S.log.slice(-30).reverse().map(e=>'<tr><td class="n">'+esc(e.d.slice(8)+'/'+e.d.slice(5,7)+' '+(e.h||''))+'</td><td>'+esc(e.l)+'</td><td class="n">'+esc(e.b)+'</td><td class="n">'+esc(e.o)+' / '+esc(e.n)+'</td><td class="n">'+esc(e.m)+'</td><td>'+esc(e.t||'')+'</td><td><button data-ts="'+esc(e.ts)+'" style="min-height:30px;padding:0 8px;font-size:13px">Retirer</button></td></tr>').join('')||'<tr><td colspan="7" class="note">Aucune entrée pour l\'instant.</td></tr>'}
+$('ja').onclick=()=>{const n=Math.max(1,+$('jn').value||1),o=Math.min(n,Math.max(0,+$('jo').value||0)),d=new Date(),sel=$('jp');
+ S.log.push({ts:Date.now(),d:today(),h:d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}),p:sel.value,l:sel.options[sel.selectedIndex].textContent,b:Math.max(30,+$('jb').value||0),n,o,m:Math.max(1,+$('jm').value||1),t:$('jt').value.trim().slice(0,200)});
+ if(S.log.length>400)S.log=S.log.slice(-400);$('jt').value='';const r=o/n;$('jmsg').textContent=r>=0.8?'Noté. Passage solide à ce tempo : monte d\'un palier demain.':r>=0.5?'Noté. Reste à ce tempo jusqu\'à quatre essais justes sur cinq.':'Noté. Moins d\'un essai sur deux : redescends d\'un palier.';$('jmsg').className='msg '+(r>=0.8?'ok':r>=0.5?'':'ko');gain(5);renderLog()};
+$('jl').addEventListener('click',e=>{const b=e.target.closest('button[data-ts]');if(!b)return;S.log=S.log.filter(x=>String(x.ts)!==b.dataset.ts);save();renderLog()});
 function showTab(val){$('v-and').hidden=val;$('v-val').hidden=!val;$('tab-and').setAttribute('aria-selected',String(!val));$('tab-val').setAttribute('aria-selected',String(val));
  $('h1').textContent=val?(V().name||'Valse'):'Andantino';
  $('sub').textContent=val?'Sol majeur, 3/4, ♩. = 72, 48 mesures. Audition le mardi 15 décembre 2026. La partie C (m33–48) d\'abord, chaque jour.':'Matteo Carcassi, 25 Études mélodiques et progressives op. 60, n°3. La majeur, 4/4, 24 mesures.';
  if(val)renderVal();else{drawNeck();drawStaff()}}
 $('tab-and').onclick=()=>{history.replaceState(null,'','#etude');showTab(false)};
 $('tab-val').onclick=()=>{history.replaceState(null,'','#valse');showTab(true)};
-window.addEventListener('hashchange',()=>showTab(location.hash==='#valse'||location.hash.startsWith('#v-')));
-function boot(){V();setPos(pos);renderWU();checkBadges();renderTop();renderPal();setBpm(S.cur);renderSec();renderDay();$('s1').textContent=S.q1s;$('r1').textContent=S.q1best;$('g2').textContent=S.scale;newQ1();newQ3();showTab(location.hash==='#valse'||location.hash.startsWith('#v-'))}
+window.addEventListener('hashchange',()=>{if(location.hash==='#journal')return;showTab(location.hash==='#valse'||location.hash.startsWith('#v-'))});
+function boot(){renderLog();drawNotes($('nt-scale'),N.SC);$('tx-scale').innerHTML=ntText(N.SC);V();setPos(pos);renderWU();checkBadges();renderTop();renderPal();setBpm(S.cur);renderSec();renderDay();$('s1').textContent=S.q1s;$('r1').textContent=S.q1best;$('g2').textContent=S.scale;newQ1();newQ3();showTab(location.hash==='#valse'||location.hash.startsWith('#v-'))}
 $('cg').onclick=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let c='';const r=new Uint32Array(16);crypto.getRandomValues(r);for(let i=0;i<16;i++)c+=a[r[i]%a.length];$('code').value=c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8,12)+'-'+c.slice(12);syMsg('Code créé : note-le, puis clique sur Synchroniser.')};
 $('cs').onclick=()=>{const c=$('code').value.trim();if(c.length<12){syMsg('Le code doit faire au moins 12 caractères.',false);return}code=c;try{localStorage.setItem(CK,code)}catch(e){}pull()};
 function start(d){load();if(d&&d.xp!==undefined)S=Object.assign(def(),d);boot();$('code').value=code;pull()}
