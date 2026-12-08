@@ -222,7 +222,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 </div></main>
 </div>
 <div id="v-val" hidden>
-<nav class="scroll" aria-label="Audition"><a href="#v-plan">Plan de bataille</a><a href="#v-eval">Aisance</a><a href="#v-filage">Filages</a><a href="#v-rep">Points de reprise</a><a href="#v-met">Métronome 3/4</a></nav>
+<nav class="scroll" aria-label="Audition"><a href="#v-carte">Carte</a><a href="#v-plan">Plan de bataille</a><a href="#v-eval">Aisance</a><a href="#v-filage">Filages</a><a href="#v-rep">Points de reprise</a><a href="#v-met">Métronome 3/4</a></nav>
 <main class="band"><div class="wrap grid">
 <section class="card wide" id="v-top">
   <div class="lvl"><h2>Audition : <span id="vt">la valse</span></h2><span class="tag">Mardi 15 décembre 2026</span></div>
@@ -231,6 +231,15 @@ th{font-size:13px;color:var(--muted);font-weight:600}
     <div><span class="big" id="vr">0 %</span><p class="note">Indice de préparation : moyenne des dernières notes d'aisance et filages sans arrêt.</p></div>
     <div style="display:grid;gap:8px"><label class="note" for="vname">Titre et compositeur de la valse</label><input id="vname" type="text" class="inp" placeholder="ex. Valse en mi mineur, Tárrega"></div>
   </div>
+</section>
+<section class="card wide" id="v-carte">
+  <div class="lvl"><h2>Carte de la valse</h2><span class="tag">48 mesures, 3/4, ♩. = 72</span></div>
+  <p><b>Ordre de jeu : A, B, C, C (reprise), puis D.C. : A, B jusqu'à Fine (m32).</b> La partie C est donc jouée deux fois d'affilée, et la valse finit sur B, pas sur C.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Partie</th><th>Mesures</th><th>Ton</th><th>Ce qui s'y passe</th><th>Pièges</th></tr></thead><tbody>
+    <tr><td>A</td><td>1–16</td><td>sol majeur</td><td>Thème 1 : mélodie en blanches pointées au-dessus de la basse ré ; deux phrases de 8 (m1–8, m9–16)</td><td>m14 : a-i-m (fa♯ mi fa♯) ; m15–16 : accord a-m-i tenu, basse en p</td></tr>
+    <tr><td>B</td><td>17–32</td><td>sol majeur</td><td>Thème 2, mp : si puis la aigus sur basses mi et la ; reprise du thème en m25 ; Fine en m32</td><td>m19–20 et m27–28 : ½ barré V (do corde 3, mi corde 2) ; m30–32 comme m14–16</td></tr>
+    <tr><td>C</td><td>33–48</td><td>do majeur</td><td>Trio, mf, cresc. m39–44 ; deux phrases (m33–40, m41–48) ; reprise</td><td>Fa naturel (m35–38, m43–46) ; m38 : a-i-m 4-1-1 avec déplacement ; m46–48 : cadence finale</td></tr>
+  </tbody></table></div>
 </section>
 <section class="card wide" id="v-plan">
   <div class="lvl"><h2>Plan de bataille, jour par jour</h2><span class="tag">+10 par tâche cochée</span></div>
@@ -260,9 +269,10 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 </section>
 <section class="card" id="v-met">
   <div class="lvl"><h2>Métronome 3/4</h2><span class="tag">Premier temps marqué</span></div>
-  <p class="note">Travaille C à 70 %, puis 85 %, puis au tempo d'audition. Le jour J, joue au tempo que tu maîtrises, jamais plus vite.</p>
-  <div class="row"><span class="big" id="vbpm">120</span><span>♩ par minute</span></div>
-  <input type="range" id="vsl" min="60" max="200" value="120" aria-label="Tempo de la valse">
+  <p class="note">Indication de la partition : ♩. = 72, une pulsation par mesure. Étudie d'abord en 3 temps (♩), puis passe à un clic par mesure. Travaille C à 70 %, puis 85 %, puis au tempo d'audition ; le jour J, joue au tempo que tu maîtrises, jamais plus vite.</p>
+  <label class="row" style="gap:6px"><input type="checkbox" id="vbar" style="width:22px;height:22px"> Un clic par mesure (♩.)</label>
+  <div class="row"><span class="big" id="vbpm">72</span><span id="vunit">♩. par minute</span></div>
+  <input type="range" id="vsl" min="40" max="200" value="72" aria-label="Tempo de la valse">
   <div class="row"><button class="pri" id="vmp">Démarrer</button><span class="note">Tempo d'audition :</span><button id="vset">Retenir ce tempo</button><b id="vtar"></b></div>
   <div class="beat" id="vbt"><i></i><i></i><i></i></div>
 </section>
@@ -412,18 +422,19 @@ $('ko').onclick=()=>{S.cnt=0;$('m4').textContent='Compteur remis à zéro. Respi
 /* ---------- Audition valse ---------- */
 const VD=['2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14','2026-12-15'];
 const VPLAN=[
- ['Diagnostic',['Filage complet enregistré, sans s\'arrêter','Noter l\'aisance de A, B, C et des jonctions','Entourer sur la partition les 3 passages les plus fragiles de C']],
- ['C au ralenti',['C phrase par phrase à 60 % du tempo, doigtés vérifiés','Jonction B → C : 2 mesures avant, 2 après, 10 fois','A et B : un passage chacune, au tempo']],
- ['C par la fin',['C en partant de la dernière phrase, puis les deux dernières, etc.','C entière à 75 %, trois fois sans faute','Un filage complet à 85 %']],
- ['Souder',['C à 90 %','Jonctions A → B et B → C au tempo','Deux filages complets, le 2e enregistré']],
+ ['Diagnostic',['Filage complet enregistré (A, B, C, C, A, B jusqu\'à Fine), sans s\'arrêter','Noter l\'aisance de chaque partie et des jonctions','Entourer dans C (m33–48) les 3 passages les plus fragiles (pistes : fa naturel m35–38, m38, cadence m46–48)']],
+ ['C au ralenti',['C phrase par phrase à 60 % : m33–40 puis m41–48, fa naturel vérifié','Jonction B → C (m31–34) : changement de ton vers do majeur, 10 fois','A et B : un passage chacune, dont le ½ barré V de m19–20 et m27–28']],
+ ['C par la fin',['C par la fin : m45–48, puis m41–48, puis m37–48, puis m33–48','C entière deux fois de suite (avec sa reprise) à 75 %, trois fois sans faute','Un filage complet à 85 %, D.C. compris']],
+ ['Souder',['C à 90 %, avec sa reprise','Jonctions au tempo : m15–18 (A → B), m31–34 (B → C), m47–48 → m1 (retour D.C.)','Deux filages complets, le 2e enregistré']],
  ['Audition blanche',['Changer les cordes aujourd\'hui au plus tard, si nécessaire','Audition blanche : debout, entrée, saluer, jouer une fois sans arrêt, filmé','Écouter la vidéo et noter les 3 endroits à réparer']],
  ['Réparer',['Travailler seulement les 3 endroits notés hier','Sauter à froid sur chaque point de reprise','Filage mental sans guitare, partition fermée']],
  ['Veille, léger',['Un filage lent, un filage au tempo, pas plus','Jouer devant quelqu\'un','Ongles limés, affaires prêtes, coucher tôt']],
  ['Jour J',['Échauffement 15 min : gamme, arpèges, début de chaque partie lentement','Un seul passage calme à 80 %, rien de nouveau','Respiration lente avant d\'entrer ; premier temps posé, tempo choisi, pas plus vite']]
 ];
-const VP=[['A','Partie A'],['B','Partie B'],['C','Dernière partie'],['AB','Jonction A → B'],['BC','Jonction B → C'],['T','Valse entière']];
-const vdef=()=>({name:'',plan:{},ev:{},runs:[],rep:[],tar:0,bpm:120});
-function V(){if(!S.v)S.v=vdef();return S.v}
+const VP=[['A','A (m1–16)'],['B','B (m17–32)'],['C1','C, 1re phrase (m33–40)'],['C2','C, 2e phrase (m41–48)'],['C','C entière avec reprise'],['AB','A → B (m15–18)'],['BC','B → C (m31–34)'],['DC','Retour D.C. (m47 → m1)'],['T','Valse entière']];
+const VREP=['m1 : début, ré aigu sur basse ré','m9 : retour du thème 1','m17 : thème 2, si sur basse mi (mp)','m25 : thème 2 repris','m33 : trio en do, mi sur basse do (mf)','m37 : fa sur basse ré','m41 : 2e phrase du trio','m45 : cadence finale'];
+const vdef=()=>({name:'Valse, anonyme (XIXe siècle)',plan:{},ev:{},runs:[],rep:VREP.slice(),repInit:true,tar:72,bpm:72,bar:true});
+function V(){if(!S.v)S.v=vdef();const v=S.v;if(!v.repInit){v.rep=VREP.concat(v.rep.filter(x=>!VREP.includes(x)));v.repInit=true;if(!v.name)v.name='Valse, anonyme (XIXe siècle)';if(v.bar===undefined){v.bar=true;v.bpm=72}}return v}
 const WD=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 const pd=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
 function vReady(){const v=V(),last={};Object.keys(v.ev).sort().forEach(d=>Object.assign(last,v.ev[d]));const n=VP.map(p=>last[p[0]]||0);const ease=n.reduce((a,b)=>a+b,0)/(VP.length*5);let k=0;for(let i=v.runs.length-1;i>=0&&v.runs[i].s===0;i--)k++;return Math.round((ease*0.7+Math.min(k,3)/3*0.3)*100)}
@@ -437,7 +448,7 @@ function renderVal(){const v=V(),t=today();
  let k=0;for(let i=v.runs.length-1;i>=0&&v.runs[i].s===0;i--)k++;[...$('vdots').children].forEach((x,i)=>x.classList.toggle('f',i<Math.min(k,3)));
  $('vruns').innerHTML=v.runs.slice(-8).reverse().map(r=>'<tr><td style="white-space:nowrap">'+esc(r.d)+'</td><td>'+r.s+'</td><td>'+r.e+'</td><td>'+esc(r.w||'')+'</td></tr>').join('')||'<tr><td colspan="4" class="note">Aucun filage noté pour l\'instant.</td></tr>';
  $('vrl').innerHTML=v.rep.map((r,i)=>'<li>'+esc(r)+'<button data-i="'+i+'" aria-label="Retirer">Retirer</button></li>').join('');
- $('vbpm').textContent=v.bpm;$('vsl').value=v.bpm;$('vtar').textContent=v.tar?'♩ = '+v.tar:'pas encore fixé';
+ $('vbpm').textContent=v.bpm;$('vsl').value=v.bpm;$('vbar').checked=!!v.bar;$('vunit').textContent=v.bar?'♩. par minute':'♩ par minute';$('vtar').textContent=v.tar?(v.bar?'♩. = ':'♩ = ')+v.tar:'pas encore fixé';
 }
 $('vname').addEventListener('change',e=>{V().name=e.target.value.trim();save();renderVal()});
 $('vdays').addEventListener('change',e=>{const d=e.target.dataset.d;if(!d)return;const j=+e.target.dataset.j,v=V(),c=v.plan[d]||(v.plan[d]=[]);if(e.target.checked){if(!c.includes(j)){c.push(j);gain(10)}}else{v.plan[d]=c.filter(x=>x!==j);save()}});
@@ -448,10 +459,11 @@ $('vrl').addEventListener('click',e=>{const b=e.target.closest('button[data-i]')
 $('vrdraw').onclick=()=>{const r=V().rep;$('vrm').textContent=r.length?' Repars de : '+r[Math.floor(Math.random()*r.length)]:' Ajoute d\'abord des points de reprise.';$('vrm').className='msg'};
 let vrun=false,vT=null,vNext=0,vSub=0;
 $('vsl').oninput=e=>{V().bpm=+e.target.value;$('vbpm').textContent=V().bpm};$('vsl').onchange=()=>save();
+$('vbar').onchange=e=>{const v=V();v.bar=e.target.checked;v.bpm=Math.max(40,Math.min(200,Math.round(v.bar?v.bpm/3:v.bpm*3)));save();renderVal()};
 $('vset').onclick=()=>{V().tar=V().bpm;save();renderVal()};
-function vTick(){const dt=60/V().bpm;while(vNext<ac.currentTime+0.12){const b=vSub%3;click(vNext,b===0?2:1);const d=(vNext-ac.currentTime)*1000;setTimeout(()=>[...$('vbt').children].forEach((x,i)=>x.classList.toggle('on',i===b)),Math.max(0,d));vNext+=dt;vSub++}}
+function vTick(){const v=V(),dt=v.bar?60/v.bpm/3:60/v.bpm;while(vNext<ac.currentTime+0.12){const b=vSub%3;if(!v.bar||b===0)click(vNext,b===0?2:1);const d=(vNext-ac.currentTime)*1000;setTimeout(()=>[...$('vbt').children].forEach((x,i)=>x.classList.toggle('on',i===b)),Math.max(0,d));vNext+=dt;vSub++}}
 $('vmp').onclick=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}vrun=!vrun;$('vmp').textContent=vrun?'Arrêter':'Démarrer';if(vrun){vNext=ac.currentTime+0.05;vSub=0;vT=setInterval(vTick,25)}else{clearInterval(vT);[...$('vbt').children].forEach(x=>x.classList.remove('on'))}};
-function showTab(val){$('v-and').hidden=val;$('v-val').hidden=!val;$('tab-and').setAttribute('aria-selected',String(!val));$('tab-val').setAttribute('aria-selected',String(val));document.querySelector('h1').textContent=val?'Audition valse':'Andantino en jeu';document.querySelector('.sub').textContent=val?'Plan de bataille jusqu\'à mardi 15 décembre : la dernière partie d\'abord, puis des filages complets notés.':'Carcassi, op. 60 n°3 en la majeur. Chaque défi réussi rapporte des points ; les paliers de métronome se débloquent comme des niveaux.';if(val)renderVal()}
+function showTab(val){$('v-and').hidden=val;$('v-val').hidden=!val;$('tab-and').setAttribute('aria-selected',String(!val));$('tab-val').setAttribute('aria-selected',String(val));document.querySelector('h1').textContent=val?'Audition valse':'Andantino en jeu';document.querySelector('.sub').textContent=val?'Valse anonyme (XIXe siècle), audition mardi 15 décembre : la partie C (m33–48) d\'abord, puis des filages complets notés.':'Carcassi, op. 60 n°3 en la majeur. Chaque défi réussi rapporte des points ; les paliers de métronome se débloquent comme des niveaux.';if(val)renderVal()}
 $('tab-and').onclick=()=>{history.replaceState(null,'','#etude');showTab(false)};
 $('tab-val').onclick=()=>{history.replaceState(null,'','#valse');showTab(true)};
 window.addEventListener('hashchange',()=>showTab(location.hash.startsWith('#v')));
