@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andantino en jeu</title>
+<meta name="claude:search" content="Carnet de défis ludique pour travailler l'étude n°3 en la majeur (Andantino) de l'op. 60 de Carcassi à la guitare classique. On répond à des échauffements de pré-étude qui débloquent les phrases de l'étude, à des quiz sur les armures et les accords, on rejoue la gamme de la majeur sur un manche interactif, on valide des paliers au métronome intégré et on gagne des points, des rangs et des badges, avec une progression synchronisée entre appareils. Ressemble à un jeu de progression façon tableau de quêtes, aux couleurs d'une table d'harmonie et d'un manche en palissandre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, playful but precise, like a teacher's quest card
+   IDEA a guitar: spruce soundboard ground, rosewood fingerboard panels, mother-of-pearl dots
+   PICTURE the fingerboard with the A major scale, played as a challenge
+   COLOUR spruce #f3d9a4 ground, rosewood #3b2219 ink and panels, cobalt #2457d6 accent, pearl #fff8ec
+   TYPE Sora 800 display + Inter text
+   LAYOUT score band on top, then levels stacked full width; two columns above 900px, one below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#f3d9a4,#1d120d);--ink:light-dark(#3b2219,#f6e7cc);--wood:light-dark(#3b2219,#2b1912);--pearl:#fff8ec;--card:light-dark(#fff4dc,#2a1a13);--line:light-dark(#d9b878,#4a3125);--acc:light-dark(#2457d6,#7fa2ff);--ok:light-dark(#1d7a3e,#6fd394);--bad:light-dark(#b3261e,#ff8a80);--muted:light-dark(#6b4a36,#c9ad8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;text-wrap:balance}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:.4em 0}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--wood);color:var(--pearl)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.sub{color:#e9cfa4;margin-top:8px}
+.score{display:grid;gap:10px}
+.rank{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rank b{font:800 28px Sora,sans-serif}
+.xpbar{height:14px;border-radius:7px;background:#5a3a2c;overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#f3d9a4,#fff8ec);width:0;transition:width .5s}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;font-size:13px;background:#4a2e22;color:#b89a80;border:1px solid #5a3a2c}
+.badge.on{background:var(--pearl);color:#3b2219;border-color:var(--pearl);font-weight:600}
+.badge svg{width:16px;height:16px;flex:none}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--wood) 92%,var(--acc));}
+nav a{flex:none;color:var(--pearl);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #6a4a3a}
+nav a:hover,nav a:focus-visible{background:#5a3a2c}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.card.wide{grid-column:1/-1}
+.lvl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font-size:13px;color:var(--muted)}
+.fig{position:relative;min-height:170px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fret{min-height:250px;background:transparent}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+:root[data-theme=dark] button.pri{color:#111}
+button.good{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{min-height:1.6em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--bad)}
+.big{font:800 clamp(40px,7vw,64px) Sora,sans-serif;line-height:1;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+select{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.pal{display:flex;flex-wrap:wrap;gap:8px}
+.pal button{min-width:64px;white-space:nowrap}
+.pal button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.pal button.cur{outline:3px solid var(--acc)}
+.dots{display:flex;gap:6px}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink)}.dots i.f{background:var(--ok);border-color:var(--ok)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.stars{white-space:nowrap;color:var(--acc);font-size:18px;letter-spacing:2px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok);flex:none}
+.note{font-size:13px;color:var(--muted)}
+.wu{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.w{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.w.m{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.w .u{font-size:13px;color:var(--muted)}
+.lock{font-size:13px;color:var(--muted)}
+.beat{display:flex;gap:8px}.beat i{width:26px;height:26px;border-radius:50%;background:var(--line)}.beat i.on{background:var(--acc)}
+@media(max-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.xpbar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>Andantino en jeu</h1>
+    <p class="sub">Carcassi, op. 60 n°3 en la majeur. Chaque défi réussi rapporte des points ; les paliers de métronome se débloquent comme des niveaux.</p>
+  </div>
+  <div class="score">
+    <div class="rank"><span>Rang : <b id="rk">Débutant</b></span><span id="xpt">0 pts</span></div>
+    <div class="xpbar"><i id="xpb"></i></div>
+    <div class="note" style="color:#e9cfa4" id="nxt"></div>
+    <div class="badges" id="bdg"></div>
+  </div>
+</div></header>
+<nav class="scroll" aria-label="Niveaux">
+  <a href="#pre">Pré-étude</a><a href="#armure">1. L'armure</a><a href="#gamme">2. La gamme</a><a href="#accords">3. Les accords</a><a href="#tempo">4. Métronome</a><a href="#sections">5. Sections</a><a href="#seance">Séance du jour</a>
+</nav>
+<main class="band"><div class="wrap grid">
+
+<section class="card wide" id="pre">
+  <div class="lvl"><h2>Pré-étude : les échauffements qui ouvrent l'étude</h2><span class="tag">+20 par réussite, une fois par jour et par exercice</span></div>
+  <p>Chaque échauffement isole un geste de l'étude. Réussis-le trois fois de suite sans faute, puis valide : il rapporte des points et ouvre les phrases de l'étude qui l'utilisent (niveau 5). Trois jours de réussite le rendent « maîtrisé ».</p>
+  <div class="wu" id="wu"></div>
+</section>
+
+<section class="card" id="armure">
+  <div class="lvl"><h2>1. L'armure</h2><span class="tag">+10 par bonne réponse</span></div>
+  <p>Trois dièses à la clé, fa♯ do♯ sol♯ : c'est la majeur, ou son relatif fa♯ mineur. Entraîne-toi à reconnaître toutes les armures jusqu'à 4 altérations.</p>
+  <div class="fig"><svg id="staff" role="img" aria-label="Portée avec armure"></svg></div>
+  <p id="q1" style="font-weight:600"></p>
+  <div class="opts" id="o1"></div>
+  <div class="row"><span class="msg" id="m1"></span></div>
+  <div class="row note"><span>Série : <b id="s1">0</b></span><span>Record : <b id="r1">0</b></span><span>Ordre des dièses : fa do sol ré la mi si. Bémols : si mi la ré sol do fa.</span></div>
+</section>
+
+<section class="card" id="accords">
+  <div class="lvl"><h2>3. Les accords de l'étude</h2><span class="tag">+10 par bonne réponse</span></div>
+  <p>L'étude tourne autour de trois accords : la (I), ré (IV) et mi7 (V7). Les connaître, c'est savoir où va l'harmonie et quelle note de chant mettre en valeur.</p>
+  <p id="q3" style="font-weight:600"></p>
+  <div class="opts" id="o3"></div>
+  <div class="row"><span class="msg" id="m3"></span></div>
+  <table class="note"><thead><tr><th>Degré</th><th>Accord</th><th>Notes</th></tr></thead><tbody>
+    <tr><td>I</td><td>La majeur</td><td>la, do♯, mi</td></tr>
+    <tr><td>IV</td><td>Ré majeur</td><td>ré, fa♯, la</td></tr>
+    <tr><td>V7</td><td>Mi7</td><td>mi, sol♯, si, ré</td></tr>
+  </tbody></table>
+</section>
+
+<section class="card wide" id="gamme">
+  <div class="lvl"><h2>2. La gamme de la majeur sur le bout des doigts</h2><span class="tag">+50 par gamme sans faute</span></div>
+  <p>Deux octaves en 1re position, de la 5e corde à vide jusqu'au la de la 1re corde (case 5, en allongeant le 4). Les chiffres sont les doigts de la main gauche ; les points creux sont les cordes à vide.</p>
+  <div class="row">
+    <button id="gv" class="pri">Voir la gamme</button>
+    <button id="gd">Défi : clique les notes dans l'ordre</button>
+    <span class="msg" id="m2"></span>
+  </div>
+  <div class="fig fret"><svg id="neck" role="img" aria-label="Manche de guitare, cases 0 à 5"></svg></div>
+  <div class="row note"><span>Gammes réussies : <b id="g2">0</b></span><span>Ensuite, à la guitare : croches en i-m, ♩ = 60, trois fois sans faute, puis valide ici.</span><button id="gp">Validée à la guitare (+30)</button></div>
+</section>
+
+<section class="card wide" id="tempo">
+  <div class="lvl"><h2>4. Paliers de métronome</h2><span class="tag">+40 par palier validé</span></div>
+  <p>Choisis le palier débloqué, lance le métronome, joue la section en cours. Trois exécutions « sans faute » de suite valident le palier et ouvrent le suivant. Une faute remet le compteur à zéro.</p>
+  <div class="pal" id="pal"></div>
+  <div class="grid" style="gap:16px">
+    <div style="display:grid;gap:10px">
+      <div class="row"><span class="big"><span id="bpm">40</span></span><span>♩ par minute</span></div>
+      <input type="range" id="sl" min="40" max="132" value="40" aria-label="Tempo">
+      <div class="row">
+        <button class="pri" id="mp">Démarrer</button>
+        <label class="row" style="gap:6px"><input type="checkbox" id="tri" checked style="width:22px;height:22px"> Entendre les triolets</label>
+      </div>
+      <div class="beat" id="bt"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div style="display:grid;gap:10px;align-content:start">
+      <h3>Palier <span id="pc">♩ = 40</span></h3>
+      <div class="dots" id="dt"><i></i><i></i><i></i></div>
+      <div class="row"><button class="good" id="ok">Sans faute</button><button class="wrong" id="ko">Faute</button></div>
+      <span class="msg" id="m4"></span>
+      <p class="note">Le tempo cible de l'Andantino est ♩ = 66, ou 72 si ton professeur le souhaite.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="sections">
+  <div class="lvl"><h2>5. Les sections</h2><span class="tag">+30 par étoile</span></div>
+  <p>Note le meilleur palier validé pour chaque phrase. Une étoile à ♩ = 48, deux à 60, trois à 66. Une phrase reste verrouillée tant que ses échauffements ne sont pas réussis au moins une fois.</p>
+  <table class="stack"><thead><tr><th>Phrase</th><th>Mesures</th><th>Meilleur palier</th><th>Étoiles</th></tr></thead><tbody id="sec"></tbody></table>
+  <p class="note">Numérotation selon l'édition Mutopia (A = 8 mesures, B = 16 mesures) ; ajuste si ta partition diffère.</p>
+</section>
+
+<section class="card" id="seance">
+  <div class="lvl"><h2>Séance du jour</h2><span class="tag">+25 la séance complète</span></div>
+  <p id="sd" class="note"></p>
+  <div id="chk"></div>
+  <div class="row"><span>Jours travaillés : <b id="dn">0</b></span><span>Série en cours : <b id="st">0</b> jour(s)</span></div>
+  <div class="row"><button id="rs">Tout remettre à zéro</button><span class="msg" id="m6"></span></div>
+  <h3 style="margin-top:8px">Synchroniser téléphone, tablette et PC</h3>
+  <p class="note">Ton code de synchronisation identifie ta progression. Saisis le même code sur chaque appareil ; garde-le pour toi, il sert de clé.</p>
+  <div class="row"><input id="code" type="text" autocomplete="off" spellcheck="false" placeholder="au moins 12 caractères" style="font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;flex:1 1 14em"><button id="cg">Créer un code</button><button class="pri" id="cs">Synchroniser</button></div>
+  <span class="msg" id="sy"></span>
+</section>
+
+</div></main>
+<script>
+{
+const KEY='andantino-jeu-v1';
+const RANKS=[[0,'Débutant'],[150,'Apprenti'],[400,'Compagnon'],[800,'Interprète'],[1300,'Virtuose']];
+const PAL=[40,44,48,54,60,66,72];
+const SECS=[['A1','1–4'],['A2','5–8'],['B1','9–12'],['B2','13–16'],['B3','17–20'],['B4','21–24'],['Tout','1–24']];
+const WU=[
+ ['g','Gamme de la majeur','Deux octaves en 1re position (niveau 2), croches en i-m, ♩ = 60. Le doigté de l\'étude y passe presque entier.','toute l\'étude'],
+ ['t','Triolets à vide','Cordes ③ ② ① à vide en triolets réguliers, avec le motif de main droite de ta 1re mesure (souvent p-i-m ou i-m-a), métronome triolets activé, ♩ = 50 puis 66.','l\'accompagnement de A et B'],
+ ['c','Chant sur arpège','Une note de chant en noire sur la 1re corde, jouée par a, plus forte ; triolets à vide pianissimo dessous. Deux plans sonores bien distincts.','la mélodie de A et B'],
+ ['h','Enchaînement la, ré, mi7, la','Accords plaqués, un par temps, ♩ = 60, en gardant les doigts communs et sans couper le son entre deux accords.','l\'harmonie de A'],
+ ['b','Basses tenues','Plaquer l\'accord de la mesure, garder les doigts posés, arpéger en triolets sans lever la basse : elle doit sonner jusqu\'à sa fin.','les basses de B'],
+ ['d','Passage difficile de B','Les 2 mesures de B marquées D sur ta partition (barré ou déplacement), seules, puis avec la note d\'avant et celle d\'après.','la partie B']
+];
+const NEED={A1:['g','t','c','h'],A2:['g','t','c','h'],B1:['g','t','c','b'],B2:['g','t','c','b','d'],B3:['g','t','c','b','d'],B4:['g','t','c','b','d'],Tout:['g','t','c','h','b','d']};
+const STEPS=['Pré-étude : les échauffements du jour (gamme, triolets, chant), 10 min','Échauffements ciblés de la section du jour (accords, basses, passage D), 5 min','Section du jour au métronome, règle des trois, 15 min','Entretien de ce qui est acquis, 5 min','Enchaînement sans arrêt et une ligne au journal, 5 min'];
+const BADGES=[
+ ['arm','Maître de l\'armure','10 bonnes réponses d\'affilée',s=>s.q1best>=10],
+ ['gam','Gamme au bout des doigts','3 gammes sans faute',s=>s.scale>=3],
+ ['acc','Harmoniste','10 accords trouvés',s=>s.q3ok>=10],
+ ['pre','Échauffé','Les 6 échauffements réussis',s=>WU.every(w=>(s.wu[w[0]]||[]).length>0)],
+ ['p54','Mi-chemin','Palier ♩ = 54 validé',s=>s.pal.includes(54)],
+ ['p66','Andantino','Palier ♩ = 66 validé',s=>s.pal.includes(66)],
+ ['str','Régularité','7 jours de suite',s=>streak(s)>=7],
+ ['all','Étude complète','Trois étoiles partout',s=>SECS.every(x=>stars(s.sec[x[0]]||0)===3)]
+];
+const def=()=>({ts:0,wu:{},xp:0,q1s:0,q1best:0,q3ok:0,scale:0,scaleGuitar:0,pal:[],cur:40,cnt:0,sec:{},days:[],today:{d:'',c:[]},badges:[]});
+let S=def();
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const stars=b=>b>=66?3:b>=60?2:b>=48?1:0;
+function streak(s){const set=new Set(s.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+const SB='https://hifqtzxhmboxbruraiab.supabase.co/rest/v1/rpc/',SK='sb_publishable_HdA4ThMx_yDk7212nJ_sIg_J18wCNYK',CK='andantino-code';
+let code='',pushT=null;
+try{code=localStorage.getItem(CK)||''}catch(e){}
+function rpc(fn,body){return fetch(SB+fn,{method:'POST',headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+function syMsg(t,ok){const m=document.getElementById('sy');if(m){m.textContent=t;m.className='msg'+(ok===true?' ok':ok===false?' ko':'')}}
+function push(){if(code.length<12)return;clearTimeout(pushT);pushT=setTimeout(()=>{rpc('andantino_save',{p_code:code,p_state:S}).then(()=>syMsg('Synchronisé à '+new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})+'.',true)).catch(()=>syMsg('Hors ligne : progression gardée sur cet appareil, envoi au prochain enregistrement.',false))},1200)}
+function pull(){if(code.length<12)return Promise.resolve();syMsg('Synchronisation…');return rpc('andantino_get',{p_code:code}).then(r=>{const st=r&&r.state;if(st&&(st.ts||0)>(S.ts||0)){S=Object.assign(def(),st);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}boot();syMsg('Progression récupérée depuis le serveur.',true)}else{push()}}).catch(()=>syMsg('Serveur injoignable ici : progression gardée sur cet appareil.',false))}
+function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+function load(){try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(def(),JSON.parse(t))}catch(e){}}
+function gain(n){S.xp+=n;checkBadges();save();renderTop()}
+function checkBadges(){for(const b of BADGES)if(!S.badges.includes(b[0])&&b[3](S))S.badges.push(b[0])}
+const ico='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+function renderTop(){
+ let r=RANKS[0],n=null;for(let i=0;i<RANKS.length;i++){if(S.xp>=RANKS[i][0]){r=RANKS[i];n=RANKS[i+1]||null}}
+ $('rk').textContent=r[1];$('xpt').textContent=S.xp+' pts';
+ $('xpb').style.width=(n?Math.min(100,(S.xp-r[0])/(n[0]-r[0])*100):100)+'%';
+ $('nxt').textContent=n?('Encore '+(n[0]-S.xp)+' pts pour devenir '+n[1]+'.'):'Rang maximal atteint.';
+ $('bdg').innerHTML=BADGES.map(b=>'<span class="badge'+(S.badges.includes(b[0])?' on':'')+'" title="'+esc(b[2])+'">'+ico+esc(b[1])+'</span>').join('');
+}
+/* ---------- Niveau 1 : armures ---------- */
+const MAJ_S=['do','sol','ré','la','mi'],MIN_S=['la','mi','si','fa♯','do♯'];
+const MAJ_F=['do','fa','si♭','mi♭','la♭'],MIN_F=['la','ré','sol','do','fa'];
+const SH=[8,5,9,6,3],FL=[4,7,3,6,2];
+let Q1=null;
+function drawStaff(){
+ const s=$('staff'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const g=Math.min(16,H/9),top=(H-4*g)/2,bot=top+4*g,x0=Math.max(16,(W-260)/2);
+ let h='';for(let i=0;i<5;i++)h+='<line x1="'+x0+'" x2="'+(x0+240)+'" y1="'+(top+i*g)+'" y2="'+(top+i*g)+'" stroke="currentColor" stroke-width="1.2"/>';
+ h+='<text x="'+(x0+4)+'" y="'+(bot+g*0.9)+'" font-size="'+(g*6.4)+'" font-family="serif" fill="currentColor">𝄞</text>';
+ if(Q1){const pos=Q1.t==='s'?SH:FL,sym=Q1.t==='s'?'♯':'♭';for(let i=0;i<Q1.n;i++){const y=bot-pos[i]*g/2;h+='<text x="'+(x0+64+i*20)+'" y="'+(y+g*0.55)+'" font-size="'+(g*2.1)+'" text-anchor="middle" fill="currentColor">'+sym+'</text>'}}
+ s.innerHTML=h;
+}
+const roS=new ResizeObserver(drawStaff);roS.observe($('staff'));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newQ1(){
+ const t=Math.random()<.7?'s':'f',n=Math.random()<.35?3:Math.floor(Math.random()*5);
+ const kind=Math.random()<.7?'maj':'min';
+ const maj=t==='s'?MAJ_S:MAJ_F,min=t==='s'?MIN_S:MIN_F;
+ const ans=kind==='maj'?maj[n]+' majeur':min[n]+' mineur';
+ const pool=(kind==='maj'?MAJ_S.concat(MAJ_F).map(x=>x+' majeur'):MIN_S.concat(MIN_F).map(x=>x+' mineur')).filter((x,i,a)=>a.indexOf(x)===i&&x!==ans);
+ Q1={t,n,ans,opts:shuffle([ans].concat(shuffle(pool).slice(0,3)))};
+ $('q1').textContent=n===0?'Aucune altération : quelle tonalité '+(kind==='maj'?'majeure':'mineure')+' ?':'Quelle tonalité '+(kind==='maj'?'majeure':'mineure')+' a cette armure ?';
+ $('o1').innerHTML=Q1.opts.map((o,i)=>'<button data-i="'+i+'">'+esc(o)+'</button>').join('');
+ $('m1').textContent='';$('m1').className='msg';drawStaff();
+}
+$('o1').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!Q1||Q1.done)return;Q1.done=true;const o=Q1.opts[+b.dataset.i];
+ for(const x of $('o1').children)if(Q1.opts[+x.dataset.i]===Q1.ans)x.classList.add('good');
+ if(o===Q1.ans){S.q1s++;S.q1best=Math.max(S.q1best,S.q1s);$('m1').textContent='Juste ! +10';$('m1').className='msg ok';gain(10)}
+ else{b.classList.add('wrong');S.q1s=0;$('m1').textContent='Non : c\'est '+Q1.ans+'.';$('m1').className='msg ko';save()}
+ $('s1').textContent=S.q1s;$('r1').textContent=S.q1best;setTimeout(newQ1,1400)});
+/* ---------- Niveau 2 : gamme ---------- */
+const SC=[[5,0,0,'la'],[5,2,2,'si'],[5,4,4,'do♯'],[4,0,0,'ré'],[4,2,2,'mi'],[4,4,4,'fa♯'],[3,1,1,'sol♯'],[3,2,2,'la'],[2,0,0,'si'],[2,2,2,'do♯'],[2,3,3,'ré'],[1,0,0,'mi'],[1,2,2,'fa♯'],[1,4,4,'sol♯'],[1,5,4,'la']];
+let mode='voir',step=0;
+function drawNeck(flash){
+ const s=$('neck'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const L=46,R=16,T=24,B=30,fw=(W-L-R)/5.4,sg=(H-T-B)/5;
+ const fx=f=>f===0?L-22:L+(f-.5)*fw,sy=n=>T+(n-1)*sg;
+ let h='<rect x="'+L+'" y="'+(T-10)+'" width="'+(W-L-R)+'" height="'+(5*sg+20)+'" rx="4" fill="#3b2219"/>';
+ h+='<rect x="'+(L-5)+'" y="'+(T-10)+'" width="7" height="'+(5*sg+20)+'" fill="#efe3c8"/>';
+ for(let f=1;f<=5;f++)h+='<line x1="'+(L+f*fw)+'" x2="'+(L+f*fw)+'" y1="'+(T-10)+'" y2="'+(T+5*sg+10)+'" stroke="#c9b28a" stroke-width="2.5"/>';
+ [3,5].forEach(f=>h+='<circle cx="'+(L+(f-.5)*fw)+'" cy="'+(T+2.5*sg)+'" r="6" fill="#fff8ec" opacity=".75"/>');
+ for(let n=1;n<=6;n++){h+='<line x1="'+(L-5)+'" x2="'+(W-R)+'" y1="'+sy(n)+'" y2="'+sy(n)+'" stroke="#e8e0d0" stroke-width="'+(0.8+n*0.35)+'"/>';h+='<text x="8" y="'+(sy(n)+5)+'" font-size="14" fill="currentColor">'+n+'</text>'}
+ for(let f=1;f<=5;f++)h+='<text x="'+(L+(f-.5)*fw)+'" y="'+(H-8)+'" font-size="13" text-anchor="middle" fill="currentColor">case '+f+'</text>';
+ const show=mode==='voir'?SC:SC.slice(0,step);
+ show.forEach((p,i)=>{const x=fx(p[1]),y=sy(p[0]);
+  if(p[1]===0)h+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="var(--bg)" stroke="var(--acc)" stroke-width="3"/>';
+  else h+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="var(--acc)"/><text x="'+x+'" y="'+(y+5)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">'+p[2]+'</text>';
+  if(mode==='voir')h+='<text x="'+x+'" y="'+(y-18)+'" font-size="13" text-anchor="middle" fill="currentColor" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px">'+p[3]+'</text>'});
+ if(flash)h+='<circle cx="'+fx(flash[1])+'" cy="'+sy(flash[0])+'" r="14" fill="var(--bad)" opacity=".85"/>';
+ for(let n=1;n<=6;n++)for(let f=0;f<=5;f++)h+='<rect data-s="'+n+'" data-f="'+f+'" x="'+(f===0?L-40:L+(f-1)*fw)+'" y="'+(sy(n)-sg/2)+'" width="'+(f===0?36:fw)+'" height="'+sg+'" fill="transparent" style="cursor:pointer"/>';
+ s.innerHTML=h;
+}
+const roN=new ResizeObserver(()=>drawNeck());roN.observe($('neck'));
+$('gv').onclick=()=>{mode='voir';$('m2').textContent='';$('m2').className='msg';drawNeck()};
+$('gd').onclick=()=>{mode='defi';step=0;$('m2').textContent='Commence par la 5e corde à vide.';$('m2').className='msg';drawNeck()};
+$('neck').addEventListener('click',e=>{if(mode!=='defi')return;const r=e.target.closest('rect[data-s]');if(!r)return;const n=+r.dataset.s,f=+r.dataset.f,p=SC[step];
+ if(n===p[0]&&f===p[1]){step++;if(step===SC.length){mode='voir';S.scale++;$('g2').textContent=S.scale;$('m2').textContent='Gamme complète sans faute ! +50';$('m2').className='msg ok';gain(50);drawNeck()}else{$('m2').textContent=p[3]+' : juste. Note suivante ?';$('m2').className='msg ok';drawNeck()}}
+ else{$('m2').textContent='Pas celle-là. Le défi repart à zéro.';$('m2').className='msg ko';const fl=[n,f];step=0;drawNeck(fl);setTimeout(()=>drawNeck(),600)}});
+$('gp').onclick=()=>{S.scaleGuitar++;$('gp').textContent='Validée à la guitare (+30) · '+S.scaleGuitar+'×';gain(30)};
+/* ---------- Niveau 3 : accords ---------- */
+const Q3S=[['Quel est l\'accord de tonique (I) en la majeur ?','La majeur',['Ré majeur','Mi7','Fa♯ mineur']],['Quel est l\'accord de sous-dominante (IV) en la majeur ?','Ré majeur',['Mi7','Si mineur','La majeur']],['Quel est l\'accord de dominante (V7) en la majeur ?','Mi7',['Ré majeur','Si7','La7']],['Quelles notes forment mi7 ?','mi, sol♯, si, ré',['mi, sol, si, ré','mi, sol♯, si, do♯','mi, la, si, ré']],['Quelles notes forment l\'accord de la majeur ?','la, do♯, mi',['la, do, mi','la, ré, fa♯','la, do♯, fa♯']],['Quelle note de mi7 veut monter vers la ?','sol♯',['ré','si','mi']],['Quelle note de mi7 veut descendre vers do♯ ?','ré',['sol♯','si','mi']],['Quel est le relatif mineur de la majeur ?','Fa♯ mineur',['La mineur','Do♯ mineur','Si mineur']],['Quelle note est la sensible de la majeur ?','sol♯',['fa♯','sol','ré']]];
+let Q3=null;
+function newQ3(){const q=Q3S[Math.floor(Math.random()*Q3S.length)];Q3={a:q[1],opts:shuffle([q[1]].concat(q[2]))};$('q3').textContent=q[0];$('o3').innerHTML=Q3.opts.map((o,i)=>'<button data-i="'+i+'">'+esc(o)+'</button>').join('');$('m3').textContent='';$('m3').className='msg'}
+$('o3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!Q3||Q3.done)return;Q3.done=true;const o=Q3.opts[+b.dataset.i];
+ for(const x of $('o3').children)if(Q3.opts[+x.dataset.i]===Q3.a)x.classList.add('good');
+ if(o===Q3.a){S.q3ok++;$('m3').textContent='Juste ! +10';$('m3').className='msg ok';gain(10)}else{b.classList.add('wrong');$('m3').textContent='Réponse : '+Q3.a+'.';$('m3').className='msg ko'}
+ setTimeout(newQ3,1500)});
+/* ---------- Niveau 4 : métronome ---------- */
+let ac=null,run=false,nextT=0,sub=0,timer=null,bpm=40;
+function unlocked(t){const i=PAL.indexOf(t);return i===0||S.pal.includes(PAL[i-1])}
+function renderPal(){$('pal').innerHTML=PAL.map(t=>'<button data-t="'+t+'" class="'+(S.pal.includes(t)?'done ':'')+(S.cur===t?'cur':'')+'"'+(unlocked(t)?'':' disabled')+'>♩ = '+t+'</button>').join('');$('pc').textContent='♩ = '+S.cur;[...$('dt').children].forEach((d,i)=>d.classList.toggle('f',i<S.cnt))}
+function setBpm(v){bpm=v;$('bpm').textContent=v;$('sl').value=v}
+$('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.cur=+b.dataset.t;S.cnt=0;setBpm(S.cur);save();renderPal();$('m4').textContent=''});
+$('sl').oninput=e=>setBpm(+e.target.value);
+function click(t,acc){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=acc===2?1500:acc===1?1000:700;g.gain.setValueAtTime(acc?0.5:0.18,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.05);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+0.06)}
+function tick(){const tri=$('tri').checked,dv=tri?3:1,dt=60/bpm/dv;while(nextT<ac.currentTime+0.12){const beat=Math.floor(sub/dv)%4,first=sub%dv===0;click(nextT,first?(beat===0?2:1):0);if(first){const b=beat,d=(nextT-ac.currentTime)*1000;setTimeout(()=>[...$('bt').children].forEach((x,i)=>x.classList.toggle('on',i===b)),Math.max(0,d))}nextT+=dt;sub++}}
+$('mp').onclick=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){$('m4').textContent='Le son n\'est pas disponible ici.';return}
+ run=!run;$('mp').textContent=run?'Arrêter':'Démarrer';if(run){nextT=ac.currentTime+0.05;sub=0;timer=setInterval(tick,25)}else{clearInterval(timer);[...$('bt').children].forEach(x=>x.classList.remove('on'))}};
+$('ok').onclick=()=>{if(S.pal.includes(S.cur)&&S.cnt===0){$('m4').textContent='Palier déjà validé : passe au suivant.';$('m4').className='msg ok';return}S.cnt++;
+ if(S.cnt>=3){S.cnt=0;if(!S.pal.includes(S.cur)){S.pal.push(S.cur);$('m4').textContent='Palier ♩ = '+S.cur+' validé ! +40';$('m4').className='msg ok';gain(40)}}else{$('m4').textContent=S.cnt+' sur 3, continue.';$('m4').className='msg ok';save()}renderPal()};
+$('ko').onclick=()=>{S.cnt=0;$('m4').textContent='Compteur remis à zéro. Respire et recommence.';$('m4').className='msg ko';save();renderPal()};
+/* ---------- Pré-étude ---------- */
+function renderWU(){$('wu').innerHTML=WU.map(w=>{const d=S.wu[w[0]]||[],m=d.length>=3,done=d.includes(today());return '<div class="w'+(m?' m':'')+'"><h3>'+esc(w[1])+'</h3><p>'+esc(w[2])+'</p><span class="u">Ouvre : '+esc(w[3])+'</span><span class="u">Réussi '+d.length+' jour(s)'+(m?' · maîtrisé':'')+'</span><button id="wb-'+w[0]+'" data-w="'+w[0]+'"'+(done?' disabled':'')+'>'+(done?'Réussi aujourd\'hui':'3 fois sans faute : valider')+'</button></div>'}).join('')}
+$('wu').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b||b.disabled)return;const k=b.dataset.w;const d=S.wu[k]||(S.wu[k]=[]);if(!d.includes(today()))d.push(today());renderWU();renderSec();gain(20)});
+const open=k=>(NEED[k]||[]).every(w=>(S.wu[w]||[]).length>0);
+/* ---------- Niveau 5 : sections ---------- */
+function renderSec(){$('sec').innerHTML=SECS.map(x=>{const v=S.sec[x[0]]||0;if(!open(x[0])){const miss=NEED[x[0]].filter(w=>!(S.wu[w]||[]).length).map(w=>WU.find(z=>z[0]===w)[1]);return '<tr><td>'+esc(x[0])+'</td><td style="white-space:nowrap">'+esc(x[1])+'</td><td class="lock" colspan="2">Verrouillée : '+esc(miss.join(', '))+'</td></tr>'}return '<tr><td>'+esc(x[0])+'</td><td style="white-space:nowrap">'+esc(x[1])+'</td><td><select data-k="'+esc(x[0])+'" id="sel-'+esc(x[0])+'" aria-label="Palier '+esc(x[0])+'"><option value="0">pas encore</option>'+PAL.map(t=>'<option value="'+t+'"'+(v===t?' selected':'')+'>♩ = '+t+'</option>').join('')+'</select></td><td class="stars">'+'★'.repeat(stars(v))+'☆'.repeat(3-stars(v))+'</td></tr>'}).join('')}
+$('sec').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const old=stars(S.sec[k]||0);S.sec[k]=+e.target.value;const d=stars(S.sec[k])-old;renderSec();if(d>0)gain(30*d);else{checkBadges();save();renderTop()}});
+/* ---------- Séance ---------- */
+function renderDay(){if(S.today.d!==today())S.today={d:today(),c:[]};const dd=new Date();$('sd').textContent='Séance du '+dd.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'})+'.';
+ $('chk').innerHTML=STEPS.map((t,i)=>'<label class="check"><input type="checkbox" id="st-'+i+'" data-i="'+i+'"'+(S.today.c.includes(i)?' checked':'')+'><span>'+esc(t)+'</span></label>').join('');$('dn').textContent=S.days.length;$('st').textContent=streak(S)}
+$('chk').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.target.checked){if(!S.today.c.includes(i))S.today.c.push(i)}else S.today.c=S.today.c.filter(x=>x!==i);
+ if(S.today.c.length===STEPS.length&&!S.days.includes(today())){S.days.push(today());renderDay();gain(25);$('m6').textContent='Séance complète ! +25';$('m6').className='msg ok'}else save();$('dn').textContent=S.days.length;$('st').textContent=streak(S)});
+let armed=false;
+$('rs').onclick=()=>{if(!armed){armed=true;$('rs').textContent='Confirmer la remise à zéro';$('m6').textContent='Clique encore pour tout effacer.';$('m6').className='msg ko';setTimeout(()=>{armed=false;$('rs').textContent='Tout remettre à zéro'},4000);return}
+ armed=false;S=def();save();$('rs').textContent='Tout remettre à zéro';$('m6').textContent='Progression effacée.';$('m6').className='msg';boot()};
+function boot(){renderWU();checkBadges();renderTop();renderPal();setBpm(S.cur);renderSec();renderDay();$('s1').textContent=S.q1s;$('r1').textContent=S.q1best;$('g2').textContent=S.scale;newQ1();newQ3();drawNeck()}
+$('cg').onclick=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let c='';const r=new Uint32Array(16);crypto.getRandomValues(r);for(let i=0;i<16;i++)c+=a[r[i]%a.length];$('code').value=c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8,12)+'-'+c.slice(12);syMsg('Code créé : note-le, puis clique Synchroniser.')};
+$('cs').onclick=()=>{const c=$('code').value.trim();if(c.length<12){syMsg('Le code doit faire au moins 12 caractères.',false);return}code=c;try{localStorage.setItem(CK,code)}catch(e){}pull()};
+function start(d){load();if(d&&d.xp!==undefined)S=Object.assign(def(),d);boot();$('code').value=code;pull()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
