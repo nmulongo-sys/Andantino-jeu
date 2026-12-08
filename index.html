@@ -96,6 +96,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .spark{display:flex;gap:3px;align-items:flex-end;height:28px}
 .spark i{width:8px;background:var(--acc);border-radius:2px}
 .rl{margin:0;padding-left:1.2em}.rl li{padding:4px 0}.rl button{min-height:32px;padding:2px 8px;margin-left:8px;font-size:13px}
+.path{margin:0;padding-left:1.3em;display:grid;gap:6px}
 .beat{display:flex;gap:8px}.beat i{width:26px;height:26px;border-radius:50%;background:var(--line)}.beat i.on{background:var(--acc)}
 @media(max-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}}
@@ -153,13 +154,25 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 
 <section class="card wide" id="gamme">
   <div class="lvl"><h2>2. La gamme de la majeur sur le bout des doigts</h2><span class="tag">+50 par gamme sans faute</span></div>
-  <p>Deux octaves en 1re position, de la 5e corde à vide jusqu'au la de la 1re corde (case 5, en allongeant le 4). Les chiffres sont les doigts de la main gauche ; les points creux sont les cordes à vide.</p>
+  <p id="gdesc"></p>
+  <div class="row" role="group" aria-label="Position"><button id="pos1" class="pri">Position I, avec cordes à vide</button><button id="pos4">Position IV, sans corde à vide</button></div>
   <div class="row">
-    <button id="gv" class="pri">Voir la gamme</button>
+    <button id="gv">Voir la gamme</button>
+    <button id="gc">Montrer le chemin</button>
     <button id="gd">Défi : clique les notes dans l'ordre</button>
     <span class="msg" id="m2"></span>
   </div>
-  <div class="fig fret"><svg id="neck" role="img" aria-label="Manche de guitare, cases 0 à 5"></svg></div>
+  <div class="scroll"><div class="fig fret" style="min-width:560px"><svg id="neck" role="img" aria-label="Manche de guitare avec la gamme de la majeur"></svg></div></div>
+  <p class="note">La ligne relie les notes dans l'ordre où on les joue : on monte corde par corde, du grave (6e ou 5e corde) vers l'aigu (1re corde), puis on redescend par le même chemin. Chiffres = doigts de la main gauche ; cercles creux = cordes à vide.</p>
+  <h3>Le chemin pour la travailler</h3>
+  <ol class="path">
+    <li><b>Une corde à la fois.</b> Les notes d'une seule corde, aller-retour, en disant leur nom à voix haute. Puis la corde suivante.</li>
+    <li><b>Deux cordes soudées.</b> Le passage d'une corde à l'autre est le moment fragile : dernière note d'une corde, première de la suivante, 10 fois.</li>
+    <li><b>Une octave.</b> La moitié de la gamme (de la à la), montée et descente, ♩ = 50 en noires.</li>
+    <li><b>Les deux octaves.</b> Montée et descente sans arrêt, ♩ = 60 en croches, main droite i-m puis m-i.</li>
+    <li><b>En triolets.</b> Trois notes par temps, comme les triolets de l'étude, en alternant i-m-a.</li>
+    <li><b>Les deux positions.</b> Quand la position I est sûre, apprends la position IV : même gamme, sans corde à vide, pour un son plus égal.</li>
+  </ol>
   <div class="row note"><span>Gammes réussies : <b id="g2">0</b></span><span>Ensuite, à la guitare : croches en i-m, ♩ = 60, trois fois sans faute, puis valide ici.</span><button id="gp">Validée à la guitare (+30)</button></div>
 </section>
 
@@ -339,30 +352,37 @@ $('o1').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!
  else{b.classList.add('wrong');S.q1s=0;$('m1').textContent='Non : c\'est '+Q1.ans+'.';$('m1').className='msg ko';save()}
  $('s1').textContent=S.q1s;$('r1').textContent=S.q1best;setTimeout(newQ1,1400)});
 /* ---------- Niveau 2 : gamme ---------- */
-const SC=[[5,0,0,'la'],[5,2,2,'si'],[5,4,4,'do♯'],[4,0,0,'ré'],[4,2,2,'mi'],[4,4,4,'fa♯'],[3,1,1,'sol♯'],[3,2,2,'la'],[2,0,0,'si'],[2,2,2,'do♯'],[2,3,3,'ré'],[1,0,0,'mi'],[1,2,2,'fa♯'],[1,4,4,'sol♯'],[1,5,4,'la']];
+const POS={1:{d:'Position I : deux octaves, de la 5e corde à vide jusqu\'au la de la 1re corde (case 5, en allongeant le 4). C\'est la position de l\'étude.',nf:5,first:'la 5e corde à vide',n:[[5,0,0,'la'],[5,2,2,'si'],[5,4,4,'do♯'],[4,0,0,'ré'],[4,2,2,'mi'],[4,4,4,'fa♯'],[3,1,1,'sol♯'],[3,2,2,'la'],[2,0,0,'si'],[2,2,2,'do♯'],[2,3,3,'ré'],[1,0,0,'mi'],[1,2,2,'fa♯'],[1,4,4,'sol♯'],[1,5,4,'la']]},4:{d:'Position IV (doigt 1 sur la case 4) : deux octaves, du la de la 6e corde (case 5, doigt 2) au la de la 1re corde (case 5). Aucune corde à vide : tous les sons ont le même timbre.',nf:8,first:'la 6e corde, case 5',n:[[6,5,2,'la'],[6,7,4,'si'],[5,4,1,'do♯'],[5,5,2,'ré'],[5,7,4,'mi'],[4,4,1,'fa♯'],[4,6,3,'sol♯'],[4,7,4,'la'],[3,4,1,'si'],[3,6,3,'do♯'],[3,7,4,'ré'],[2,5,2,'mi'],[2,7,4,'fa♯'],[1,4,1,'sol♯'],[1,5,2,'la']]}};
+let pos=1,SC=POS[1].n,hl=-1,hlT=null;
 let mode='voir',step=0;
 function drawNeck(flash){
  const s=$('neck'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const L=46,R=16,T=24,B=30,fw=(W-L-R)/5.4,sg=(H-T-B)/5;
+ const NF=POS[pos].nf,L=46,R=16,T=24,B=30,fw=(W-L-R)/(NF+.4),sg=(H-T-B)/5;
  const fx=f=>f===0?L-22:L+(f-.5)*fw,sy=n=>T+(n-1)*sg;
  let h='<rect x="'+L+'" y="'+(T-10)+'" width="'+(W-L-R)+'" height="'+(5*sg+20)+'" rx="4" fill="#3b2219"/>';
  h+='<rect x="'+(L-5)+'" y="'+(T-10)+'" width="7" height="'+(5*sg+20)+'" fill="#efe3c8"/>';
- for(let f=1;f<=5;f++)h+='<line x1="'+(L+f*fw)+'" x2="'+(L+f*fw)+'" y1="'+(T-10)+'" y2="'+(T+5*sg+10)+'" stroke="#c9b28a" stroke-width="2.5"/>';
- [3,5].forEach(f=>h+='<circle cx="'+(L+(f-.5)*fw)+'" cy="'+(T+2.5*sg)+'" r="6" fill="#fff8ec" opacity=".75"/>');
+ for(let f=1;f<=NF;f++)h+='<line x1="'+(L+f*fw)+'" x2="'+(L+f*fw)+'" y1="'+(T-10)+'" y2="'+(T+5*sg+10)+'" stroke="#c9b28a" stroke-width="2.5"/>';
+ [3,5,7].filter(f=>f<=NF).forEach(f=>h+='<circle cx="'+(L+(f-.5)*fw)+'" cy="'+(T+2.5*sg)+'" r="6" fill="#fff8ec" opacity=".75"/>');
  for(let n=1;n<=6;n++){h+='<line x1="'+(L-5)+'" x2="'+(W-R)+'" y1="'+sy(n)+'" y2="'+sy(n)+'" stroke="#e8e0d0" stroke-width="'+(0.8+n*0.35)+'"/>';h+='<text x="8" y="'+(sy(n)+5)+'" font-size="14" fill="currentColor">'+n+'</text>'}
- for(let f=1;f<=5;f++)h+='<text x="'+(L+(f-.5)*fw)+'" y="'+(H-8)+'" font-size="13" text-anchor="middle" fill="currentColor">case '+f+'</text>';
- const show=mode==='voir'?SC:SC.slice(0,step);
+ for(let f=1;f<=NF;f++)h+='<text x="'+(L+(f-.5)*fw)+'" y="'+(H-8)+'" font-size="13" text-anchor="middle" fill="currentColor">'+(fw>60?'case ':'')+f+'</text>';
+ const show=mode==='defi'?SC.slice(0,step):SC;
+ if(mode!=='defi'){h+='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f3d9a4"/></marker></defs>';for(let i=1;i<SC.length;i++){const a=SC[i-1],b=SC[i],x1=fx(a[1]),y1=sy(a[0]),x2=fx(b[1]),y2=sy(b[0]),dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1;h+='<line x1="'+(x1+dx/l*15)+'" y1="'+(y1+dy/l*15)+'" x2="'+(x2-dx/l*16)+'" y2="'+(y2-dy/l*16)+'" stroke="#f3d9a4" stroke-width="2" marker-end="url(#ar)" opacity="'+(hl<0||i<=hl?.9:.25)+'"/>'}}
  show.forEach((p,i)=>{const x=fx(p[1]),y=sy(p[0]);
+  if(i===hl)h+='<circle cx="'+x+'" cy="'+y+'" r="20" fill="none" stroke="#fff8ec" stroke-width="3"/>';
   if(p[1]===0)h+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="var(--bg)" stroke="var(--acc)" stroke-width="3"/>';
   else h+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="var(--acc)"/><text x="'+x+'" y="'+(y+5)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">'+p[2]+'</text>';
-  if(mode==='voir')h+='<text x="'+x+'" y="'+(y-18)+'" font-size="13" text-anchor="middle" fill="currentColor" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px">'+p[3]+'</text>'});
+  if(mode!=='defi')h+='<text x="'+x+'" y="'+(y-18)+'" font-size="13" text-anchor="middle" fill="currentColor" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px">'+p[3]+'</text>'});
  if(flash)h+='<circle cx="'+fx(flash[1])+'" cy="'+sy(flash[0])+'" r="14" fill="var(--bad)" opacity=".85"/>';
- for(let n=1;n<=6;n++)for(let f=0;f<=5;f++)h+='<rect data-s="'+n+'" data-f="'+f+'" x="'+(f===0?L-40:L+(f-1)*fw)+'" y="'+(sy(n)-sg/2)+'" width="'+(f===0?36:fw)+'" height="'+sg+'" fill="transparent" style="cursor:pointer"/>';
+ for(let n=1;n<=6;n++)for(let f=0;f<=NF;f++)h+='<rect data-s="'+n+'" data-f="'+f+'" x="'+(f===0?L-40:L+(f-1)*fw)+'" y="'+(sy(n)-sg/2)+'" width="'+(f===0?36:fw)+'" height="'+sg+'" fill="transparent" style="cursor:pointer"/>';
  s.innerHTML=h;
 }
 const roN=new ResizeObserver(()=>drawNeck());roN.observe($('neck'));
-$('gv').onclick=()=>{mode='voir';$('m2').textContent='';$('m2').className='msg';drawNeck()};
-$('gd').onclick=()=>{mode='defi';step=0;$('m2').textContent='Commence par la 5e corde à vide.';$('m2').className='msg';drawNeck()};
+function stopHl(){clearInterval(hlT);hl=-1}
+function setPos(n){pos=n;SC=POS[n].n;stopHl();mode='voir';$('gdesc').textContent=POS[n].d;$('pos1').className=n===1?'pri':'';$('pos4').className=n===4?'pri':'';$('m2').textContent='';drawNeck()}
+$('pos1').onclick=()=>setPos(1);$('pos4').onclick=()=>setPos(4);
+$('gv').onclick=()=>{stopHl();mode='voir';$('m2').textContent='';$('m2').className='msg';drawNeck()};
+$('gc').onclick=()=>{stopHl();mode='voir';hl=0;let dir=1;$('m2').className='msg';const show=()=>{const p=SC[hl];$('m2').textContent=p[3]+' : corde '+p[0]+', '+(p[1]===0?'à vide':'case '+p[1]+', doigt '+p[2]);drawNeck()};show();hlT=setInterval(()=>{if(hl===SC.length-1&&dir===1)dir=-1;else if(hl===0&&dir===-1){stopHl();$('m2').textContent='Montée et descente terminées. À toi !';drawNeck();return}hl+=dir;show()},900)};
+$('gd').onclick=()=>{stopHl();mode='defi';step=0;$('m2').textContent='Commence par '+POS[pos].first+'.';$('m2').className='msg';drawNeck()};
 $('neck').addEventListener('click',e=>{if(mode!=='defi')return;const r=e.target.closest('rect[data-s]');if(!r)return;const n=+r.dataset.s,f=+r.dataset.f,p=SC[step];
  if(n===p[0]&&f===p[1]){step++;if(step===SC.length){mode='voir';S.scale++;$('g2').textContent=S.scale;$('m2').textContent='Gamme complète sans faute ! +50';$('m2').className='msg ok';gain(50);drawNeck()}else{$('m2').textContent=p[3]+' : juste. Note suivante ?';$('m2').className='msg ok';drawNeck()}}
  else{$('m2').textContent='Pas celle-là. Le défi repart à zéro.';$('m2').className='msg ko';const fl=[n,f];step=0;drawNeck(fl);setTimeout(()=>drawNeck(),600)}});
@@ -450,7 +470,7 @@ $('chk').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.target.c
 let armed=false;
 $('rs').onclick=()=>{if(!armed){armed=true;$('rs').textContent='Confirmer la remise à zéro';$('m6').textContent='Clique encore pour tout effacer.';$('m6').className='msg ko';setTimeout(()=>{armed=false;$('rs').textContent='Tout remettre à zéro'},4000);return}
  armed=false;S=def();save();$('rs').textContent='Tout remettre à zéro';$('m6').textContent='Progression effacée.';$('m6').className='msg';boot()};
-function boot(){if(!S.v)S.v=vdef();renderWU();renderVal();showTab(location.hash==='#valse'||location.hash.startsWith('#v-'));checkBadges();renderTop();renderPal();setBpm(S.cur);renderSec();renderDay();$('s1').textContent=S.q1s;$('r1').textContent=S.q1best;$('g2').textContent=S.scale;newQ1();newQ3();drawNeck()}
+function boot(){setPos(pos);if(!S.v)S.v=vdef();renderWU();renderVal();showTab(location.hash==='#valse'||location.hash.startsWith('#v-'));checkBadges();renderTop();renderPal();setBpm(S.cur);renderSec();renderDay();$('s1').textContent=S.q1s;$('r1').textContent=S.q1best;$('g2').textContent=S.scale;newQ1();newQ3();drawNeck()}
 $('cg').onclick=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let c='';const r=new Uint32Array(16);crypto.getRandomValues(r);for(let i=0;i<16;i++)c+=a[r[i]%a.length];$('code').value=c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8,12)+'-'+c.slice(12);syMsg('Code créé : note-le, puis clique Synchroniser.')};
 $('cs').onclick=()=>{const c=$('code').value.trim();if(c.length<12){syMsg('Le code doit faire au moins 12 caractères.',false);return}code=c;try{localStorage.setItem(CK,code)}catch(e){}pull()};
 function start(d){load();if(d&&d.xp!==undefined)S=Object.assign(def(),d);boot();$('code').value=code;pull()}
