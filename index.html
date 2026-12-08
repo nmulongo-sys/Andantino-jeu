@@ -4,408 +4,552 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Andantino en jeu</title>
-<meta name="claude:search" content="Carnet de défis ludique pour travailler l'étude n°3 en la majeur (Andantino) de l'op. 60 de Carcassi à la guitare classique. On répond à des échauffements de pré-étude qui débloquent les phrases de l'étude, à des quiz sur les armures et les accords, on rejoue la gamme de la majeur sur un manche interactif, on valide des paliers au métronome intégré et on gagne des points, des rangs et des badges, avec une progression synchronisée entre appareils. Un second onglet prépare une audition sur une valse : plan jour par jour, notes d'aisance par partie, filages et points de reprise. Ressemble à un jeu de progression façon tableau de quêtes, aux couleurs d'une table d'harmonie et d'un manche en palissandre.">
+<meta name="claude:search" content="Cahier de travail pour guitare classique, présenté comme une méthode gravée en noir sur blanc. Un onglet détaille l'étude n°3 en la majeur (Andantino) de l'op. 60 de Carcassi : formule de main droite, carte mesure par mesure, exercices préparatoires avec geste, consigne et critère de réussite, gamme sur un manche, métronome à paliers. Un second onglet prépare une audition sur une valse anonyme du XIXe siècle : carte des 48 mesures, travail par passage, plan jour par jour, notes d'aisance, filages. Points, rangs et progression synchronisée entre appareils.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday learning, playful but precise, like a teacher's quest card
-   IDEA a guitar: spruce soundboard ground, rosewood fingerboard panels, mother-of-pearl dots
-   PICTURE the fingerboard with the A major scale, played as a challenge
-   COLOUR spruce #f3d9a4 ground, rosewood #3b2219 ink and panels, cobalt #2457d6 accent, pearl #fff8ec
-   TYPE Sora 800 display + Inter text
-   LAYOUT score band on top, then levels stacked full width; two columns above 900px, one below 600px */
-:root{color-scheme:light dark;--bg:light-dark(#f3d9a4,#1d120d);--ink:light-dark(#3b2219,#f6e7cc);--wood:light-dark(#3b2219,#2b1912);--pearl:#fff8ec;--card:light-dark(#fff4dc,#2a1a13);--line:light-dark(#d9b878,#4a3125);--acc:light-dark(#2457d6,#7fa2ff);--ok:light-dark(#1d7a3e,#6fd394);--bad:light-dark(#b3261e,#ff8a80);--muted:light-dark(#6b4a36,#c9ad8c)}
+/* VOICE a serious method book: explicit, calm, exact
+   IDEA an engraved 19th-century guitar method page with the teacher's red pencil in the margin
+   PICTURE the "mesure type": one bar laid out beat by beat, voice by voice, finger by finger
+   COLOUR white paper, engraving black, one pencil red for what must be checked, grey rules
+   TYPE Bodoni Moda titles + Source Serif 4 text
+   LAYOUT one reading column with wide tables; two columns above 900px for paired blocks; stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#111,#ecebe7);--soft:light-dark(#f4f3f0,#1e1e1e);--line:light-dark(#c9c7c1,#3b3b3b);--muted:light-dark(#55534e,#a9a69f);--red:light-dark(#b3201a,#ff7b72);--ok:light-dark(#17683a,#6fd394)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,5vw,48px);font-weight:800;text-wrap:balance}
-h2{font-size:24px;font-weight:700}
-h3{font-size:17px;font-weight:700}
-p{margin:.4em 0}
-.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.top{background:var(--wood);color:var(--pearl)}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
-.sub{color:#e9cfa4;margin-top:8px}
-.score{display:grid;gap:10px}
-.rank{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.rank b{font:800 28px Sora,sans-serif}
-.xpbar{height:14px;border-radius:7px;background:#5a3a2c;overflow:hidden}
-.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#f3d9a4,#fff8ec);width:0;transition:width .5s}
-.badges{display:flex;flex-wrap:wrap;gap:8px}
-.badge{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;font-size:13px;background:#4a2e22;color:#b89a80;border:1px solid #5a3a2c}
-.badge.on{background:var(--pearl);color:#3b2219;border-color:var(--pearl);font-weight:600}
-.badge svg{width:16px;height:16px;flex:none}
-nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--wood) 92%,var(--acc));}
-nav a{flex:none;color:var(--pearl);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #6a4a3a}
-nav a:hover,nav a:focus-visible{background:#5a3a2c}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.card.wide{grid-column:1/-1}
-.lvl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.tag{font-size:13px;color:var(--muted)}
-.fig{position:relative;min-height:170px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fret{min-height:250px;background:transparent}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-button{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--ink)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
-:root[data-theme=dark] button.pri{color:#111}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Bodoni Moda",Georgia,serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700;text-wrap:balance}
+h2{font-size:28px;font-weight:700;padding-top:10px;border-top:3px solid var(--ink)}
+h3{font:600 18px "Source Serif 4",serif;margin:0}
+p{margin:.45em 0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:28px 0 18px;border-bottom:1px solid var(--ink)}
+.hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:end}
+.sub{color:var(--muted);max-width:60ch}
+.tabs{display:flex;gap:0;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border-radius:0;border:1px solid var(--ink);background:var(--bg);margin-right:-1px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.score{display:grid;gap:6px;font-size:15px}
+.rank{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.rank b{font:700 24px "Bodoni Moda",serif}
+.xpbar{height:6px;background:var(--soft);border:1px solid var(--line)}.xpbar i{display:block;height:100%;background:var(--ink);width:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:13px;padding:2px 8px;border:1px solid var(--line);color:var(--muted)}
+.badge.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px max(4vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav a{flex:none;color:var(--ink)}
+main{padding:8px 0 60px}
+section{margin-top:36px;display:grid;gap:12px}
+.lead{font-size:18px;max-width:68ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.note{font-size:14.5px;color:var(--muted)}
+.red{color:var(--red);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--ink)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+tr.ph td{background:var(--soft);font-weight:600;border-top:1px solid var(--ink)}
+.mt{display:grid;gap:3px;font-size:14px;min-width:520px}
+.mt>div{display:grid;gap:3px;align-items:center}
+.mt .lab{font-size:13.5px;color:var(--muted);text-align:right;padding-right:8px}
+.mt .c{height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--bg)}
+.mt .c.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.mt .c.ch{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.mt .c.hold{background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px);border-color:transparent}
+.mt .c.t{border:0;font-weight:600;justify-content:flex-start;height:22px}
+.ex{border:1px solid var(--ink);padding:14px 16px;display:grid;gap:8px;background:var(--bg);align-content:start}
+.ex.m{box-shadow:inset 5px 0 0 var(--ok)}
+.ex dl{margin:0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:5px 12px;font-size:15.5px}
+.ex dt{font-size:13.5px;color:var(--muted);padding-top:2px}
+.ex dd{margin:0}
+.ex dd.r{color:var(--red);font-weight:600}
+.ex .ft{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}
+.exs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+button{font:600 15.5px "Source Serif 4",serif;min-height:44px;padding:8px 14px;border-radius:2px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg)}
 button.good{background:var(--ok);border-color:var(--ok);color:#fff}
-button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+button.wrong{background:var(--red);border-color:var(--red);color:#fff}
 button:disabled{opacity:.45;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.msg{min-height:1.6em;font-weight:600}
-.msg.ok{color:var(--ok)}.msg.ko{color:var(--bad)}
-.big{font:800 clamp(40px,7vw,64px) Sora,sans-serif;line-height:1;white-space:nowrap}
-input[type=range]{width:100%;accent-color:var(--acc);height:44px}
-select{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
-.pal{display:flex;flex-wrap:wrap;gap:8px}
-.pal button{min-width:64px;white-space:nowrap}
-.pal button.done{background:var(--ok);border-color:var(--ok);color:#fff}
-.pal button.cur{outline:3px solid var(--acc)}
-.dots{display:flex;gap:6px}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink)}.dots i.f{background:var(--ok);border-color:var(--ok)}
-table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
-th{font-size:13px;color:var(--muted);font-weight:600}
-.stars{white-space:nowrap;color:var(--acc);font-size:18px;letter-spacing:2px}
-.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
-.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok);flex:none}
-.note{font-size:13px;color:var(--muted)}
-.wu{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
-.w{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
-.w.m{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
-.w .u{font-size:13px;color:var(--muted)}
-.lock{font-size:13px;color:var(--muted)}
-.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.tabs button{background:transparent;color:var(--pearl);border-color:#6a4a3a}
-.tabs button[aria-selected=true]{background:var(--pearl);color:#3b2219;border-color:var(--pearl)}
-.vhead{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:18px;align-items:start}
-.inp{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.msg{min-height:1.5em;font-weight:600}.msg.ok{color:var(--ok)}.msg.ko{color:var(--red)}
+.big{font:700 clamp(40px,7vw,60px) "Bodoni Moda",serif;line-height:1;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--ink);height:44px}
+select,.inp{font:16px "Source Serif 4",serif;min-height:44px;border-radius:2px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 10px}
 .inp.num{width:5em}
-.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
-.day{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
-.day.today{border:2px solid var(--acc)}
-.day.past{opacity:.7}
-.day h3 span{font:400 13px Inter,sans-serif;color:var(--muted)}
-.day .check{padding:5px 0}
-.spark{display:flex;gap:3px;align-items:flex-end;height:28px}
-.spark i{width:8px;background:var(--acc);border-radius:2px}
-.rl{margin:0;padding-left:1.2em}.rl li{padding:4px 0}.rl button{min-height:32px;padding:2px 8px;margin-left:8px;font-size:13px}
-.path{margin:0;padding-left:1.3em;display:grid;gap:6px}
-.beat{display:flex;gap:8px}.beat i{width:26px;height:26px;border-radius:50%;background:var(--line)}.beat i.on{background:var(--acc)}
-@media(max-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.xpbar i{transition:none}}
+.fig{position:relative;min-height:150px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fret{min-height:250px}
+.pal{display:flex;flex-wrap:wrap;gap:6px}.pal button{white-space:nowrap}.pal button.done{background:var(--ok);border-color:var(--ok);color:#fff}.pal button.cur{outline:3px solid var(--red)}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}.dots i.f{background:var(--ok);border-color:var(--ok)}
+.beat{display:flex;gap:8px}.beat i{width:22px;height:22px;border-radius:50%;border:1px solid var(--ink)}.beat i.on{background:var(--red);border-color:var(--red)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink);flex:none}
+.check small{color:var(--muted);white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.day{border:1px solid var(--line);padding:12px 14px}
+.day.today{border:2px solid var(--red)}.day.past{opacity:.72}
+.day h3 span{font-weight:400;font-size:14px;color:var(--muted)}
+.vhead{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:18px}
+.spark{display:flex;gap:3px;align-items:flex-end;height:26px}.spark i{width:8px;background:var(--ink)}
+.rl{margin:0;padding-left:1.2em}.rl button{min-height:30px;padding:0 8px;margin-left:8px;font-size:13px}
+.path{margin:0;padding-left:1.3em;display:grid;gap:5px}
+.itin{position:relative;height:74px;min-width:520px;border-bottom:2px solid var(--ink);margin:6px 24px 26px}
+.itin i{position:absolute;bottom:-9px;width:16px;height:16px;border-radius:50%;background:var(--red);transform:translateX(-50%)}
+.itin span{position:absolute;bottom:14px;transform:translateX(-50%);font-size:13.5px;text-align:center;white-space:nowrap;line-height:1.2}
+.itin em{position:absolute;bottom:-26px;transform:translateX(-50%);font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.lock{color:var(--muted);font-size:14px}
+.stars{white-space:nowrap;letter-spacing:2px}
+@media(max-width:900px){.hd,.two,.exs,.days{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.opts{grid-template-columns:minmax(0,1fr)}.ex dl{grid-template-columns:minmax(0,1fr)}.ex dt{padding-top:6px}table{font-size:14px}th,td{padding:6px 5px}}
 </style>
 </head>
 <body>
-<header class="band top"><div class="wrap">
+<header><div class="wrap hd">
   <div>
-    <div class="tabs" role="tablist"><button role="tab" id="tab-and" aria-selected="true">Étude n°3</button><button role="tab" id="tab-val" aria-selected="false">Audition valse</button></div>
-    <h1>Andantino en jeu</h1>
-    <p class="sub">Carcassi, op. 60 n°3 en la majeur. Chaque défi réussi rapporte des points ; les paliers de métronome se débloquent comme des niveaux.</p>
+    <div class="tabs" role="tablist"><button role="tab" id="tab-and" aria-selected="true">Étude n°3, Andantino</button><button role="tab" id="tab-val" aria-selected="false">Audition : la valse</button></div>
+    <h1 id="h1">Andantino</h1>
+    <p class="sub" id="sub"></p>
   </div>
   <div class="score">
     <div class="rank"><span>Rang : <b id="rk">Débutant</b></span><span id="xpt">0 pts</span></div>
     <div class="xpbar"><i id="xpb"></i></div>
-    <div class="note" style="color:#e9cfa4" id="nxt"></div>
+    <div class="note" id="nxt"></div>
     <div class="badges" id="bdg"></div>
   </div>
 </div></header>
+
 <div id="v-and">
-<nav class="scroll" aria-label="Niveaux">
-  <a href="#pre">Pré-étude</a><a href="#armure">1. L'armure</a><a href="#gamme">2. La gamme</a><a href="#accords">3. Les accords</a><a href="#tempo">4. Métronome</a><a href="#sections">5. Sections</a><a href="#seance">Séance du jour</a>
-</nav>
-<main class="band"><div class="wrap grid">
+<nav class="scroll" aria-label="Sommaire de l'étude"><a href="#a-form">La formule</a><a href="#a-carte">Carte des 24 mesures</a><a href="#pre">Exercices préparatoires</a><a href="#gamme">Gamme</a><a href="#tempo">Métronome</a><a href="#sections">Validation</a><a href="#quiz">Questions</a><a href="#seance">Séance</a></nav>
+<main><div class="wrap">
 
-<section class="card wide" id="pre">
-  <div class="lvl"><h2>Pré-étude : les échauffements qui ouvrent l'étude</h2><span class="tag">+20 par réussite, une fois par jour et par exercice</span></div>
-  <p>Chaque échauffement isole un geste de l'étude. Réussis-le trois fois de suite sans faute, puis valide : il rapporte des points et ouvre les phrases de l'étude qui l'utilisent (niveau 5). Trois jours de réussite le rendent « maîtrisé ».</p>
-  <div class="wu" id="wu"></div>
+<section id="a-form">
+  <h2>Ce que cette étude t'apprend</h2>
+  <p class="lead">Faire chanter une mélodie à l'annulaire pendant que l'index et le majeur tricotent un arpège égal et discret, et que le pouce tient la basse. Toute l'étude répète une seule formule de main droite : <b>p-i-m, a-i-m, a-i-m, p-i-m</b>.</p>
+  <div class="scroll"><div class="mt" id="mtA"></div></div>
+  <p class="note">Lecture : une mesure à 4 temps, chaque temps divisé en triolet de croches. En rouge, les deux notes du chant (temps 2 et 3), jouées par <b>a</b> sur la 1re corde. La basse du 1er temps dure trois temps (blanche pointée) : elle doit encore sonner quand le chant entre.</p>
+  <div class="two">
+    <div><h3>Les trois plans sonores</h3>
+      <p><b>1. Le chant</b> (annulaire) : le plus fort, timbré, lié d'une note à l'autre.<br><b>2. La basse</b> (pouce) : pleine, tenue toute sa durée.<br><b>3. L'arpège</b> (index, majeur) : deux fois plus doux que le chant, parfaitement égal.</p></div>
+    <div><h3>Le test qui ne trompe pas</h3>
+      <p>Enregistre quatre mesures et écoute sans regarder la partition. Si tu peux chanter la mélodie fa♯–mi, fa♯–mi, la–sol♯, si–la à partir de l'enregistrement seul, les plans sont en place. Si tu entends surtout « ta-ta-ta », l'arpège est trop fort.</p></div>
+  </div>
 </section>
 
-<section class="card" id="armure">
-  <div class="lvl"><h2>1. L'armure</h2><span class="tag">+10 par bonne réponse</span></div>
-  <p>Trois dièses à la clé, fa♯ do♯ sol♯ : c'est la majeur, ou son relatif fa♯ mineur. Entraîne-toi à reconnaître toutes les armures jusqu'à 4 altérations.</p>
-  <div class="fig"><svg id="staff" role="img" aria-label="Portée avec armure"></svg></div>
-  <p id="q1" style="font-weight:600"></p>
-  <div class="opts" id="o1"></div>
-  <div class="row"><span class="msg" id="m1"></span></div>
-  <div class="row note"><span>Série : <b id="s1">0</b></span><span>Record : <b id="r1">0</b></span><span>Ordre des dièses : fa do sol ré la mi si. Bémols : si mi la ré sol do fa.</span></div>
+<section id="a-carte">
+  <h2>Carte des 24 mesures</h2>
+  <p>Forme binaire à reprises : <b>A</b> (m1–8) part de la majeur et s'arrête sur mi majeur, la dominante. <b>B</b> (m9–24) part de cette dominante, passe par fa♯ mineur, puis ramène le thème en la à la mesure 17.</p>
+  <div class="scroll"><table><thead><tr><th>M.</th><th>Basse (pouce)</th><th>Chant (annulaire)</th><th>Harmonie</th><th>À surveiller</th></tr></thead><tbody id="mapA"></tbody></table></div>
+  <p class="note">Relevé d'après l'édition libre du Mutopia Project. Les mesures 1 à 8 sont sûres ; pour 9 à 24, les éditions diffèrent par quelques détails : la partition donnée par ton professeur fait foi, corrige au crayon ce qui diffère. Avec une photo de ta partition, cette carte peut être mise à la note près, doigtés compris.</p>
 </section>
 
-<section class="card" id="accords">
-  <div class="lvl"><h2>3. Les accords de l'étude</h2><span class="tag">+10 par bonne réponse</span></div>
-  <p>L'étude tourne autour de trois accords : la (I), ré (IV) et mi7 (V7). Les connaître, c'est savoir où va l'harmonie et quelle note de chant mettre en valeur.</p>
-  <p id="q3" style="font-weight:600"></p>
-  <div class="opts" id="o3"></div>
-  <div class="row"><span class="msg" id="m3"></span></div>
-  <table class="note"><thead><tr><th>Degré</th><th>Accord</th><th>Notes</th></tr></thead><tbody>
-    <tr><td>I</td><td>La majeur</td><td>la, do♯, mi</td></tr>
-    <tr><td>IV</td><td>Ré majeur</td><td>ré, fa♯, la</td></tr>
-    <tr><td>V7</td><td>Mi7</td><td>mi, sol♯, si, ré</td></tr>
-  </tbody></table>
+<section id="pre">
+  <h2>Exercices préparatoires</h2>
+  <p>Six exercices, chacun tiré d'un geste précis de l'étude. Un exercice est réussi quand son <span class="red">critère</span> est rempli trois fois de suite. Valide-le alors : il compte une fois par jour (+20) et ouvre les phrases de l'étude qui en dépendent. Trois jours de réussite : acquis.</p>
+  <div class="exs" id="wu"></div>
 </section>
 
-<section class="card wide" id="gamme">
-  <div class="lvl"><h2>2. La gamme de la majeur sur le bout des doigts</h2><span class="tag">+50 par gamme sans faute</span></div>
+<section id="gamme">
+  <h2>La gamme de la majeur</h2>
   <p id="gdesc"></p>
   <div class="row" role="group" aria-label="Position"><button id="pos1" class="pri">Position I, avec cordes à vide</button><button id="pos4">Position IV, sans corde à vide</button></div>
-  <div class="row">
-    <button id="gv">Voir la gamme</button>
-    <button id="gc">Montrer le chemin</button>
-    <button id="gd">Défi : clique les notes dans l'ordre</button>
-    <span class="msg" id="m2"></span>
-  </div>
+  <div class="row"><button id="gv">Voir la gamme</button><button id="gc">Montrer le chemin</button><button id="gd">Défi : cliquer les notes dans l'ordre (+50)</button><span class="msg" id="m2"></span></div>
   <div class="scroll"><div class="fig fret" style="min-width:560px"><svg id="neck" role="img" aria-label="Manche de guitare avec la gamme de la majeur"></svg></div></div>
-  <p class="note">La ligne relie les notes dans l'ordre où on les joue : on monte corde par corde, du grave (6e ou 5e corde) vers l'aigu (1re corde), puis on redescend par le même chemin. Chiffres = doigts de la main gauche ; cercles creux = cordes à vide.</p>
-  <h3>Le chemin pour la travailler</h3>
+  <p class="note">La ligne relie les notes dans l'ordre de jeu, du grave vers l'aigu. Chiffres : doigts de la main gauche. Cercles creux : cordes à vide. Gammes réussies au défi : <b id="g2">0</b>.</p>
+  <h3>Progression de travail</h3>
   <ol class="path">
-    <li><b>Une corde à la fois.</b> Les notes d'une seule corde, aller-retour, en disant leur nom à voix haute. Puis la corde suivante.</li>
-    <li><b>Deux cordes soudées.</b> Le passage d'une corde à l'autre est le moment fragile : dernière note d'une corde, première de la suivante, 10 fois.</li>
-    <li><b>Une octave.</b> La moitié de la gamme (de la à la), montée et descente, ♩ = 50 en noires.</li>
-    <li><b>Les deux octaves.</b> Montée et descente sans arrêt, ♩ = 60 en croches, main droite i-m puis m-i.</li>
-    <li><b>En triolets.</b> Trois notes par temps, comme les triolets de l'étude, en alternant i-m-a.</li>
-    <li><b>Les deux positions.</b> Quand la position I est sûre, apprends la position IV : même gamme, sans corde à vide, pour un son plus égal.</li>
+    <li><b>Une corde à la fois</b>, aller-retour, en nommant chaque note à voix haute. Réussi : aucune hésitation sur un nom.</li>
+    <li><b>Les changements de corde</b> : dernière note d'une corde et première de la suivante, 10 fois. Réussi : aucun trou entre les deux sons.</li>
+    <li><b>Une octave</b>, de la à la, montée puis descente, en noires à ♩ = 50.</li>
+    <li><b>Deux octaves</b> en croches à ♩ = 60, main droite i-m puis m-i. Réussi : trois fois sans faute.</li>
+    <li><b>En triolets</b> à ♩ = 50, doigté i-m-a : c'est le débit de l'étude.</li>
+    <li><b>Position IV</b>, quand la position I est sûre : même gamme sans corde à vide.</li>
   </ol>
-  <div class="row note"><span>Gammes réussies : <b id="g2">0</b></span><span>Ensuite, à la guitare : croches en i-m, ♩ = 60, trois fois sans faute, puis valide ici.</span><button id="gp">Validée à la guitare (+30)</button></div>
+  <div class="row"><button id="gp">Deux octaves réussies à la guitare (+30)</button></div>
 </section>
 
-<section class="card wide" id="tempo">
-  <div class="lvl"><h2>4. Paliers de métronome</h2><span class="tag">+40 par palier validé</span></div>
-  <p>Choisis le palier débloqué, lance le métronome, joue la section en cours. Trois exécutions « sans faute » de suite valident le palier et ouvrent le suivant. Une faute remet le compteur à zéro.</p>
+<section id="tempo">
+  <h2>Métronome et paliers</h2>
+  <p>Un palier se valide par <b>trois exécutions de suite sans faute</b> de la phrase en cours. « Sans faute » veut dire : notes justes, doigtés respectés, triolets égaux, chant audible au-dessus de l'arpège. Une faute remet le compteur à zéro ; deux échecs au même palier : redescends d'un cran.</p>
   <div class="pal" id="pal"></div>
-  <div class="grid" style="gap:16px">
-    <div style="display:grid;gap:10px">
-      <div class="row"><span class="big"><span id="bpm">40</span></span><span>♩ par minute</span></div>
+  <div class="two">
+    <div style="display:grid;gap:8px">
+      <div class="row"><span class="big" id="bpm">40</span><span>♩ par minute</span></div>
       <input type="range" id="sl" min="40" max="132" value="40" aria-label="Tempo">
-      <div class="row">
-        <button class="pri" id="mp">Démarrer</button>
-        <label class="row" style="gap:6px"><input type="checkbox" id="tri" checked style="width:22px;height:22px"> Entendre les triolets</label>
-      </div>
+      <div class="row"><button class="pri" id="mp">Démarrer</button><label class="row" style="gap:6px"><input type="checkbox" id="tri" checked style="width:22px;height:22px"> Faire entendre les triolets</label></div>
       <div class="beat" id="bt"><i></i><i></i><i></i><i></i></div>
     </div>
-    <div style="display:grid;gap:10px;align-content:start">
+    <div style="display:grid;gap:8px;align-content:start">
       <h3>Palier <span id="pc">♩ = 40</span></h3>
       <div class="dots" id="dt"><i></i><i></i><i></i></div>
       <div class="row"><button class="good" id="ok">Sans faute</button><button class="wrong" id="ko">Faute</button></div>
       <span class="msg" id="m4"></span>
-      <p class="note">Le tempo cible de l'Andantino est ♩ = 66, ou 72 si ton professeur le souhaite.</p>
+      <p class="note">Andantino : un peu plus allant qu'Andante. Vise ♩ = 60 à 66 ; 72 seulement si ton professeur le demande. Mieux vaut 56 chanté que 72 mécanique.</p>
     </div>
   </div>
 </section>
 
-<section class="card" id="sections">
-  <div class="lvl"><h2>5. Les sections</h2><span class="tag">+30 par étoile</span></div>
-  <p>Note le meilleur palier validé pour chaque phrase. Une étoile à ♩ = 48, deux à 60, trois à 66. Une phrase reste verrouillée tant que ses échauffements ne sont pas réussis au moins une fois.</p>
-  <table class="stack"><thead><tr><th>Phrase</th><th>Mesures</th><th>Meilleur palier</th><th>Étoiles</th></tr></thead><tbody id="sec"></tbody></table>
-  <p class="note">Numérotation selon l'édition Mutopia (A = 8 mesures, B = 16 mesures) ; ajuste si ta partition diffère.</p>
+<section id="sections">
+  <h2>Validation phrase par phrase</h2>
+  <p>Note le meilleur palier validé pour chaque phrase : ★ à ♩ = 48, ★★ à 60, ★★★ à 66 (+30 par étoile). Une phrase s'ouvre quand ses exercices préparatoires ont été réussis au moins une fois.</p>
+  <table><thead><tr><th>Phrase</th><th>Mesures</th><th>Meilleur palier</th><th>Étoiles</th></tr></thead><tbody id="sec"></tbody></table>
 </section>
 
-<section class="card" id="seance">
-  <div class="lvl"><h2>Séance du jour</h2><span class="tag">+25 la séance complète</span></div>
-  <p id="sd" class="note"></p>
-  <div id="chk"></div>
-  <div class="row"><span>Jours travaillés : <b id="dn">0</b></span><span>Série en cours : <b id="st">0</b> jour(s)</span></div>
-  <div class="row"><button id="rs">Tout remettre à zéro</button><span class="msg" id="m6"></span></div>
-  <h3 style="margin-top:8px">Synchroniser téléphone, tablette et PC</h3>
-  <p class="note">Ton code de synchronisation identifie ta progression. Saisis le même code sur chaque appareil ; garde-le pour toi, il sert de clé.</p>
-  <div class="row"><input id="code" type="text" autocomplete="off" spellcheck="false" placeholder="au moins 12 caractères" style="font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;flex:1 1 14em"><button id="cg">Créer un code</button><button class="pri" id="cs">Synchroniser</button></div>
-  <span class="msg" id="sy"></span>
-</section>
-
-</div></main>
-</div>
-<div id="v-val" hidden>
-<nav class="scroll" aria-label="Audition"><a href="#v-carte">Carte</a><a href="#v-plan">Plan de bataille</a><a href="#v-eval">Aisance</a><a href="#v-filage">Filages</a><a href="#v-rep">Points de reprise</a><a href="#v-met">Métronome 3/4</a></nav>
-<main class="band"><div class="wrap grid">
-<section class="card wide" id="v-top">
-  <div class="lvl"><h2>Audition : <span id="vt">la valse</span></h2><span class="tag">Mardi 15 décembre 2026</span></div>
-  <div class="vhead">
-    <div><span class="big" id="vj">J-7</span><p class="note" id="vjn"></p></div>
-    <div><span class="big" id="vr">0 %</span><p class="note">Indice de préparation : moyenne des dernières notes d'aisance et filages sans arrêt.</p></div>
-    <div style="display:grid;gap:8px"><label class="note" for="vname">Titre et compositeur de la valse</label><input id="vname" type="text" class="inp" placeholder="ex. Valse en mi mineur, Tárrega"></div>
+<section id="quiz">
+  <h2>Questions de théorie</h2>
+  <div class="two">
+    <div style="display:grid;gap:10px;align-content:start">
+      <h3>Lire une armure</h3>
+      <p class="note">Dièses : la tonalité majeure est un demi-ton au-dessus du dernier dièse (sol♯ → la majeur). Bémols : c'est l'avant-dernier bémol. Le relatif mineur est une tierce mineure sous la tonique majeure.</p>
+      <div class="fig"><svg id="staff" role="img" aria-label="Portée avec armure"></svg></div>
+      <p id="q1" style="font-weight:600"></p>
+      <div class="opts" id="o1"></div>
+      <span class="msg" id="m1"></span>
+      <p class="note">Série : <b id="s1">0</b> · record : <b id="r1">0</b> · +10 par bonne réponse</p>
+    </div>
+    <div style="display:grid;gap:10px;align-content:start">
+      <h3>L'harmonie de l'étude</h3>
+      <p class="note">Savoir quel accord porte chaque mesure dit quelle note du chant est une tension et laquelle est un repos : on appuie la tension, on relâche la résolution.</p>
+      <p id="q3" style="font-weight:600"></p>
+      <div class="opts" id="o3"></div>
+      <span class="msg" id="m3"></span>
+    </div>
   </div>
 </section>
-<section class="card wide" id="v-carte">
-  <div class="lvl"><h2>Carte de la valse</h2><span class="tag">48 mesures, 3/4, ♩. = 72</span></div>
-  <p><b>Ordre de jeu : A, B, C, C (reprise), puis D.C. : A, B jusqu'à Fine (m32).</b> La partie C est donc jouée deux fois d'affilée, et la valse finit sur B, pas sur C.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Partie</th><th>Mesures</th><th>Ton</th><th>Ce qui s'y passe</th><th>Pièges</th></tr></thead><tbody>
-    <tr><td>A</td><td>1–16</td><td>sol majeur</td><td>Thème 1 : mélodie en blanches pointées au-dessus de la basse ré ; deux phrases de 8 (m1–8, m9–16)</td><td>m14 : a-i-m (fa♯ mi fa♯) ; m15–16 : accord a-m-i tenu, basse en p</td></tr>
-    <tr><td>B</td><td>17–32</td><td>sol majeur</td><td>Thème 2, mp : si puis la aigus sur basses mi et la ; reprise du thème en m25 ; Fine en m32</td><td>m19–20 et m27–28 : ½ barré V (do corde 3, mi corde 2) ; m30–32 comme m14–16</td></tr>
-    <tr><td>C</td><td>33–48</td><td>do majeur</td><td>Trio, mf, cresc. m39–44 ; deux phrases (m33–40, m41–48) ; reprise</td><td>Fa naturel (m35–38, m43–46) ; m38 : a-i-m 4-1-1 avec déplacement ; m46–48 : cadence finale</td></tr>
-  </tbody></table></div>
-</section>
-<section class="card wide" id="v-plan">
-  <div class="lvl"><h2>Plan de bataille, jour par jour</h2><span class="tag">+10 par tâche cochée</span></div>
-  <p>La partie C, moins sûre, passe en premier chaque jour, quand l'attention est fraîche. A et B restent entretenues par un passage par jour. À partir de samedi, on ne construit plus : on filme, on répare, on se repose.</p>
-  <div class="days" id="vdays"></div>
-</section>
-<section class="card" id="v-eval">
-  <div class="lvl"><h2>Aisance par partie</h2><span class="tag">Note du jour, de 1 à 5</span></div>
-  <p class="note">1 = je m'arrête, 2 = je passe avec des accrocs, 3 = propre mais tendu, 4 = propre et détendu, 5 = je peux jouer en pensant à la musique. Objectif : 4 partout le samedi.</p>
-  <table><thead><tr><th>Partie</th><th>Note du jour</th><th>Évolution</th></tr></thead><tbody id="vev"></tbody></table>
-</section>
-<section class="card" id="v-filage">
-  <div class="lvl"><h2>Test de filage complet</h2><span class="tag">+20 par filage noté</span></div>
-  <p>Joue toute la valse une fois, sans t'arrêter quoi qu'il arrive, comme devant le jury. Puis note honnêtement.</p>
-  <div class="row"><label class="note" for="vstop">Arrêts</label><input id="vstop" type="number" min="0" max="20" value="0" class="inp num"><label class="note" for="verr">Accrocs</label><input id="verr" type="number" min="0" max="50" value="0" class="inp num"><label class="note" for="vwhere">Où ?</label><input id="vwhere" type="text" class="inp" placeholder="ex. C, mesure 5" style="flex:1 1 10em"></div>
-  <div class="row"><button class="pri" id="vadd">Enregistrer le filage</button><span class="msg" id="vfm"></span></div>
-  <div class="dots" id="vdots" title="Trois filages de suite sans arrêt"><i></i><i></i><i></i></div>
-  <p class="note">Prêt pour le jury : trois filages de suite sans arrêt.</p>
-  <table class="stack"><thead><tr><th>Date</th><th>Arrêts</th><th>Accrocs</th><th>Où</th></tr></thead><tbody id="vruns"></tbody></table>
-</section>
-<section class="card" id="v-rep">
-  <div class="lvl"><h2>Points de reprise</h2><span class="tag">Ton filet de sécurité</span></div>
-  <p>Un point de reprise est un endroit où tu sais repartir instantanément si tu te perds : début de phrase, retour du thème, basse marquante. Prévois-en au moins deux par partie, surtout dans C, et entraîne-toi à y sauter à froid.</p>
-  <div class="row"><input id="vrin" type="text" class="inp" placeholder="ex. C, mesure 9 : retour de la basse mi" style="flex:1 1 14em"><button id="vradd">Ajouter</button></div>
-  <ul id="vrl" class="rl"></ul>
-  <button id="vrdraw">Tirer un point au hasard</button><span class="msg" id="vrm"></span>
-</section>
-<section class="card" id="v-met">
-  <div class="lvl"><h2>Métronome 3/4</h2><span class="tag">Premier temps marqué</span></div>
-  <p class="note">Indication de la partition : ♩. = 72, une pulsation par mesure. Étudie d'abord en 3 temps (♩), puis passe à un clic par mesure. Travaille C à 70 %, puis 85 %, puis au tempo d'audition ; le jour J, joue au tempo que tu maîtrises, jamais plus vite.</p>
-  <label class="row" style="gap:6px"><input type="checkbox" id="vbar" style="width:22px;height:22px"> Un clic par mesure (♩.)</label>
-  <div class="row"><span class="big" id="vbpm">72</span><span id="vunit">♩. par minute</span></div>
-  <input type="range" id="vsl" min="40" max="200" value="72" aria-label="Tempo de la valse">
-  <div class="row"><button class="pri" id="vmp">Démarrer</button><span class="note">Tempo d'audition :</span><button id="vset">Retenir ce tempo</button><b id="vtar"></b></div>
-  <div class="beat" id="vbt"><i></i><i></i><i></i></div>
+
+<section id="seance">
+  <h2>Séance du jour</h2>
+  <p id="sd" class="note"></p>
+  <div id="chk"></div>
+  <div class="row"><span>Jours travaillés : <b id="dn">0</b></span><span>Série en cours : <b id="st">0</b> jour(s)</span><span class="msg" id="m6"></span></div>
+  <h3>Synchroniser téléphone, tablette et PC</h3>
+  <p class="note">Ton code de synchronisation identifie ta progression. Saisis le même code sur chaque appareil ; garde-le pour toi, il sert de clé.</p>
+  <div class="row"><input id="code" type="text" autocomplete="off" spellcheck="false" placeholder="au moins 12 caractères" class="inp" style="flex:1 1 14em"><button id="cg">Créer un code</button><button class="pri" id="cs">Synchroniser</button></div>
+  <span class="msg" id="sy"></span>
+  <div class="row"><button id="rs">Tout remettre à zéro</button></div>
 </section>
 </div></main>
 </div>
+
+<div id="v-val" hidden>
+<nav class="scroll" aria-label="Sommaire de l'audition"><a href="#v-top">État</a><a href="#v-form">La formule</a><a href="#v-carte">Carte des 48 mesures</a><a href="#v-pass">Travail par passage</a><a href="#v-plan">Plan jusqu'à mardi</a><a href="#v-eval">Aisance</a><a href="#v-filage">Filages</a><a href="#v-rep">Reprises</a><a href="#v-met">Métronome</a></nav>
+<main><div class="wrap">
+
+<section id="v-top">
+  <h2>Où tu en es</h2>
+  <div class="vhead">
+    <div><span class="big" id="vj">J-7</span><p class="note" id="vjn"></p></div>
+    <div><span class="big" id="vr">0 %</span><p class="note">Indice de préparation : 70 % pour tes dernières notes d'aisance, 30 % pour les filages sans arrêt enchaînés (maximum à trois).</p></div>
+    <div style="display:grid;gap:6px;align-content:start"><label class="note" for="vname">Titre affiché</label><input id="vname" type="text" class="inp"></div>
+  </div>
+</section>
+
+<section id="v-form">
+  <h2>Comment cette valse est faite</h2>
+  <p class="lead">Presque toutes les mesures ont la même forme : au 1er temps, une note de chant et une basse frappées ensemble et tenues trois temps ; aux 2e et 3e temps, deux notes d'accompagnement légères. La partition le dit : <b>« butez la ligne mélodique et pincez l'arpège »</b>.</p>
+  <div class="scroll"><div class="mt" id="mtV"></div></div>
+  <p class="note">Buter : après avoir joué, le doigt vient se poser sur la corde voisine ; le son est plus rond et plus fort. Pincer : le doigt repart vers la paume sans toucher la corde voisine ; le son est plus léger. Le chant est buté par <b>a</b>, l'accompagnement pincé par <b>i</b> puis <b>m</b>.</p>
+  <h3>L'itinéraire du thème A sur la 1re corde (m1 à m5)</h3>
+  <div class="scroll"><div class="itin" id="itin"></div></div>
+  <p class="note">Les cinq premières notes du chant se jouent toutes sur la 1re corde, de la case 10 à la case 2. Les traits obliques de la partition indiquent que le doigt 4 <b>glisse sur la corde sans la quitter</b> de la case 12 à la 7, puis à la 3. Les cordes à vide sol et si de l'accompagnement te laissent le 3e temps pour voyager.</p>
+</section>
+
+<section id="v-carte">
+  <h2>Carte des 48 mesures</h2>
+  <p><b>Ordre de jeu : A, B, C, C (reprise), puis da capo : A et B jusqu'à « Fine » (m32).</b> Tu joues donc 96 mesures : C deux fois de suite, et la valse finit sur B. À ♩. = 72, cela dure environ une minute vingt.</p>
+  <div class="scroll"><table><thead><tr><th>M.</th><th>Chant (1re corde sauf mention)</th><th>Basse</th><th>Temps 2 et 3</th><th>Accord</th><th>À surveiller</th></tr></thead><tbody id="mapV"></tbody></table></div>
+  <p class="note">Relevé de ta partition (p. 9). « c1 case 3, d4 » veut dire : 1re corde, 3e case, 4e doigt.</p>
+</section>
+
+<section id="v-pass">
+  <h2>Travail par passage</h2>
+  <p>Neuf passages, du geste de base à la cadence finale. Les passages 6 à 9 concernent la partie C, la moins sûre : ils passent en premier dans chaque séance. Chaque fiche dit quoi entendre, comment faire, combien de fois, et à quoi reconnaître que c'est acquis.</p>
+  <div class="exs" id="vpass"></div>
+</section>
+
+<section id="v-plan">
+  <h2>Plan jusqu'à mardi 15 décembre</h2>
+  <p>Séances de 35 à 45 minutes. Jusqu'à vendredi on construit C ; samedi on joue en conditions d'audition ; dimanche on répare ; lundi on allège. <b>On ne répète jamais en boucle au tempo un passage qui accroche : on redescend d'un palier.</b> Paliers en noires : 120, 144, 168, 192, puis à la mesure ♩. = 64 et 72.</p>
+  <div class="days" id="vdays"></div>
+</section>
+
+<section id="v-eval">
+  <h2>Mesurer ton aisance</h2>
+  <p>Chaque jour, après le travail, joue chaque partie <b>une seule fois</b>, sans échauffement préalable de cette partie, et note ce premier essai : c'est lui qui ressemble à l'audition.</p>
+  <table class="note"><tbody>
+    <tr><td class="n">1</td><td>Je m'arrête ou je dois reprendre.</td></tr>
+    <tr><td class="n">2</td><td>Je vais au bout, avec des accrocs audibles ou un tempo qui flotte.</td></tr>
+    <tr><td class="n">3</td><td>Propre, mais je dois surveiller mes doigts ; épaules ou main crispées.</td></tr>
+    <tr><td class="n">4</td><td>Propre et détendu ; je pense aux nuances, plus aux notes.</td></tr>
+    <tr><td class="n">5</td><td>Je peux le jouer en parlant, ou en regardant ailleurs que le manche.</td></tr>
+  </tbody></table>
+  <p><span class="red">Objectif : 4 partout samedi soir.</span> Une ligne restée à 2 ou moins désigne le passage à travailler le lendemain en premier.</p>
+  <table><thead><tr><th>Partie</th><th>Note du jour</th><th>Évolution</th></tr></thead><tbody id="vev"></tbody></table>
+</section>
+
+<section id="v-filage">
+  <h2>Filage complet</h2>
+  <p>Un filage, c'est la valse entière dans l'ordre d'audition (A, B, C, C, A, B jusqu'à Fine), <b>une seule fois, sans jamais s'arrêter</b>. Si tu te trompes, tu continues en rythme, quitte à ne jouer que la basse ou que le chant pendant une mesure : c'est exactement ce qu'il faudra faire devant le jury.</p>
+  <p class="note">Arrêt : la pulsation s'est interrompue. Accroc : une note fausse, étouffée ou manquée, mais la pulsation a continué.</p>
+  <div class="row"><label class="note" for="vstop">Arrêts</label><input id="vstop" type="number" min="0" max="20" value="0" class="inp num"><label class="note" for="verr">Accrocs</label><input id="verr" type="number" min="0" max="50" value="0" class="inp num"><label class="note" for="vwhere">Où ?</label><input id="vwhere" type="text" class="inp" placeholder="ex. m38, m46" style="flex:1 1 10em"></div>
+  <div class="row"><button class="pri" id="vadd">Enregistrer le filage (+20)</button><span class="msg" id="vfm"></span></div>
+  <div class="row"><div class="dots" id="vdots"><i></i><i></i><i></i></div><span class="red">Prêt : trois filages de suite sans arrêt, avec trois accrocs au plus.</span></div>
+  <table><thead><tr><th>Date</th><th>Arrêts</th><th>Accrocs</th><th>Où</th></tr></thead><tbody id="vruns"></tbody></table>
+</section>
+
+<section id="v-rep">
+  <h2>Points de reprise</h2>
+  <p>Huit endroits où tu dois pouvoir repartir à froid, sans élan. Exercice : tire un point au hasard, pose les deux mains en silence, compte une mesure, joue quatre mesures. Réussi quand les huit points partent du premier coup.</p>
+  <div class="row"><button class="pri" id="vrdraw">Tirer un point au hasard</button><span class="msg" id="vrm"></span></div>
+  <ul id="vrl" class="rl"></ul>
+  <div class="row"><input id="vrin" type="text" class="inp" placeholder="ajouter un point, ex. m29 : ré7 avant la cadence" style="flex:1 1 14em"><button id="vradd">Ajouter</button></div>
+</section>
+
+<section id="v-met">
+  <h2>Métronome de la valse</h2>
+  <p>La partition demande d'étudier d'abord à trois temps, puis de jouer avec <b>une pulsation par mesure</b>, ♩. = 72. En noires, cela fait ♩ = 216 : on y arrive par paliers, pas d'un coup.</p>
+  <div class="two">
+    <div style="display:grid;gap:8px">
+      <div class="row"><span class="big" id="vbpm">72</span><span id="vunit">♩. par minute</span></div>
+      <input type="range" id="vsl" min="40" max="220" value="72" aria-label="Tempo de la valse">
+      <label class="row" style="gap:6px"><input type="checkbox" id="vbar" style="width:22px;height:22px"> Un clic par mesure (♩.)</label>
+      <div class="row"><button class="pri" id="vmp">Démarrer</button><button id="vset">Retenir comme tempo d'audition</button><b id="vtar"></b></div>
+      <div class="beat" id="vbt"><i></i><i></i><i></i></div>
+    </div>
+    <table><thead><tr><th>Palier</th><th>En noires</th><th>À la mesure</th></tr></thead><tbody>
+      <tr><td>55 %</td><td class="n">♩ = 120</td><td></td></tr><tr><td>67 %</td><td class="n">♩ = 144</td><td></td></tr><tr><td>78 %</td><td class="n">♩ = 168</td><td class="n">♩. = 56</td></tr><tr><td>89 %</td><td class="n">♩ = 192</td><td class="n">♩. = 64</td></tr><tr><td>100 %</td><td class="n">♩ = 216</td><td class="n">♩. = 72</td></tr>
+    </tbody></table>
+  </div>
+  <p class="note">Le jour de l'audition, prends le tempo auquel ton filage est propre, même si c'est ♩. = 64. Un jury entend une valse sûre, pas un chiffre.</p>
+</section>
+</div></main>
+</div>
+
 <script>
 {
 const KEY='andantino-jeu-v1';
 const RANKS=[[0,'Débutant'],[150,'Apprenti'],[400,'Compagnon'],[800,'Interprète'],[1300,'Virtuose']];
 const PAL=[40,44,48,54,60,66,72];
 const SECS=[['A1','1–4'],['A2','5–8'],['B1','9–12'],['B2','13–16'],['B3','17–20'],['B4','21–24'],['Tout','1–24']];
+const STEPS=[['Gamme de la majeur, étape du jour','5 min'],['Exercices préparatoires 1 à 3 (formule, chant, basse)','10 min'],['Exercice préparatoire de la phrase du jour (4, 5 ou 6)','5 min'],['Phrase du jour au métronome, règle des trois','15 min'],['Enchaînement de tout ce qui est acquis, sans arrêt, puis une ligne dans le journal','5 min']];
+/* fiches : [id, titre, mesures, but, geste, consigne, réussite, piège] */
 const WU=[
- ['g','Gamme de la majeur','Deux octaves en 1re position (niveau 2), croches en i-m, ♩ = 60. Le doigté de l\'étude y passe presque entier.','toute l\'étude'],
- ['t','Triolets à vide','Cordes ③ ② ① à vide en triolets réguliers, avec le motif de main droite de ta 1re mesure (souvent p-i-m ou i-m-a), métronome triolets activé, ♩ = 50 puis 66.','l\'accompagnement de A et B'],
- ['c','Chant sur arpège','Une note de chant en noire sur la 1re corde, jouée par a, plus forte ; triolets à vide pianissimo dessous. Deux plans sonores bien distincts.','la mélodie de A et B'],
- ['h','Enchaînement la, ré, mi7, la','Accords plaqués, un par temps, ♩ = 60, en gardant les doigts communs et sans couper le son entre deux accords.','l\'harmonie de A'],
- ['b','Basses tenues','Plaquer l\'accord de la mesure, garder les doigts posés, arpéger en triolets sans lever la basse : elle doit sonner jusqu\'à sa fin.','les basses de B'],
- ['d','Passage difficile de B','Les 2 mesures de B marquées D sur ta partition (barré ou déplacement), seules, puis avec la note d\'avant et celle d\'après.','la partie B']
+ ['t','1. La formule à vide','toute l\'étude','Douze notes parfaitement égales par mesure, sans accent parasite.','Main droite seule : p sur la 5e corde, i sur la 3e, m sur la 2e, a sur la 1re. Joue p-i-m, a-i-m, a-i-m, p-i-m. Le poignet ne bouge pas ; seuls les doigts travaillent.','Métronome sur « triolets », ♩ = 50. Huit mesures sans t\'arrêter. Puis ♩ = 60.','Enregistre-toi : aucune note ne dépasse, aucun triolet ne ressemble à « long-court-court ».','Le pouce qui tire la main vers le bas à chaque basse. Remède : regarde le dos de ta main, il ne doit pas bouger entre les temps.'],
+ ['c','2. Le chant à l\'annulaire','toute l\'étude','Sur la même formule à vide, la 1re corde sonne nettement plus fort que les 3e et 2e.','Même formule. L\'annulaire attaque plus profondément dans la corde ; i et m effleurent. Ne force pas avec le bras : la différence vient de la profondeur de l\'attaque.','♩ = 50, huit mesures. Fais d\'abord l\'exagération : a très fort, i-m presque inaudibles. Puis ramène à un équilibre musical.','Quelqu\'un qui écoute de dos peut dire sur quels temps tombe le chant (2 et 3).','Accentuer aussi le pouce du 4e temps : la basse y est une simple noire de relance, plus légère que celle du 1er temps.'],
+ ['b','3. La basse tenue','toute l\'étude','La basse du 1er temps sonne encore pendant les temps 2 et 3.','Mesure 1 : joue la basse la (5e corde à vide), puis la formule complète avec fa♯ et mi au chant. Écoute la basse sous le chant. Le pouce ne revient pas se poser sur sa corde avant le 4e temps.','♩ = 46. Mesure 1 quatre fois, puis mesures 1 à 4.','À l\'enregistrement, on entend la basse durer trois temps pleins à chaque mesure.','À la mesure 2, la basse sol♯ est tenue par un doigt de la main gauche : s\'il se relève trop tôt, la basse s\'éteint. Il reste posé jusqu\'au 4e temps.'],
+ ['h','4. Les accords de A en blocs','m1–8','Les changements de main gauche de la partie A, sans le souci de la main droite.','Plaque d\'un coup (p-i-m-a ensemble) l\'accord de chaque mesure : basse, deux notes intérieures et première note du chant. Avant chaque changement, repère le doigt qui reste et celui qui bouge.','Un accord par mesure, en rondes, ♩ = 60. Huit mesures enchaînées, quatre fois.','Aucun silence entre deux accords ; chaque corde sonne clair, sans frise.','Mesures 6 à 8 (basse la♯, puis si, puis mi) : c\'est le passage vers la dominante. Travaille-le seul avant d\'enchaîner.'],
+ ['g','5. La gamme de la majeur','toute l\'étude','Connaître sans réfléchir les notes et les doigtés de la tonalité.','Voir la section « La gamme de la majeur » : positions, chemin et progression.','Étape du jour de la progression, puis deux octaves en croches à ♩ = 60.','Trois montées et descentes de suite sans faute ni hésitation.','Les trois dièses : fa♯, do♯, sol♯. Le sol♯ de la 3e corde (case 1) est celui qu\'on oublie.'],
+ ['d','6. Le pont de B','m13–16','Passer par fa♯ mineur et revenir au thème sans rupture.','Mesure 13 : la basse monte à mi♯ (même case que fa naturel). Mesure 15 : le chant monte de si à si♯ (même case que do naturel). Mesure 16 : accord de do♯ majeur, puis quatre croches do♯–ré–si–mi qui ramènent le thème.','Très lent, ♩ = 40, mesures 13 à 17, cinq fois. Nomme les altérations à voix haute la première fois.','Tu enchaînes 13 à 17 sans ralentir à la mesure 16.','Les croches de la mesure 16 ne sont plus des triolets : deux notes par temps, pas trois. Compte « 3-et-4-et ».']
 ];
-const NEED={A1:['g','t','c','h'],A2:['g','t','c','h'],B1:['g','t','c','b'],B2:['g','t','c','b','d'],B3:['g','t','c','b','d'],B4:['g','t','c','b','d'],Tout:['g','t','c','h','b','d']};
-const STEPS=['Pré-étude : les échauffements du jour (gamme, triolets, chant), 10 min','Échauffements ciblés de la section du jour (accords, basses, passage D), 5 min','Section du jour au métronome, règle des trois, 15 min','Entretien de ce qui est acquis, 5 min','Enchaînement sans arrêt et une ligne au journal, 5 min'];
+const NEED={A1:['t','c','b','g'],A2:['t','c','b','g','h'],B1:['t','c','b','g'],B2:['t','c','b','g','d'],B3:['t','c','b','g','h'],B4:['t','c','b','g','h'],Tout:['t','c','b','g','h','d']};
+const MAPA=[
+ ['A, 1re phrase : exposé du thème en la majeur'],
+ [1,'la (5e à vide)','fa♯ – mi','la majeur (I)','fa♯ est une appoggiature : appuie-la, relâche sur mi.'],
+ [2,'sol♯','fa♯ – mi','mi, basse sol♯ (V)','Même chant, harmonie nouvelle : la basse descend d\'un demi-ton.'],
+ [3,'mi (6e à vide)','la – sol♯','mi7 (V7)','Sommet provisoire de la phrase sur la.'],
+ [4,'la','si – la','la majeur (I)','Repos : fin de la 1re phrase, respire.'],
+ ['A, 2e phrase : départ vers la dominante'],
+ [5,'la','sol♯ – fa♯','la majeur','Le chant redescend ; garde l\'intensité.'],
+ [6,'la♯','fa♯ – mi','accord diminué sur la♯','La basse monte d\'un demi-ton : tension. Léger crescendo.'],
+ [7,'si, puis si (blanches)','mi – ré♯','si7 (dominante de mi)','Deux basses dans la mesure ; ré♯ est étranger à la majeur.'],
+ [8,'mi','mi, puis silence','mi majeur (V)','Arrêt sur la dominante. Reprise.'],
+ ['B, 1re phrase : pédale de dominante'],
+ [9,'mi (tenu)','fa♯ – mi','mi majeur','La basse mi reste quatre mesures : seul le dessus bouge.'],
+ [10,'mi','sol♯ – fa♯','la sur basse mi',''],
+ [11,'mi','sol♮ – fa♯','diminué sur basse mi','Sol naturel : bécarre à ne pas manquer.'],
+ [12,'mi','la – sol♯','si7 sur basse mi',''],
+ ['B, 2e phrase : vers fa♯ mineur'],
+ [13,'mi♯','la – sol♯','diminué sur mi♯','La basse quitte enfin mi : mi♯ attire fa♯.'],
+ [14,'fa♯ (blanches)','la – la','fa♯ mineur (relatif)','Couleur mineure : plus doux.'],
+ [15,'ré (blanches)','si – si♯','ré majeur, puis tension','si♯ se joue comme do naturel et monte vers do♯.'],
+ [16,'do♯','do♯, puis croches do♯ ré si mi','do♯ majeur','Croches de retour : deux par temps, sans presser.'],
+ ['B, 3e phrase : retour du thème sur pédale de la'],
+ [17,'la','fa♯ – mi','la majeur','Le thème revient : même caractère qu\'à la mesure 1.'],
+ [18,'la','la – sol♯','mi7 sur basse la',''],
+ [19,'la','fa♯ – mi','la majeur',''],
+ [20,'la','si – la','la majeur','Sommet avant la cadence.'],
+ ['B, 4e phrase : cadence finale'],
+ [21,'fa♯','si – la♯','fa♯7','la♯ : note sensible vers si.'],
+ [22,'ré (ronde)','do♯ – si – ré','si mineur sur basse ré','Trois notes de chant dans cette mesure.'],
+ [23,'ré♯, puis mi','fa♯ – mi','diminué, puis mi7','Élargis très légèrement avant l\'arrivée.'],
+ [24,'la','la','la majeur (I)','Dernier accord posé, laisse résonner.']
+];
 const BADGES=[
- ['arm','Maître de l\'armure','10 bonnes réponses d\'affilée',s=>s.q1best>=10],
- ['gam','Gamme au bout des doigts','3 gammes sans faute',s=>s.scale>=3],
- ['acc','Harmoniste','10 accords trouvés',s=>s.q3ok>=10],
- ['pre','Échauffé','Les 6 échauffements réussis',s=>WU.every(w=>(s.wu[w[0]]||[]).length>0)],
+ ['pre','Préparé','Les 6 exercices préparatoires réussis',s=>WU.every(w=>(s.wu[w[0]]||[]).length>0)],
+ ['gam','Gamme sue','3 gammes sans faute',s=>s.scale>=3],
+ ['arm','Armures','10 bonnes réponses d\'affilée',s=>s.q1best>=10],
  ['p54','Mi-chemin','Palier ♩ = 54 validé',s=>s.pal.includes(54)],
  ['p66','Andantino','Palier ♩ = 66 validé',s=>s.pal.includes(66)],
  ['str','Régularité','7 jours de suite',s=>streak(s)>=7],
- ['all','Étude complète','Trois étoiles partout',s=>SECS.every(x=>stars(s.sec[x[0]]||0)===3)]
+ ['all','Étude complète','Trois étoiles partout',s=>SECS.every(x=>stars(s.sec[x[0]]||0)===3)],
+ ['aud','Prêt pour le jury','Trois filages de suite sans arrêt',s=>runK(s.v)>=3]
 ];
+const VD=['2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14','2026-12-15'];
+const MAPV=[
+ ['A (m1–16), sol majeur, forte : deux phrases de 8 mesures'],
+ ['1','ré, case 10, d2','ré (4e à vide)','sol, si à vide','sol','Départ en position X : pose le doigt 2 avant de commencer.'],
+ ['2','mi, case 12, d4','ré (tenu)','sol, si','sol','Sommet du thème.'],
+ ['3','si, case 7, d4','ré','sol, si','sol','Le 4 glisse de 12 à 7.'],
+ ['4','sol, case 3, d4','ré (tenu)','sol, si','sol','Le 4 glisse de 7 à 3.'],
+ ['5–6','fa♯, case 2, d3','ré','la (c3 case 2, d2), do (c2 case 1, d1)','ré7','Pose les trois doigts ensemble.'],
+ ['7–8','sol, case 3, d3 (tenu 2 mesures)','sol grave (c6 case 3, d2), puis ré','sol, si','sol','Fin de phrase : ne coupe pas le sol.'],
+ ['9–12','comme 1–4','ré','sol, si','sol','Retour en position X : regarde la case 10 pendant la mesure 8.'],
+ ['13','fa♯, d3','ré','la, do','ré7',''],
+ ['14','fa♯ – mi (à vide) – fa♯, par a-i-m','ré (3 temps)','(rien)','ré7','Trois noires de chant, toutes sur la 1re corde.'],
+ ['15–16','accord sol–si–sol (i-m-a) tenu 2 mesures','pouce : ré (à vide), si (c5 case 2, d1), puis sol grave (c6 case 3, d3)','(rien)','sol','L\'accord dure pendant que le pouce descend.'],
+ ['B (m17–32), sol majeur, mezzo piano ; « Fine » à la mesure 32'],
+ ['17–18','si, case 7, d3','mi grave (6e à vide)','sol, si','mi mineur','Nuance mp : nettement plus doux que A.'],
+ ['19–20','la, case 5','la (5e à vide)','do (c3 case 5), mi (c2 case 5)','la mineur','½ barré V : l\'index couvre les cordes 1 à 3.'],
+ ['21–22','fa♯, d3','ré','la, do','ré7','Du barré V à la position I : le plus grand saut de B.'],
+ ['23–24','sol, d3 (tenu)','sol grave (d2), puis ré','sol, si','sol',''],
+ ['25–28','comme 17–20','mi, puis la','','mi mineur, la mineur','Deuxième ½ barré V.'],
+ ['29','fa♯','ré','la, do','ré7',''],
+ ['30','fa♯ – mi – fa♯ (a-i-m)','ré','(rien)','ré7','Comme la mesure 14.'],
+ ['31–32','accord sol–si–sol tenu','pouce : ré, si (d1), sol grave (d2)','(rien)','sol','FINE : c\'est ici que la valse se termine après le da capo.'],
+ ['C (m33–48), do majeur, mezzo forte, avec reprise ; fa naturel'],
+ ['33','mi (1re à vide)','do (c5 case 3, d3)','sol (à vide), do (c2 case 1, d1)','do','Changement de ton : plus de fa♯.'],
+ ['34','sol, case 3, d4','do (tenu)','sol, do','do','3 et 1 restent posés, le 4 s\'ajoute.'],
+ ['35','fa, case 1, d1','ré (4e à vide)','sol, si à vide','sol7','Le doigt 1 passe de la 2e à la 1re corde.'],
+ ['36','sol, case 3, d4','ré (tenu)','sol, si','sol7','Le 1 reste sur fa.'],
+ ['37','fa, d1','ré','sol, si','sol7','Début du crescendo.'],
+ ['38','la (case 5, d4) – sol (case 3, d1) – fa (case 1, d1), par a-i-m','sol (3e à vide, 3 temps)','(rien)','sol7','Le passage délicat : le doigt 1 glisse de la case 3 à la case 1.'],
+ ['39–40','mi (à vide), puis sol (d4)','do (d3)','sol, do (d1)','do',''],
+ ['41–44','comme 33–36','do, puis ré','','do, sol7','mf, le crescendo continue.'],
+ ['45','fa, d1','ré','sol, si','sol7',''],
+ ['46','fa (d1) – mi (à vide) – ré (c2 case 3, d4), par a-i-m','sol grave (c6 case 3, d3)','(rien)','sol7','Le chant descend vers le do final.'],
+ ['47','do (c2 case 1, d1), joué par a','do (c5 case 3, d3), pouce','sol (3e à vide, m), mi (c4 case 2, d2, i)','do','Diminuendo. Main droite inhabituelle : m avant i.'],
+ ['48','do (blanche)','do (blanche)','silence','do','Reprise la 1re fois ; da capo la 2e.']
+];
+const VPASS=[
+ ['f','1. La formule de base','m1, puis toute la valse','Un chant rond et fort au 1er temps, deux notes légères derrière.','Mesure 1 : a bute le ré aigu pendant que p joue le ré grave, exactement ensemble. Puis i pince sol, m pince si. Après la butée, l\'annulaire repose sur la 2e corde et la quitte juste avant que m ne la joue.','♩ = 120. La mesure 1 dix fois de suite. Puis les mesures 1 à 4 sur une seule note de chant (ré), pour n\'écouter que la main droite.','Chant et basse sonnent ensemble, sans décalage. Le chant dure trois temps.','Buter aussi i et m : l\'accompagnement devient lourd. Seul le chant est buté.'],
+ ['i','2. L\'itinéraire du thème A','m1–5 et m9–13','Cinq notes de chant liées malgré quatre déplacements.','Chant seul d\'abord. Case 10 (d2), case 12 (d4), puis le 4 glisse sans quitter la corde jusqu\'à la case 7, puis la case 3. Enfin d3 en case 2. Les yeux partent vers la case d\'arrivée avant la main. Le pouce gauche accompagne derrière le manche.','Chant seul, une note par mesure, ♩ = 120 : cinq fois. Puis avec la basse. Puis complet. Idem pour le retour m8 → m9 (de la case 3 à la case 10).','Cinq fois de suite, chaque note arrive juste et à l\'heure, sans regarder la main droite.','Partir en retard : le déplacement se fait pendant le 3e temps, sur le si à vide, pas sur le 1er temps suivant.'],
+ ['d','3. L\'accord de ré7','m5–6, 13, 21–22, 29','Poser trois doigts d\'un seul geste.','fa♯ (c1 case 2, d3), la (c3 case 2, d2), do (c2 case 1, d1) : les trois doigts tombent ensemble, pas l\'un après l\'autre. Entraîne le geste « en l\'air » : forme l\'accord à 1 cm des cordes, puis pose.','Alterne mesure 4 et mesure 5 dix fois, ♩ = 120. Puis mesure 20 et mesure 21 (départ du barré V) dix fois.','Le fa♯ du 1er temps sonne net, et le la et le do sont prêts avant d\'être joués.','Poser d\'abord le 3 puis chercher les autres : le la du 2e temps arrive en retard.'],
+ ['k','4. Les fins de phrase','m14–16 et m30–32','Une cadence posée, avec l\'accord qui dure pendant que le pouce descend.','Mesure 14 : fa♯–mi–fa♯ par a-i-m sur la 1re corde ; seul le d3 se lève et se repose. Mesure 15 : i-m-a plaquent sol–si–sol (d3 en case 3 de la 1re corde) et ne rejouent plus pendant deux mesures. Le pouce joue ré à vide au 2e temps, si (c5 case 2, d1) au 3e, sol grave (c6 case 3) au 1er temps suivant.','♩ = 108, mesures 13 à 16 cinq fois, puis 29 à 32 cinq fois.','L\'accord du haut résonne encore quand tombe le sol grave.','La partition donne le sol grave au d3 à la mesure 16 et au d2 à la mesure 32. Vérifie avec ton professeur, puis écris un seul choix et tiens-t\'y.'],
+ ['b','5. Le demi-barré V','m17–20 et m25–28','Trois notes claires sous un seul doigt, sans tendre la main.','Mesure 18, 3e temps : l\'index se prépare. Mesure 19 : il se couche sur les cordes 1, 2 et 3 en case 5. La basse la est à vide : aucune force nécessaire sur les cordes graves. Le poids vient du bras, pas du pouce.','Barré seul : pose, joue les cordes 1, 3, 2, relâche, dix fois. Puis mesures 17 à 21, ♩ = 120, cinq fois.','Les trois cordes sonnent sans frise, et tu arrives à l\'heure sur le ré7 de la mesure 21.','Écraser le barré : la main se fatigue et le saut vers la mesure 21 devient raide. Appuie juste assez pour que ça sonne.'],
+ ['t','6. Entrer dans C','m31–34 (et m48 → m33)','Changer de ton sans hésiter : do majeur, fa naturel.','Pendant le sol grave de la mesure 32, forme l\'accord de do : d3 sur do (c5 case 3), d1 sur do (c2 case 1). Le mi du chant est la 1re corde à vide. Mesure 34 : le d4 ajoute sol (case 3) sans rien lever.','Mesures 31 à 34, ♩ = 120, dix fois. Puis la reprise : mesures 47–48 puis 33–34, cinq fois.','Aucun temps mort entre la mesure 32 et la mesure 33.','Jouer fa♯ par habitude aux mesures 35 et 37. Dis « fa naturel » à voix haute les premières fois.'],
+ ['c','7. La 1re phrase de C','m33–37','Un chant mi–sol–fa–sol–fa lié et régulier.','Mesure 35 : le d1 quitte la 2e corde pour la 1re (fa, case 1) ; le d3 se lève car la basse devient ré à vide. Mesure 36 : le d4 pose sol, le d1 reste sur fa. Mesure 37 : on lève le 4, le fa est déjà prêt.','Main gauche seule en plaquant, quatre fois. Puis ♩ = 120, cinq fois ; ♩ = 144, cinq fois.','Cinq fois de suite sans regarder la main gauche entre 35 et 37.','Lever le d1 à la mesure 36 : il doit rester en place, c\'est ton doigt-pivot.'],
+ ['m','8. La mesure 38','m37–39','Trois noires la–sol–fa descendantes, égales, sans trou.','Le d4 prend la (case 5), le d1 se place en case 3 pour sol : la main est en position III. Après le sol, le d1 glisse de la case 3 à la case 1 pour fa, sans quitter la corde. Main droite : a, i, m. La basse sol (3e corde à vide) sonne toute la mesure.','Les trois notes seules, ♩ = 100, dix fois. Puis mesures 37–39, ♩ = 120, dix fois. Puis à partir de 35.','Dix fois sur dix, à ♩ = 144, sans accent sur le fa.','Le saut de la mesure 37 (fa, case 1) à la mesure 38 (la, case 5) : déplace toute la main, pas seulement le petit doigt.'],
+ ['e','9. La cadence finale de C','m45–48','Finir C calmement, en diminuant.','Mesure 46 : fa (d1) par a, mi à vide par i, ré (c2 case 3, d4) par m ; basse sol grave (c6 case 3, d3) au 1er temps. Mesure 47 : a joue do (c2 case 1, d1) avec p sur do grave (d3) ; puis m joue sol à vide, i joue mi (c4 case 2, d2). Mesure 48 : do et do, deux blanches.','♩ = 100, mesures 45 à 48 dix fois. Puis enchaîne 41 à 48. Puis 45–48 suivi de 33 (reprise) et de 1 (da capo).','Tu peux jouer 45–48 en regardant devant toi, et repartir aussi bien vers 33 que vers 1.','Mesure 47 : la main droite est à l\'envers de la formule (m avant i). Travaille-la à part, à vide.']
+];
+const VPLAN=[
+ ['État des lieux',[['Échauffement : passage 1 (formule), mesure 1 dix fois','5 min'],['Filage complet enregistré, sans t\'arrêter. Note-le dans « Filage complet ».','5 min'],['Passages 6 et 7 (m31–37) : main gauche seule, puis ♩ = 120','15 min'],['Passage 8 (m38) : trois notes seules, puis m37–39, ♩ = 100 à 120','10 min'],['Note ton aisance, partie par partie','5 min']]],
+ ['C, lentement et exactement',[['Passages 7 et 8 à ♩ = 120, cinq fois sans faute chacun','12 min'],['Passage 9 (m45–48) : main droite de la mesure 47 à vide, puis les quatre mesures','12 min'],['C entière (m33–48) à ♩ = 120, deux fois de suite pour la reprise','8 min'],['Entretien : A puis B, une fois chacune au tempo que tu maîtrises','6 min'],['Aisance du jour','3 min']]],
+ ['C par la fin',[['m45–48, puis m41–48, puis m37–48, puis m33–48, à ♩ = 144','15 min'],['Passage 6 : entrées dans C (m31–34, et m47–48 → m33)','8 min'],['Passage 5 : demi-barré V et saut vers m21','7 min'],['Un filage complet à ♩ = 144, noté','6 min'],['Aisance du jour','3 min']]],
+ ['Souder les parties',[['C entière à ♩ = 168, avec sa reprise, trois fois sans faute','12 min'],['Les quatre coutures : m15–18, m31–34, m47–48 → m33, m47–48 → m1','10 min'],['Passage 2 : retour en position X (m8 → m9, m48 → m1)','6 min'],['Deux filages complets à ♩ = 168, le second enregistré et noté','10 min'],['Aisance du jour','3 min']]],
+ ['Audition blanche',[['Si tu dois changer tes cordes, c\'est aujourd\'hui au plus tard','—'],['Échauffement court, puis réparer le point faible d\'hier','10 min'],['Audition blanche filmée : entrer, saluer, t\'installer, respirer, jouer une fois à ♩. = 64','10 min'],['Regarder la vidéo crayon en main : trois endroits à réparer, pas plus','10 min'],['Points de reprise : les huit, tirés au hasard','8 min']]],
+ ['Réparer',[['Les trois endroits notés hier, chacun : lent, cinq fois juste, puis en contexte','20 min'],['Points de reprise ratés hier','6 min'],['Filage mental : partition fermée, sans guitare, en chantant le chant','5 min'],['Un filage à la mesure, ♩. = 64 à 72, noté','6 min'],['Aisance du jour : objectif 4 partout','3 min']]],
+ ['Veille : alléger',[['Un filage lent (♩ = 144), en écoutant le son','6 min'],['Un filage au tempo d\'audition, noté. Puis on range la guitare.','6 min'],['Jouer une fois devant quelqu\'un','5 min'],['Ongles limés, partition, repose-pied, tenue : tout est prêt ce soir','—']]],
+ ['Jour de l\'audition',[['Mains chaudes. Formule à vide, puis début de A, de B et de C, lentement','10 min'],['Un seul passage complet, calme, sous le tempo. Rien de nouveau.','5 min'],['Avant de jouer : accorde, pose la main en position X, chante intérieurement deux mesures','—'],['Si quelque chose accroche : continue en rythme. Le jury retient la musique, pas l\'accroc.','—']]]
+];
+const VP=[['A','A (m1–16)'],['B','B (m17–32)'],['C1','C, 1re phrase (m33–40)'],['C2','C, 2e phrase (m41–48)'],['C','C entière avec reprise'],['AB','A → B (m15–18)'],['BC','B → C (m31–34)'],['DC','Retour da capo (m47 → m1)'],['T','Valse entière']];
+const VREP=['m1 : début, ré aigu sur basse ré','m9 : retour du thème 1','m17 : thème 2, si sur basse mi (mp)','m25 : thème 2 repris','m33 : trio en do, mi sur basse do (mf)','m37 : fa sur basse ré','m41 : 2e phrase du trio','m45 : cadence finale'];
+const vdef=()=>({name:'Valse, anonyme (XIXe siècle)',plan:{},ev:{},runs:[],rep:VREP.slice(),repInit:true,tar:72,bpm:72,bar:true,pass:{},planV:2});
 const def=()=>({v:null,ts:0,wu:{},xp:0,q1s:0,q1best:0,q3ok:0,scale:0,scaleGuitar:0,pal:[],cur:40,cnt:0,sec:{},days:[],today:{d:'',c:[]},badges:[]});
 let S=def();
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const stars=b=>b>=66?3:b>=60?2:b>=48?1:0;
+function runK(v){if(!v||!v.runs)return 0;let k=0;for(let i=v.runs.length-1;i>=0&&v.runs[i].s===0&&v.runs[i].e<=3;i--)k++;return k}
 function streak(s){const set=new Set(s.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
 const SB='https://hifqtzxhmboxbruraiab.supabase.co/rest/v1/rpc/',SK='sb_publishable_HdA4ThMx_yDk7212nJ_sIg_J18wCNYK',CK='andantino-code';
 let code='',pushT=null;
 try{code=localStorage.getItem(CK)||''}catch(e){}
 function rpc(fn,body){return fetch(SB+fn,{method:'POST',headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
-function syMsg(t,ok){const m=document.getElementById('sy');if(m){m.textContent=t;m.className='msg'+(ok===true?' ok':ok===false?' ko':'')}}
+function syMsg(t,ok){const m=$('sy');if(m){m.textContent=t;m.className='msg'+(ok===true?' ok':ok===false?' ko':'')}}
 function push(){if(code.length<12)return;clearTimeout(pushT);pushT=setTimeout(()=>{rpc('andantino_save',{p_code:code,p_state:S}).then(()=>syMsg('Synchronisé à '+new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})+'.',true)).catch(()=>syMsg('Hors ligne : progression gardée sur cet appareil, envoi au prochain enregistrement.',false))},1200)}
 function pull(){if(code.length<12)return Promise.resolve();syMsg('Synchronisation…');return rpc('andantino_get',{p_code:code}).then(r=>{const st=r&&r.state;if(st&&(st.ts||0)>(S.ts||0)){S=Object.assign(def(),st);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}boot();syMsg('Progression récupérée depuis le serveur.',true)}else{push()}}).catch(()=>syMsg('Serveur injoignable ici : progression gardée sur cet appareil.',false))}
 function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
 function load(){try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(def(),JSON.parse(t))}catch(e){}}
 function gain(n){S.xp+=n;checkBadges();save();renderTop()}
 function checkBadges(){for(const b of BADGES)if(!S.badges.includes(b[0])&&b[3](S))S.badges.push(b[0])}
-const ico='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 function renderTop(){
  let r=RANKS[0],n=null;for(let i=0;i<RANKS.length;i++){if(S.xp>=RANKS[i][0]){r=RANKS[i];n=RANKS[i+1]||null}}
  $('rk').textContent=r[1];$('xpt').textContent=S.xp+' pts';
  $('xpb').style.width=(n?Math.min(100,(S.xp-r[0])/(n[0]-r[0])*100):100)+'%';
- $('nxt').textContent=n?('Encore '+(n[0]-S.xp)+' pts pour devenir '+n[1]+'.'):'Rang maximal atteint.';
- $('bdg').innerHTML=BADGES.map(b=>'<span class="badge'+(S.badges.includes(b[0])?' on':'')+'" title="'+esc(b[2])+'">'+ico+esc(b[1])+'</span>').join('');
+ $('nxt').textContent=n?('Encore '+(n[0]-S.xp)+' pts pour le rang '+n[1]+'.'):'Rang le plus élevé atteint.';
+ $('bdg').innerHTML=BADGES.map(b=>'<span class="badge'+(S.badges.includes(b[0])?' on':'')+'" title="'+esc(b[2])+'">'+esc(b[1])+'</span>').join('');
 }
-/* ---------- Niveau 1 : armures ---------- */
-const MAJ_S=['do','sol','ré','la','mi'],MIN_S=['la','mi','si','fa♯','do♯'];
-const MAJ_F=['do','fa','si♭','mi♭','la♭'],MIN_F=['la','ré','sol','do','fa'];
-const SH=[8,5,9,6,3],FL=[4,7,3,6,2];
+function mtype(el,cols,heads,rows){const g='grid-template-columns:8em repeat('+cols+',minmax(0,1fr))';
+ el.innerHTML='<div style="'+g+'"><span></span>'+heads.map(h=>'<span class="c t" style="grid-column:span '+h[1]+'">'+esc(h[0])+'</span>').join('')+'</div>'+rows.map(r=>'<div style="'+g+'"><span class="lab">'+esc(r[0])+'</span>'+r[1].map(c=>'<span class="c '+c[0]+'">'+esc(c[1])+'</span>').join('')+'</div>').join('')}
+const E=['',''],H=['hold',''];
+mtype($('mtA'),12,[['1er temps',3],['2e temps',3],['3e temps',3],['4e temps',3]],[
+ ['Chant',[E,E,E,['ch','a'],H,H,['ch','a'],H,H,E,E,E]],
+ ['Arpège',[E,['on','i'],['on','m'],E,['on','i'],['on','m'],E,['on','i'],['on','m'],E,['on','i'],['on','m']]],
+ ['Basse',[['on','p'],H,H,H,H,H,H,H,H,['on','p'],H,H]]]);
+mtype($('mtV'),3,[['1er temps',1],['2e temps',1],['3e temps',1]],[
+ ['Chant',[['ch','a, buté'],H,H]],
+ ['Accompagnement',[['','(silence)'],['on','i, pincé'],['on','m, pincé']]],
+ ['Basse',[['on','p'],H,H]]]);
+$('itin').innerHTML=[[10,'ré','m1 · d2'],[12,'mi','m2 · d4'],[7,'si','m3 · d4 glisse'],[3,'sol','m4 · d4 glisse'],[2,'fa♯','m5 · d3']].map(p=>{const x=(p[0]-1)/11*100;return '<i style="left:'+x+'%"></i><span style="left:'+x+'%"><b>'+p[1]+'</b><br>'+p[2]+'</span><em style="left:'+x+'%">case '+p[0]+'</em>'}).join('');
+function mapRows(M,cols){return M.map(r=>r.length===1?'<tr class="ph"><td colspan="'+cols+'">'+esc(r[0])+'</td></tr>':'<tr>'+r.map((c,i)=>'<td'+(i===0?' class="n"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')}
+$('mapA').innerHTML=mapRows(MAPA,5);$('mapV').innerHTML=mapRows(MAPV,6);
+function fiche(w,foot,cls){return '<div class="ex'+(cls||'')+'"><h3>'+esc(w[1])+'</h3><dl><dt>Mesures</dt><dd>'+esc(w[2])+'</dd><dt>But sonore</dt><dd>'+esc(w[3])+'</dd><dt>Geste</dt><dd>'+esc(w[4])+'</dd><dt>Consigne</dt><dd>'+esc(w[5])+'</dd><dt>Réussi quand</dt><dd class="r">'+esc(w[6])+'</dd><dt>Piège</dt><dd>'+esc(w[7])+'</dd></dl><div class="ft">'+foot+'</div></div>'}
+function renderWU(){$('wu').innerHTML=WU.map(w=>{const d=S.wu[w[0]]||[],m=d.length>=3,done=d.includes(today());return fiche(w,'<span class="note">Réussi '+d.length+' jour(s)'+(m?' · acquis':'')+'</span><button id="wb-'+w[0]+'" data-w="'+w[0]+'"'+(done?' disabled':'')+'>'+(done?'Validé aujourd\'hui':'Critère rempli 3 fois : valider')+'</button>',m?' m':'')}).join('')}
+$('wu').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b||b.disabled)return;const k=b.dataset.w;const d=S.wu[k]||(S.wu[k]=[]);if(!d.includes(today()))d.push(today());renderWU();renderSec();gain(20)});
+const open=k=>(NEED[k]||[]).every(w=>(S.wu[w]||[]).length>0);
+function renderSec(){$('sec').innerHTML=SECS.map(x=>{if(!open(x[0])){const miss=NEED[x[0]].filter(w=>!(S.wu[w]||[]).length).map(w=>WU.find(z=>z[0]===w)[1]);return '<tr><td>'+esc(x[0])+'</td><td class="n">'+esc(x[1])+'</td><td class="lock" colspan="2">À ouvrir par : '+esc(miss.join(' ; '))+'</td></tr>'}const v=S.sec[x[0]]||0;return '<tr><td>'+esc(x[0])+'</td><td class="n">'+esc(x[1])+'</td><td><select data-k="'+esc(x[0])+'" id="sel-'+esc(x[0])+'" aria-label="Palier '+esc(x[0])+'"><option value="0">pas encore</option>'+PAL.map(t=>'<option value="'+t+'"'+(v===t?' selected':'')+'>♩ = '+t+'</option>').join('')+'</select></td><td class="stars">'+'★'.repeat(stars(v))+'☆'.repeat(3-stars(v))+'</td></tr>'}).join('')}
+$('sec').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const old=stars(S.sec[k]||0);S.sec[k]=+e.target.value;const d=stars(S.sec[k])-old;renderSec();if(d>0)gain(30*d);else{checkBadges();save();renderTop()}});
+const MAJ_S=['do','sol','ré','la','mi'],MIN_S=['la','mi','si','fa♯','do♯'],MAJ_F=['do','fa','si♭','mi♭','la♭'],MIN_F=['la','ré','sol','do','fa'],SH=[8,5,9,6,3],FL=[4,7,3,6,2];
 let Q1=null;
-function drawStaff(){
- const s=$('staff'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const g=Math.min(16,H/9),top=(H-4*g)/2,bot=top+4*g,x0=Math.max(16,(W-260)/2);
- let h='';for(let i=0;i<5;i++)h+='<line x1="'+x0+'" x2="'+(x0+240)+'" y1="'+(top+i*g)+'" y2="'+(top+i*g)+'" stroke="currentColor" stroke-width="1.2"/>';
+function drawStaff(){const s=$('staff'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const g=Math.min(15,H/9),top=(H-4*g)/2,bot=top+4*g,x0=Math.max(8,(W-260)/2);let h='';
+ for(let i=0;i<5;i++)h+='<line x1="'+x0+'" x2="'+(x0+240)+'" y1="'+(top+i*g)+'" y2="'+(top+i*g)+'" stroke="currentColor" stroke-width="1.1"/>';
  h+='<text x="'+(x0+4)+'" y="'+(bot+g*0.9)+'" font-size="'+(g*6.4)+'" font-family="serif" fill="currentColor">𝄞</text>';
- if(Q1){const pos=Q1.t==='s'?SH:FL,sym=Q1.t==='s'?'♯':'♭';for(let i=0;i<Q1.n;i++){const y=bot-pos[i]*g/2;h+='<text x="'+(x0+64+i*20)+'" y="'+(y+g*0.55)+'" font-size="'+(g*2.1)+'" text-anchor="middle" fill="currentColor">'+sym+'</text>'}}
- s.innerHTML=h;
-}
+ if(Q1){const pos=Q1.t==='s'?SH:FL,sym=Q1.t==='s'?'♯':'♭';for(let i=0;i<Q1.n;i++)h+='<text x="'+(x0+64+i*20)+'" y="'+(bot-pos[i]*g/2+g*0.55)+'" font-size="'+(g*2.1)+'" text-anchor="middle" fill="currentColor">'+sym+'</text>'}
+ s.innerHTML=h}
 const roS=new ResizeObserver(drawStaff);roS.observe($('staff'));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function newQ1(){
- const t=Math.random()<.7?'s':'f',n=Math.random()<.35?3:Math.floor(Math.random()*5);
- const kind=Math.random()<.7?'maj':'min';
- const maj=t==='s'?MAJ_S:MAJ_F,min=t==='s'?MIN_S:MIN_F;
- const ans=kind==='maj'?maj[n]+' majeur':min[n]+' mineur';
+function newQ1(){const t=Math.random()<.7?'s':'f',n=Math.random()<.35?3:Math.floor(Math.random()*5),kind=Math.random()<.7?'maj':'min';
+ const maj=t==='s'?MAJ_S:MAJ_F,min=t==='s'?MIN_S:MIN_F,ans=kind==='maj'?maj[n]+' majeur':min[n]+' mineur';
  const pool=(kind==='maj'?MAJ_S.concat(MAJ_F).map(x=>x+' majeur'):MIN_S.concat(MIN_F).map(x=>x+' mineur')).filter((x,i,a)=>a.indexOf(x)===i&&x!==ans);
  Q1={t,n,ans,opts:shuffle([ans].concat(shuffle(pool).slice(0,3)))};
  $('q1').textContent=n===0?'Aucune altération : quelle tonalité '+(kind==='maj'?'majeure':'mineure')+' ?':'Quelle tonalité '+(kind==='maj'?'majeure':'mineure')+' a cette armure ?';
- $('o1').innerHTML=Q1.opts.map((o,i)=>'<button data-i="'+i+'">'+esc(o)+'</button>').join('');
- $('m1').textContent='';$('m1').className='msg';drawStaff();
-}
+ $('o1').innerHTML=Q1.opts.map((o,i)=>'<button data-i="'+i+'">'+esc(o)+'</button>').join('');$('m1').textContent='';$('m1').className='msg';drawStaff()}
 $('o1').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!Q1||Q1.done)return;Q1.done=true;const o=Q1.opts[+b.dataset.i];
  for(const x of $('o1').children)if(Q1.opts[+x.dataset.i]===Q1.ans)x.classList.add('good');
- if(o===Q1.ans){S.q1s++;S.q1best=Math.max(S.q1best,S.q1s);$('m1').textContent='Juste ! +10';$('m1').className='msg ok';gain(10)}
- else{b.classList.add('wrong');S.q1s=0;$('m1').textContent='Non : c\'est '+Q1.ans+'.';$('m1').className='msg ko';save()}
- $('s1').textContent=S.q1s;$('r1').textContent=S.q1best;setTimeout(newQ1,1400)});
-/* ---------- Niveau 2 : gamme ---------- */
-const POS={1:{d:'Position I : deux octaves, de la 5e corde à vide jusqu\'au la de la 1re corde (case 5, en allongeant le 4). C\'est la position de l\'étude.',nf:5,first:'la 5e corde à vide',n:[[5,0,0,'la'],[5,2,2,'si'],[5,4,4,'do♯'],[4,0,0,'ré'],[4,2,2,'mi'],[4,4,4,'fa♯'],[3,1,1,'sol♯'],[3,2,2,'la'],[2,0,0,'si'],[2,2,2,'do♯'],[2,3,3,'ré'],[1,0,0,'mi'],[1,2,2,'fa♯'],[1,4,4,'sol♯'],[1,5,4,'la']]},4:{d:'Position IV (doigt 1 sur la case 4) : deux octaves, du la de la 6e corde (case 5, doigt 2) au la de la 1re corde (case 5). Aucune corde à vide : tous les sons ont le même timbre.',nf:8,first:'la 6e corde, case 5',n:[[6,5,2,'la'],[6,7,4,'si'],[5,4,1,'do♯'],[5,5,2,'ré'],[5,7,4,'mi'],[4,4,1,'fa♯'],[4,6,3,'sol♯'],[4,7,4,'la'],[3,4,1,'si'],[3,6,3,'do♯'],[3,7,4,'ré'],[2,5,2,'mi'],[2,7,4,'fa♯'],[1,4,1,'sol♯'],[1,5,2,'la']]}};
-let pos=1,SC=POS[1].n,hl=-1,hlT=null;
-let mode='voir',step=0;
-function drawNeck(flash){
- const s=$('neck'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const NF=POS[pos].nf,L=46,R=16,T=24,B=30,fw=(W-L-R)/(NF+.4),sg=(H-T-B)/5;
- const fx=f=>f===0?L-22:L+(f-.5)*fw,sy=n=>T+(n-1)*sg;
- let h='<rect x="'+L+'" y="'+(T-10)+'" width="'+(W-L-R)+'" height="'+(5*sg+20)+'" rx="4" fill="#3b2219"/>';
- h+='<rect x="'+(L-5)+'" y="'+(T-10)+'" width="7" height="'+(5*sg+20)+'" fill="#efe3c8"/>';
- for(let f=1;f<=NF;f++)h+='<line x1="'+(L+f*fw)+'" x2="'+(L+f*fw)+'" y1="'+(T-10)+'" y2="'+(T+5*sg+10)+'" stroke="#c9b28a" stroke-width="2.5"/>';
- [3,5,7].filter(f=>f<=NF).forEach(f=>h+='<circle cx="'+(L+(f-.5)*fw)+'" cy="'+(T+2.5*sg)+'" r="6" fill="#fff8ec" opacity=".75"/>');
- for(let n=1;n<=6;n++){h+='<line x1="'+(L-5)+'" x2="'+(W-R)+'" y1="'+sy(n)+'" y2="'+sy(n)+'" stroke="#e8e0d0" stroke-width="'+(0.8+n*0.35)+'"/>';h+='<text x="8" y="'+(sy(n)+5)+'" font-size="14" fill="currentColor">'+n+'</text>'}
+ if(o===Q1.ans){S.q1s++;S.q1best=Math.max(S.q1best,S.q1s);$('m1').textContent='Juste. +10';$('m1').className='msg ok';gain(10)}else{b.classList.add('wrong');S.q1s=0;$('m1').textContent='Non : c\'est '+Q1.ans+'.';$('m1').className='msg ko';save()}
+ $('s1').textContent=S.q1s;$('r1').textContent=S.q1best;setTimeout(newQ1,1500)});
+const Q3S=[['Mesure 1 : quel accord porte fa♯ – mi au chant ?','La majeur (I)',['Mi7 (V7)','Ré majeur (IV)','Fa♯ mineur']],['Mesure 3, basse mi, chant la – sol♯ : quel accord ?','Mi7 (V7)',['La majeur (I)','Si7','Ré majeur']],['Mesure 7 : si7 est la dominante de quelle tonalité ?','Mi majeur',['La majeur','Fa♯ mineur','Si mineur']],['Sur quel accord la partie A s\'arrête-t-elle (m8) ?','Mi majeur, la dominante',['La majeur, la tonique','Ré majeur','Fa♯ mineur']],['Mesure 1, fa♯ sur l\'accord de la majeur : quelle note du chant faut-il appuyer ?','fa♯, la note étrangère',['mi, la note de l\'accord','les deux autant','aucune']],['Quelle note étrangère à la majeur apparaît au chant mesure 7 ?','ré♯',['sol♯','do♯','la♯']],['Mesure 14 : quel est le relatif mineur de la majeur ?','Fa♯ mineur',['La mineur','Do♯ mineur','Si mineur']],['Quelles notes forment mi7 ?','mi, sol♯, si, ré',['mi, sol, si, ré','mi, sol♯, si, do♯','mi, la, si, ré']],['Quelle est la sensible de la majeur ?','sol♯',['fa♯','sol','ré']],['Mesures 9 à 12 : quelle note la basse tient-elle ?','mi (pédale de dominante)',['la (pédale de tonique)','si','ré']]];
+let Q3=null;
+function newQ3(){const q=Q3S[Math.floor(Math.random()*Q3S.length)];Q3={a:q[1],opts:shuffle([q[1]].concat(q[2]))};$('q3').textContent=q[0];$('o3').innerHTML=Q3.opts.map((o,i)=>'<button data-i="'+i+'">'+esc(o)+'</button>').join('');$('m3').textContent='';$('m3').className='msg'}
+$('o3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!Q3||Q3.done)return;Q3.done=true;const o=Q3.opts[+b.dataset.i];
+ for(const x of $('o3').children)if(Q3.opts[+x.dataset.i]===Q3.a)x.classList.add('good');
+ if(o===Q3.a){S.q3ok++;$('m3').textContent='Juste. +10';$('m3').className='msg ok';gain(10)}else{b.classList.add('wrong');$('m3').textContent='Réponse : '+Q3.a+'.';$('m3').className='msg ko'}
+ setTimeout(newQ3,1800)});
+const POS={1:{d:'Position I : deux octaves, de la 5e corde à vide jusqu\'au la de la 1re corde (case 5, en allongeant le 4e doigt). C\'est la position de l\'étude.',nf:5,first:'la 5e corde à vide',n:[[5,0,0,'la'],[5,2,2,'si'],[5,4,4,'do♯'],[4,0,0,'ré'],[4,2,2,'mi'],[4,4,4,'fa♯'],[3,1,1,'sol♯'],[3,2,2,'la'],[2,0,0,'si'],[2,2,2,'do♯'],[2,3,3,'ré'],[1,0,0,'mi'],[1,2,2,'fa♯'],[1,4,4,'sol♯'],[1,5,4,'la']]},4:{d:'Position IV (1er doigt en case 4) : deux octaves, du la de la 6e corde (case 5, 2e doigt) au la de la 1re corde (case 5). Aucune corde à vide : tous les sons ont le même timbre.',nf:8,first:'la 6e corde, case 5',n:[[6,5,2,'la'],[6,7,4,'si'],[5,4,1,'do♯'],[5,5,2,'ré'],[5,7,4,'mi'],[4,4,1,'fa♯'],[4,6,3,'sol♯'],[4,7,4,'la'],[3,4,1,'si'],[3,6,3,'do♯'],[3,7,4,'ré'],[2,5,2,'mi'],[2,7,4,'fa♯'],[1,4,1,'sol♯'],[1,5,2,'la']]}};
+let pos=1,SC=POS[1].n,hl=-1,hlT=null,mode='voir',step=0;
+function drawNeck(flash){const s=$('neck'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const NF=POS[pos].nf,L=46,R=16,T=24,B=30,fw=(W-L-R)/(NF+.4),sg=(H-T-B)/5,fx=f=>f===0?L-22:L+(f-.5)*fw,sy=n=>T+(n-1)*sg;
+ let h='<rect x="'+L+'" y="'+(T-10)+'" width="'+(W-L-R)+'" height="'+(5*sg+20)+'" fill="#2a2a2a"/><rect x="'+(L-5)+'" y="'+(T-10)+'" width="7" height="'+(5*sg+20)+'" fill="#e9e6df"/>';
+ for(let f=1;f<=NF;f++)h+='<line x1="'+(L+f*fw)+'" x2="'+(L+f*fw)+'" y1="'+(T-10)+'" y2="'+(T+5*sg+10)+'" stroke="#bdb9b0" stroke-width="2.5"/>';
+ [3,5,7].filter(f=>f<=NF).forEach(f=>h+='<circle cx="'+(L+(f-.5)*fw)+'" cy="'+(T+2.5*sg)+'" r="5" fill="#fff" opacity=".6"/>');
+ for(let n=1;n<=6;n++){h+='<line x1="'+(L-5)+'" x2="'+(W-R)+'" y1="'+sy(n)+'" y2="'+sy(n)+'" stroke="#e8e6e0" stroke-width="'+(0.8+n*0.35)+'"/><text x="8" y="'+(sy(n)+5)+'" font-size="14" fill="currentColor">'+n+'</text>'}
  for(let f=1;f<=NF;f++)h+='<text x="'+(L+(f-.5)*fw)+'" y="'+(H-8)+'" font-size="13" text-anchor="middle" fill="currentColor">'+(fw>60?'case ':'')+f+'</text>';
  const show=mode==='defi'?SC.slice(0,step):SC;
- if(mode!=='defi'){h+='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f3d9a4"/></marker></defs>';for(let i=1;i<SC.length;i++){const a=SC[i-1],b=SC[i],x1=fx(a[1]),y1=sy(a[0]),x2=fx(b[1]),y2=sy(b[0]),dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1;h+='<line x1="'+(x1+dx/l*15)+'" y1="'+(y1+dy/l*15)+'" x2="'+(x2-dx/l*16)+'" y2="'+(y2-dy/l*16)+'" stroke="#f3d9a4" stroke-width="2" marker-end="url(#ar)" opacity="'+(hl<0||i<=hl?.9:.25)+'"/>'}}
+ if(mode!=='defi'){h+='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9c9a94"/></marker></defs>';for(let i=1;i<SC.length;i++){const a=SC[i-1],b=SC[i];const x1=fx(a[1]),y1=sy(a[0]),x2=fx(b[1]),y2=sy(b[0]),dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1;h+='<line x1="'+(x1+dx/l*15)+'" y1="'+(y1+dy/l*15)+'" x2="'+(x2-dx/l*16)+'" y2="'+(y2-dy/l*16)+'" stroke="#9c9a94" stroke-width="1.8" marker-end="url(#ar)" opacity="'+(hl<0||i<=hl?.9:.25)+'"/>'}}
  show.forEach((p,i)=>{const x=fx(p[1]),y=sy(p[0]);
-  if(i===hl)h+='<circle cx="'+x+'" cy="'+y+'" r="20" fill="none" stroke="#fff8ec" stroke-width="3"/>';
-  if(p[1]===0)h+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="var(--bg)" stroke="var(--acc)" stroke-width="3"/>';
-  else h+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="var(--acc)"/><text x="'+x+'" y="'+(y+5)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">'+p[2]+'</text>';
-  if(mode!=='defi')h+='<text x="'+x+'" y="'+(y-18)+'" font-size="13" text-anchor="middle" fill="currentColor" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px">'+p[3]+'</text>'});
- if(flash)h+='<circle cx="'+fx(flash[1])+'" cy="'+sy(flash[0])+'" r="14" fill="var(--bad)" opacity=".85"/>';
+  if(i===hl)h+='<circle cx="'+x+'" cy="'+y+'" r="20" fill="none" stroke="var(--red)" stroke-width="3"/>';
+  if(p[1]===0)h+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>';
+  else h+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="#fff"/><text x="'+x+'" y="'+(y+5)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#111">'+p[2]+'</text>';
+  if(mode!=='defi')h+='<text x="'+x+'" y="'+(y-18)+'" font-size="13" text-anchor="middle" fill="'+(p[1]===0?'currentColor':'#fff')+'">'+p[3]+'</text>'});
+ if(flash)h+='<circle cx="'+fx(flash[1])+'" cy="'+sy(flash[0])+'" r="14" fill="var(--red)" opacity=".85"/>';
  for(let n=1;n<=6;n++)for(let f=0;f<=NF;f++)h+='<rect data-s="'+n+'" data-f="'+f+'" x="'+(f===0?L-40:L+(f-1)*fw)+'" y="'+(sy(n)-sg/2)+'" width="'+(f===0?36:fw)+'" height="'+sg+'" fill="transparent" style="cursor:pointer"/>';
- s.innerHTML=h;
-}
+ s.innerHTML=h}
 const roN=new ResizeObserver(()=>drawNeck());roN.observe($('neck'));
 function stopHl(){clearInterval(hlT);hl=-1}
 function setPos(n){pos=n;SC=POS[n].n;stopHl();mode='voir';$('gdesc').textContent=POS[n].d;$('pos1').className=n===1?'pri':'';$('pos4').className=n===4?'pri':'';$('m2').textContent='';drawNeck()}
 $('pos1').onclick=()=>setPos(1);$('pos4').onclick=()=>setPos(4);
 $('gv').onclick=()=>{stopHl();mode='voir';$('m2').textContent='';$('m2').className='msg';drawNeck()};
-$('gc').onclick=()=>{stopHl();mode='voir';hl=0;let dir=1;$('m2').className='msg';const show=()=>{const p=SC[hl];$('m2').textContent=p[3]+' : corde '+p[0]+', '+(p[1]===0?'à vide':'case '+p[1]+', doigt '+p[2]);drawNeck()};show();hlT=setInterval(()=>{if(hl===SC.length-1&&dir===1)dir=-1;else if(hl===0&&dir===-1){stopHl();$('m2').textContent='Montée et descente terminées. À toi !';drawNeck();return}hl+=dir;show()},900)};
+$('gc').onclick=()=>{stopHl();mode='voir';hl=0;let dir=1;$('m2').className='msg';const show=()=>{const p=SC[hl];$('m2').textContent=p[3]+' : corde '+p[0]+', '+(p[1]===0?'à vide':'case '+p[1]+', doigt '+p[2]);drawNeck()};show();hlT=setInterval(()=>{if(hl===SC.length-1&&dir===1)dir=-1;else if(hl===0&&dir===-1){stopHl();$('m2').textContent='Montée et descente terminées. À toi.';drawNeck();return}hl+=dir;show()},900)};
 $('gd').onclick=()=>{stopHl();mode='defi';step=0;$('m2').textContent='Commence par '+POS[pos].first+'.';$('m2').className='msg';drawNeck()};
 $('neck').addEventListener('click',e=>{if(mode!=='defi')return;const r=e.target.closest('rect[data-s]');if(!r)return;const n=+r.dataset.s,f=+r.dataset.f,p=SC[step];
- if(n===p[0]&&f===p[1]){step++;if(step===SC.length){mode='voir';S.scale++;$('g2').textContent=S.scale;$('m2').textContent='Gamme complète sans faute ! +50';$('m2').className='msg ok';gain(50);drawNeck()}else{$('m2').textContent=p[3]+' : juste. Note suivante ?';$('m2').className='msg ok';drawNeck()}}
- else{$('m2').textContent='Pas celle-là. Le défi repart à zéro.';$('m2').className='msg ko';const fl=[n,f];step=0;drawNeck(fl);setTimeout(()=>drawNeck(),600)}});
-$('gp').onclick=()=>{S.scaleGuitar++;$('gp').textContent='Validée à la guitare (+30) · '+S.scaleGuitar+'×';gain(30)};
-/* ---------- Niveau 3 : accords ---------- */
-const Q3S=[['Quel est l\'accord de tonique (I) en la majeur ?','La majeur',['Ré majeur','Mi7','Fa♯ mineur']],['Quel est l\'accord de sous-dominante (IV) en la majeur ?','Ré majeur',['Mi7','Si mineur','La majeur']],['Quel est l\'accord de dominante (V7) en la majeur ?','Mi7',['Ré majeur','Si7','La7']],['Quelles notes forment mi7 ?','mi, sol♯, si, ré',['mi, sol, si, ré','mi, sol♯, si, do♯','mi, la, si, ré']],['Quelles notes forment l\'accord de la majeur ?','la, do♯, mi',['la, do, mi','la, ré, fa♯','la, do♯, fa♯']],['Quelle note de mi7 veut monter vers la ?','sol♯',['ré','si','mi']],['Quelle note de mi7 veut descendre vers do♯ ?','ré',['sol♯','si','mi']],['Quel est le relatif mineur de la majeur ?','Fa♯ mineur',['La mineur','Do♯ mineur','Si mineur']],['Quelle note est la sensible de la majeur ?','sol♯',['fa♯','sol','ré']]];
-let Q3=null;
-function newQ3(){const q=Q3S[Math.floor(Math.random()*Q3S.length)];Q3={a:q[1],opts:shuffle([q[1]].concat(q[2]))};$('q3').textContent=q[0];$('o3').innerHTML=Q3.opts.map((o,i)=>'<button data-i="'+i+'">'+esc(o)+'</button>').join('');$('m3').textContent='';$('m3').className='msg'}
-$('o3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!Q3||Q3.done)return;Q3.done=true;const o=Q3.opts[+b.dataset.i];
- for(const x of $('o3').children)if(Q3.opts[+x.dataset.i]===Q3.a)x.classList.add('good');
- if(o===Q3.a){S.q3ok++;$('m3').textContent='Juste ! +10';$('m3').className='msg ok';gain(10)}else{b.classList.add('wrong');$('m3').textContent='Réponse : '+Q3.a+'.';$('m3').className='msg ko'}
- setTimeout(newQ3,1500)});
-/* ---------- Niveau 4 : métronome ---------- */
+ if(n===p[0]&&f===p[1]){step++;if(step===SC.length){mode='voir';S.scale++;$('g2').textContent=S.scale;$('m2').textContent='Gamme complète sans faute. +50';$('m2').className='msg ok';gain(50);drawNeck()}else{$('m2').textContent=p[3]+' : juste. Note suivante ?';$('m2').className='msg ok';drawNeck()}}
+ else{$('m2').textContent='Ce n\'est pas la note suivante. Le défi repart du début.';$('m2').className='msg ko';const fl=[n,f];step=0;drawNeck(fl);setTimeout(()=>drawNeck(),600)}});
+$('gp').onclick=()=>{S.scaleGuitar++;$('gp').textContent='Deux octaves réussies à la guitare (+30) · '+S.scaleGuitar+' fois';gain(30)};
 let ac=null,run=false,nextT=0,sub=0,timer=null,bpm=40;
 function unlocked(t){const i=PAL.indexOf(t);return i===0||S.pal.includes(PAL[i-1])}
 function renderPal(){$('pal').innerHTML=PAL.map(t=>'<button data-t="'+t+'" class="'+(S.pal.includes(t)?'done ':'')+(S.cur===t?'cur':'')+'"'+(unlocked(t)?'':' disabled')+'>♩ = '+t+'</button>').join('');$('pc').textContent='♩ = '+S.cur;[...$('dt').children].forEach((d,i)=>d.classList.toggle('f',i<S.cnt))}
@@ -413,77 +557,57 @@ function setBpm(v){bpm=v;$('bpm').textContent=v;$('sl').value=v}
 $('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.cur=+b.dataset.t;S.cnt=0;setBpm(S.cur);save();renderPal();$('m4').textContent=''});
 $('sl').oninput=e=>setBpm(+e.target.value);
 function click(t,acc){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=acc===2?1500:acc===1?1000:700;g.gain.setValueAtTime(acc?0.5:0.18,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.05);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+0.06)}
+function audio(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}
 function tick(){const tri=$('tri').checked,dv=tri?3:1,dt=60/bpm/dv;while(nextT<ac.currentTime+0.12){const beat=Math.floor(sub/dv)%4,first=sub%dv===0;click(nextT,first?(beat===0?2:1):0);if(first){const b=beat,d=(nextT-ac.currentTime)*1000;setTimeout(()=>[...$('bt').children].forEach((x,i)=>x.classList.toggle('on',i===b)),Math.max(0,d))}nextT+=dt;sub++}}
-$('mp').onclick=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){$('m4').textContent='Le son n\'est pas disponible ici.';return}
- run=!run;$('mp').textContent=run?'Arrêter':'Démarrer';if(run){nextT=ac.currentTime+0.05;sub=0;timer=setInterval(tick,25)}else{clearInterval(timer);[...$('bt').children].forEach(x=>x.classList.remove('on'))}};
+$('mp').onclick=()=>{try{audio()}catch(e){$('m4').textContent='Le son n\'est pas disponible ici.';return}run=!run;$('mp').textContent=run?'Arrêter':'Démarrer';if(run){nextT=ac.currentTime+0.05;sub=0;timer=setInterval(tick,25)}else{clearInterval(timer);[...$('bt').children].forEach(x=>x.classList.remove('on'))}};
 $('ok').onclick=()=>{if(S.pal.includes(S.cur)&&S.cnt===0){$('m4').textContent='Palier déjà validé : passe au suivant.';$('m4').className='msg ok';return}S.cnt++;
- if(S.cnt>=3){S.cnt=0;if(!S.pal.includes(S.cur)){S.pal.push(S.cur);$('m4').textContent='Palier ♩ = '+S.cur+' validé ! +40';$('m4').className='msg ok';gain(40)}}else{$('m4').textContent=S.cnt+' sur 3, continue.';$('m4').className='msg ok';save()}renderPal()};
-$('ko').onclick=()=>{S.cnt=0;$('m4').textContent='Compteur remis à zéro. Respire et recommence.';$('m4').className='msg ko';save();renderPal()};
-/* ---------- Audition valse ---------- */
-const VD=['2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14','2026-12-15'];
-const VPLAN=[
- ['Diagnostic',['Filage complet enregistré (A, B, C, C, A, B jusqu\'à Fine), sans s\'arrêter','Noter l\'aisance de chaque partie et des jonctions','Entourer dans C (m33–48) les 3 passages les plus fragiles (pistes : fa naturel m35–38, m38, cadence m46–48)']],
- ['C au ralenti',['C phrase par phrase à 60 % : m33–40 puis m41–48, fa naturel vérifié','Jonction B → C (m31–34) : changement de ton vers do majeur, 10 fois','A et B : un passage chacune, dont le ½ barré V de m19–20 et m27–28']],
- ['C par la fin',['C par la fin : m45–48, puis m41–48, puis m37–48, puis m33–48','C entière deux fois de suite (avec sa reprise) à 75 %, trois fois sans faute','Un filage complet à 85 %, D.C. compris']],
- ['Souder',['C à 90 %, avec sa reprise','Jonctions au tempo : m15–18 (A → B), m31–34 (B → C), m47–48 → m1 (retour D.C.)','Deux filages complets, le 2e enregistré']],
- ['Audition blanche',['Changer les cordes aujourd\'hui au plus tard, si nécessaire','Audition blanche : debout, entrée, saluer, jouer une fois sans arrêt, filmé','Écouter la vidéo et noter les 3 endroits à réparer']],
- ['Réparer',['Travailler seulement les 3 endroits notés hier','Sauter à froid sur chaque point de reprise','Filage mental sans guitare, partition fermée']],
- ['Veille, léger',['Un filage lent, un filage au tempo, pas plus','Jouer devant quelqu\'un','Ongles limés, affaires prêtes, coucher tôt']],
- ['Jour J',['Échauffement 15 min : gamme, arpèges, début de chaque partie lentement','Un seul passage calme à 80 %, rien de nouveau','Respiration lente avant d\'entrer ; premier temps posé, tempo choisi, pas plus vite']]
-];
-const VP=[['A','A (m1–16)'],['B','B (m17–32)'],['C1','C, 1re phrase (m33–40)'],['C2','C, 2e phrase (m41–48)'],['C','C entière avec reprise'],['AB','A → B (m15–18)'],['BC','B → C (m31–34)'],['DC','Retour D.C. (m47 → m1)'],['T','Valse entière']];
-const VREP=['m1 : début, ré aigu sur basse ré','m9 : retour du thème 1','m17 : thème 2, si sur basse mi (mp)','m25 : thème 2 repris','m33 : trio en do, mi sur basse do (mf)','m37 : fa sur basse ré','m41 : 2e phrase du trio','m45 : cadence finale'];
-const vdef=()=>({name:'Valse, anonyme (XIXe siècle)',plan:{},ev:{},runs:[],rep:VREP.slice(),repInit:true,tar:72,bpm:72,bar:true});
-function V(){if(!S.v)S.v=vdef();const v=S.v;if(!v.repInit){v.rep=VREP.concat(v.rep.filter(x=>!VREP.includes(x)));v.repInit=true;if(!v.name)v.name='Valse, anonyme (XIXe siècle)';if(v.bar===undefined){v.bar=true;v.bpm=72}}return v}
+ if(S.cnt>=3){S.cnt=0;if(!S.pal.includes(S.cur)){S.pal.push(S.cur);$('m4').textContent='Palier ♩ = '+S.cur+' validé. +40';$('m4').className='msg ok';gain(40)}}else{$('m4').textContent=S.cnt+' sur 3.';$('m4').className='msg ok';save()}renderPal()};
+$('ko').onclick=()=>{S.cnt=0;$('m4').textContent='Compteur à zéro. Isole l\'endroit de la faute, joue-le lentement cinq fois, puis reprends.';$('m4').className='msg ko';save();renderPal()};
+function renderDay(){if(S.today.d!==today())S.today={d:today(),c:[]};const dd=new Date();$('sd').textContent='Séance du '+dd.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'})+', 40 minutes. La semaine de l\'audition, réduis l\'étude aux deux premières lignes (15 min) et donne le reste à la valse.';
+ $('chk').innerHTML=STEPS.map((t,i)=>'<label class="check"><input type="checkbox" id="st-'+i+'" data-i="'+i+'"'+(S.today.c.includes(i)?' checked':'')+'><span>'+esc(t[0])+' <small>'+esc(t[1])+'</small></span></label>').join('');$('dn').textContent=S.days.length;$('st').textContent=streak(S)}
+$('chk').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.target.checked){if(!S.today.c.includes(i))S.today.c.push(i)}else S.today.c=S.today.c.filter(x=>x!==i);
+ if(S.today.c.length===STEPS.length&&!S.days.includes(today())){S.days.push(today());renderDay();gain(25);$('m6').textContent='Séance complète. +25';$('m6').className='msg ok'}else save();$('dn').textContent=S.days.length;$('st').textContent=streak(S)});
+let armed=false;
+$('rs').onclick=()=>{if(!armed){armed=true;$('rs').textContent='Confirmer la remise à zéro';setTimeout(()=>{armed=false;$('rs').textContent='Tout remettre à zéro'},4000);return}armed=false;S=def();save();$('rs').textContent='Tout remettre à zéro';boot()};
+function V(){if(!S.v)S.v=vdef();const v=S.v;if(!v.repInit){v.rep=VREP.concat((v.rep||[]).filter(x=>!VREP.includes(x)));v.repInit=true}if(!v.name)v.name='Valse, anonyme (XIXe siècle)';if(v.bar===undefined){v.bar=true;v.bpm=72}if(!v.pass)v.pass={};if(v.planV!==2){v.plan={};v.planV=2}return v}
 const WD=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 const pd=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
-function vReady(){const v=V(),last={};Object.keys(v.ev).sort().forEach(d=>Object.assign(last,v.ev[d]));const n=VP.map(p=>last[p[0]]||0);const ease=n.reduce((a,b)=>a+b,0)/(VP.length*5);let k=0;for(let i=v.runs.length-1;i>=0&&v.runs[i].s===0;i--)k++;return Math.round((ease*0.7+Math.min(k,3)/3*0.3)*100)}
+function vReady(){const v=V(),last={};Object.keys(v.ev).sort().forEach(d=>Object.assign(last,v.ev[d]));const n=VP.map(p=>last[p[0]]||0);return Math.round((n.reduce((a,b)=>a+b,0)/(VP.length*5)*0.7+Math.min(runK(v),3)/3*0.3)*100)}
 function renderVal(){const v=V(),t=today();
- $('vname').value=v.name;$('vt').textContent=v.name||'la valse';
- const dd=Math.round((pd('2026-12-15')-pd(t))/864e5);$('vj').textContent=dd>0?'J-'+dd:dd===0?'Jour J':'Passée';$('vjn').textContent=dd>0?dd+' jour(s) avant l\'audition, mardi 15 décembre.':dd===0?'C\'est aujourd\'hui : échauffe-toi et fais confiance à ton travail.':'L\'audition est passée.';
+ $('vname').value=v.name;
+ const dd=Math.round((pd('2026-12-15')-pd(t))/864e5);$('vj').textContent=dd>0?'J-'+dd:dd===0?'Jour J':'Passée';$('vjn').textContent=dd>0?'Audition mardi 15 décembre, dans '+dd+' jour(s).':dd===0?'C\'est aujourd\'hui. Suis la dernière fiche du plan, rien de plus.':'L\'audition est passée.';
  $('vr').textContent=vReady()+' %';
- $('vdays').innerHTML=VD.map((d,i)=>{const dt=pd(d),c=v.plan[d]||[];return '<div class="day'+(d===t?' today':d<t?' past':'')+'"><h3>'+esc(VPLAN[i][0])+' <span>'+WD[dt.getDay()]+' '+dt.getDate()+' déc.</span></h3>'+VPLAN[i][1].map((x,j)=>'<label class="check"><input type="checkbox" id="vp-'+i+'-'+j+'" data-d="'+d+'" data-j="'+j+'"'+(c.includes(j)?' checked':'')+'><span>'+esc(x)+'</span></label>').join('')+'</div>'}).join('');
+ $('vpass').innerHTML=VPASS.map(w=>{const d=v.pass[w[0]]||[],m=d.length>=3,done=d.includes(t);return fiche(w,'<span class="note">Réussi '+d.length+' jour(s)'+(m?' · acquis':'')+'</span><button id="vb-'+w[0]+'" data-w="'+w[0]+'"'+(done?' disabled':'')+'>'+(done?'Validé aujourd\'hui':'Critère rempli : valider (+15)')+'</button>',m?' m':'')}).join('');
+ $('vdays').innerHTML=VD.map((d,i)=>{const dt=pd(d),c=v.plan[d]||[];return '<div class="day'+(d===t?' today':d<t?' past':'')+'"><h3>'+esc(VPLAN[i][0])+' <span>'+WD[dt.getDay()]+' '+dt.getDate()+' décembre</span></h3>'+VPLAN[i][1].map((x,j)=>'<label class="check"><input type="checkbox" id="vp-'+i+'-'+j+'" data-d="'+d+'" data-j="'+j+'"'+(c.includes(j)?' checked':'')+'><span>'+esc(x[0])+' <small>'+esc(x[1])+'</small></span></label>').join('')+'</div>'}).join('');
  const days=Object.keys(v.ev).sort().slice(-8),cur=v.ev[t]||{};
- $('vev').innerHTML=VP.map(p=>'<tr><td>'+esc(p[1])+'</td><td><select class="inp" id="ve-'+p[0]+'" data-p="'+p[0]+'" aria-label="Aisance '+esc(p[1])+'"><option value="0">–</option>'+[1,2,3,4,5].map(n=>'<option'+(cur[p[0]]===n?' selected':'')+'>'+n+'</option>').join('')+'</select></td><td><div class="spark">'+days.map(d=>{const n=(v.ev[d]||{})[p[0]]||0;return '<i style="height:'+(n*20)+'%" title="'+d+' : '+n+'"></i>'}).join('')+'</div></td></tr>').join('');
- let k=0;for(let i=v.runs.length-1;i>=0&&v.runs[i].s===0;i--)k++;[...$('vdots').children].forEach((x,i)=>x.classList.toggle('f',i<Math.min(k,3)));
- $('vruns').innerHTML=v.runs.slice(-8).reverse().map(r=>'<tr><td style="white-space:nowrap">'+esc(r.d)+'</td><td>'+r.s+'</td><td>'+r.e+'</td><td>'+esc(r.w||'')+'</td></tr>').join('')||'<tr><td colspan="4" class="note">Aucun filage noté pour l\'instant.</td></tr>';
- $('vrl').innerHTML=v.rep.map((r,i)=>'<li>'+esc(r)+'<button data-i="'+i+'" aria-label="Retirer">Retirer</button></li>').join('');
- $('vbpm').textContent=v.bpm;$('vsl').value=v.bpm;$('vbar').checked=!!v.bar;$('vunit').textContent=v.bar?'♩. par minute':'♩ par minute';$('vtar').textContent=v.tar?(v.bar?'♩. = ':'♩ = ')+v.tar:'pas encore fixé';
-}
-$('vname').addEventListener('change',e=>{V().name=e.target.value.trim();save();renderVal()});
+ $('vev').innerHTML=VP.map(p=>'<tr><td>'+esc(p[1])+'</td><td><select id="ve-'+p[0]+'" data-p="'+p[0]+'" aria-label="Aisance '+esc(p[1])+'"><option value="0">–</option>'+[1,2,3,4,5].map(n=>'<option'+(cur[p[0]]===n?' selected':'')+'>'+n+'</option>').join('')+'</select></td><td><div class="spark">'+days.map(d=>{const n=(v.ev[d]||{})[p[0]]||0;return '<i style="height:'+(n*20)+'%" title="'+esc(d)+' : '+n+'"></i>'}).join('')+'</div></td></tr>').join('');
+ const k=runK(v);[...$('vdots').children].forEach((x,i)=>x.classList.toggle('f',i<Math.min(k,3)));
+ $('vruns').innerHTML=v.runs.slice(-8).reverse().map(r=>'<tr><td class="n">'+esc(r.d)+'</td><td>'+esc(r.s)+'</td><td>'+esc(r.e)+'</td><td>'+esc(r.w||'')+'</td></tr>').join('')||'<tr><td colspan="4" class="note">Aucun filage noté pour l\'instant.</td></tr>';
+ $('vrl').innerHTML=v.rep.map((r,i)=>'<li>'+esc(r)+'<button data-i="'+i+'">Retirer</button></li>').join('');
+ $('vsl').min=v.bar?40:60;$('vsl').max=v.bar?80:220;$('vbpm').textContent=v.bpm;$('vsl').value=v.bpm;$('vbar').checked=!!v.bar;$('vunit').textContent=v.bar?'♩. par minute':'♩ par minute';$('vtar').textContent=v.tar?'♩. = '+v.tar:''}
+$('vname').addEventListener('change',e=>{V().name=e.target.value.trim();save();showTab(true)});
+$('vpass').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b||b.disabled)return;const v=V(),d=v.pass[b.dataset.w]||(v.pass[b.dataset.w]=[]);if(!d.includes(today()))d.push(today());gain(15);renderVal()});
 $('vdays').addEventListener('change',e=>{const d=e.target.dataset.d;if(!d)return;const j=+e.target.dataset.j,v=V(),c=v.plan[d]||(v.plan[d]=[]);if(e.target.checked){if(!c.includes(j)){c.push(j);gain(10)}}else{v.plan[d]=c.filter(x=>x!==j);save()}});
 $('vev').addEventListener('change',e=>{const p=e.target.dataset.p;if(!p)return;const v=V(),t=today();(v.ev[t]||(v.ev[t]={}))[p]=+e.target.value;save();renderVal()});
-$('vadd').onclick=()=>{const v=V(),s=Math.max(0,+$('vstop').value||0),er=Math.max(0,+$('verr').value||0);const d=new Date();v.runs.push({d:d.toLocaleDateString('fr-BE',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}),s,e:er,w:$('vwhere').value.trim()});$('vwhere').value='';$('vstop').value=0;$('verr').value=0;$('vfm').textContent=s===0?'Filage sans arrêt, bravo ! +20':'Noté. Travaille l\'endroit indiqué, puis refile. +20';$('vfm').className='msg '+(s===0?'ok':'ko');gain(20);renderVal()};
+$('vadd').onclick=()=>{const v=V(),s=Math.max(0,+$('vstop').value||0),er=Math.max(0,+$('verr').value||0),d=new Date();v.runs.push({d:d.toLocaleDateString('fr-BE',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}),s,e:er,w:$('vwhere').value.trim()});$('vwhere').value='';$('vstop').value=0;$('verr').value=0;$('vfm').textContent=s===0?(er<=3?'Filage sans arrêt. +20':'Sans arrêt, mais plus de trois accrocs : isole les endroits notés. +20'):'Noté. Travaille lentement l\'endroit de l\'arrêt avant de refiler. +20';$('vfm').className='msg '+(s===0&&er<=3?'ok':'ko');gain(20);renderVal()};
 $('vradd').onclick=()=>{const x=$('vrin').value.trim();if(!x)return;V().rep.push(x);$('vrin').value='';save();renderVal()};
 $('vrl').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;V().rep.splice(+b.dataset.i,1);save();renderVal()});
-$('vrdraw').onclick=()=>{const r=V().rep;$('vrm').textContent=r.length?' Repars de : '+r[Math.floor(Math.random()*r.length)]:' Ajoute d\'abord des points de reprise.';$('vrm').className='msg'};
+$('vrdraw').onclick=()=>{const r=V().rep;$('vrm').textContent=r.length?'Repars de : '+r[Math.floor(Math.random()*r.length)]:'Ajoute d\'abord des points de reprise.';$('vrm').className='msg'};
 let vrun=false,vT=null,vNext=0,vSub=0;
 $('vsl').oninput=e=>{V().bpm=+e.target.value;$('vbpm').textContent=V().bpm};$('vsl').onchange=()=>save();
-$('vbar').onchange=e=>{const v=V();v.bar=e.target.checked;v.bpm=Math.max(40,Math.min(200,Math.round(v.bar?v.bpm/3:v.bpm*3)));save();renderVal()};
-$('vset').onclick=()=>{V().tar=V().bpm;save();renderVal()};
+$('vbar').onchange=e=>{const v=V();v.bar=e.target.checked;v.bpm=v.bar?Math.max(40,Math.min(80,Math.round(v.bpm/3))):Math.max(60,Math.min(220,v.bpm*3));save();renderVal()};
+$('vset').onclick=()=>{const v=V();v.tar=v.bar?v.bpm:Math.round(v.bpm/3);save();renderVal()};
 function vTick(){const v=V(),dt=v.bar?60/v.bpm/3:60/v.bpm;while(vNext<ac.currentTime+0.12){const b=vSub%3;if(!v.bar||b===0)click(vNext,b===0?2:1);const d=(vNext-ac.currentTime)*1000;setTimeout(()=>[...$('vbt').children].forEach((x,i)=>x.classList.toggle('on',i===b)),Math.max(0,d));vNext+=dt;vSub++}}
-$('vmp').onclick=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}vrun=!vrun;$('vmp').textContent=vrun?'Arrêter':'Démarrer';if(vrun){vNext=ac.currentTime+0.05;vSub=0;vT=setInterval(vTick,25)}else{clearInterval(vT);[...$('vbt').children].forEach(x=>x.classList.remove('on'))}};
-function showTab(val){$('v-and').hidden=val;$('v-val').hidden=!val;$('tab-and').setAttribute('aria-selected',String(!val));$('tab-val').setAttribute('aria-selected',String(val));document.querySelector('h1').textContent=val?'Audition valse':'Andantino en jeu';document.querySelector('.sub').textContent=val?'Valse anonyme (XIXe siècle), audition mardi 15 décembre : la partie C (m33–48) d\'abord, puis des filages complets notés.':'Carcassi, op. 60 n°3 en la majeur. Chaque défi réussi rapporte des points ; les paliers de métronome se débloquent comme des niveaux.';if(val)renderVal()}
+$('vmp').onclick=()=>{try{audio()}catch(e){return}vrun=!vrun;$('vmp').textContent=vrun?'Arrêter':'Démarrer';if(vrun){vNext=ac.currentTime+0.05;vSub=0;vT=setInterval(vTick,25)}else{clearInterval(vT);[...$('vbt').children].forEach(x=>x.classList.remove('on'))}};
+function showTab(val){$('v-and').hidden=val;$('v-val').hidden=!val;$('tab-and').setAttribute('aria-selected',String(!val));$('tab-val').setAttribute('aria-selected',String(val));
+ $('h1').textContent=val?(V().name||'Valse'):'Andantino';
+ $('sub').textContent=val?'Sol majeur, 3/4, ♩. = 72, 48 mesures. Audition le mardi 15 décembre 2026. La partie C (m33–48) d\'abord, chaque jour.':'Matteo Carcassi, 25 Études mélodiques et progressives op. 60, n°3. La majeur, 4/4, 24 mesures.';
+ if(val)renderVal();else{drawNeck();drawStaff()}}
 $('tab-and').onclick=()=>{history.replaceState(null,'','#etude');showTab(false)};
 $('tab-val').onclick=()=>{history.replaceState(null,'','#valse');showTab(true)};
-window.addEventListener('hashchange',()=>showTab(location.hash.startsWith('#v')));
-/* ---------- Pré-étude ---------- */
-function renderWU(){$('wu').innerHTML=WU.map(w=>{const d=S.wu[w[0]]||[],m=d.length>=3,done=d.includes(today());return '<div class="w'+(m?' m':'')+'"><h3>'+esc(w[1])+'</h3><p>'+esc(w[2])+'</p><span class="u">Ouvre : '+esc(w[3])+'</span><span class="u">Réussi '+d.length+' jour(s)'+(m?' · maîtrisé':'')+'</span><button id="wb-'+w[0]+'" data-w="'+w[0]+'"'+(done?' disabled':'')+'>'+(done?'Réussi aujourd\'hui':'3 fois sans faute : valider')+'</button></div>'}).join('')}
-$('wu').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b||b.disabled)return;const k=b.dataset.w;const d=S.wu[k]||(S.wu[k]=[]);if(!d.includes(today()))d.push(today());renderWU();renderSec();gain(20)});
-const open=k=>(NEED[k]||[]).every(w=>(S.wu[w]||[]).length>0);
-/* ---------- Niveau 5 : sections ---------- */
-function renderSec(){$('sec').innerHTML=SECS.map(x=>{const v=S.sec[x[0]]||0;if(!open(x[0])){const miss=NEED[x[0]].filter(w=>!(S.wu[w]||[]).length).map(w=>WU.find(z=>z[0]===w)[1]);return '<tr><td>'+esc(x[0])+'</td><td style="white-space:nowrap">'+esc(x[1])+'</td><td class="lock" colspan="2">Verrouillée : '+esc(miss.join(', '))+'</td></tr>'}return '<tr><td>'+esc(x[0])+'</td><td style="white-space:nowrap">'+esc(x[1])+'</td><td><select data-k="'+esc(x[0])+'" id="sel-'+esc(x[0])+'" aria-label="Palier '+esc(x[0])+'"><option value="0">pas encore</option>'+PAL.map(t=>'<option value="'+t+'"'+(v===t?' selected':'')+'>♩ = '+t+'</option>').join('')+'</select></td><td class="stars">'+'★'.repeat(stars(v))+'☆'.repeat(3-stars(v))+'</td></tr>'}).join('')}
-$('sec').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const old=stars(S.sec[k]||0);S.sec[k]=+e.target.value;const d=stars(S.sec[k])-old;renderSec();if(d>0)gain(30*d);else{checkBadges();save();renderTop()}});
-/* ---------- Séance ---------- */
-function renderDay(){if(S.today.d!==today())S.today={d:today(),c:[]};const dd=new Date();$('sd').textContent='Séance du '+dd.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'})+'.';
- $('chk').innerHTML=STEPS.map((t,i)=>'<label class="check"><input type="checkbox" id="st-'+i+'" data-i="'+i+'"'+(S.today.c.includes(i)?' checked':'')+'><span>'+esc(t)+'</span></label>').join('');$('dn').textContent=S.days.length;$('st').textContent=streak(S)}
-$('chk').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.target.checked){if(!S.today.c.includes(i))S.today.c.push(i)}else S.today.c=S.today.c.filter(x=>x!==i);
- if(S.today.c.length===STEPS.length&&!S.days.includes(today())){S.days.push(today());renderDay();gain(25);$('m6').textContent='Séance complète ! +25';$('m6').className='msg ok'}else save();$('dn').textContent=S.days.length;$('st').textContent=streak(S)});
-let armed=false;
-$('rs').onclick=()=>{if(!armed){armed=true;$('rs').textContent='Confirmer la remise à zéro';$('m6').textContent='Clique encore pour tout effacer.';$('m6').className='msg ko';setTimeout(()=>{armed=false;$('rs').textContent='Tout remettre à zéro'},4000);return}
- armed=false;S=def();save();$('rs').textContent='Tout remettre à zéro';$('m6').textContent='Progression effacée.';$('m6').className='msg';boot()};
-function boot(){setPos(pos);if(!S.v)S.v=vdef();renderWU();renderVal();showTab(location.hash==='#valse'||location.hash.startsWith('#v-'));checkBadges();renderTop();renderPal();setBpm(S.cur);renderSec();renderDay();$('s1').textContent=S.q1s;$('r1').textContent=S.q1best;$('g2').textContent=S.scale;newQ1();newQ3();drawNeck()}
-$('cg').onclick=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let c='';const r=new Uint32Array(16);crypto.getRandomValues(r);for(let i=0;i<16;i++)c+=a[r[i]%a.length];$('code').value=c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8,12)+'-'+c.slice(12);syMsg('Code créé : note-le, puis clique Synchroniser.')};
+window.addEventListener('hashchange',()=>showTab(location.hash==='#valse'||location.hash.startsWith('#v-')));
+function boot(){V();setPos(pos);renderWU();checkBadges();renderTop();renderPal();setBpm(S.cur);renderSec();renderDay();$('s1').textContent=S.q1s;$('r1').textContent=S.q1best;$('g2').textContent=S.scale;newQ1();newQ3();showTab(location.hash==='#valse'||location.hash.startsWith('#v-'))}
+$('cg').onclick=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let c='';const r=new Uint32Array(16);crypto.getRandomValues(r);for(let i=0;i<16;i++)c+=a[r[i]%a.length];$('code').value=c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8,12)+'-'+c.slice(12);syMsg('Code créé : note-le, puis clique sur Synchroniser.')};
 $('cs').onclick=()=>{const c=$('code').value.trim();if(c.length<12){syMsg('Le code doit faire au moins 12 caractères.',false);return}code=c;try{localStorage.setItem(CK,code)}catch(e){}pull()};
 function start(d){load();if(d&&d.xp!==undefined)S=Object.assign(def(),d);boot();$('code').value=code;pull()}
 window.claude?.hot?.snapshot?.(()=>S);
