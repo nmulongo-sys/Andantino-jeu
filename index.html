@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Andantino en jeu</title>
-<meta name="claude:search" content="Cahier de travail pour guitare classique, présenté comme une méthode gravée en noir sur blanc. Un onglet détaille l'étude n°3 en la majeur (Andantino) de l'op. 60 de Carcassi : formule de main droite, carte mesure par mesure, exercices préparatoires avec geste, consigne et critère de réussite, gamme sur un manche, métronome à paliers. Un second onglet prépare une audition sur une valse anonyme du XIXe siècle : carte des 48 mesures, travail par passage, plan jour par jour, notes d'aisance, filages. Chaque passage est donné en portée et en toutes lettres. Un journal d'efforts note tempo et essais réussis. Points, rangs et progression synchronisée entre appareils.">
+<meta name="claude:search" content="Cahier de travail pour guitare classique, présenté comme une méthode gravée en noir sur blanc. Un onglet détaille l'étude n°3 en la majeur (Andantino) de l'op. 60 de Carcassi : formule de main droite, carte mesure par mesure, exercices préparatoires avec geste, consigne et critère de réussite, gamme sur un manche, métronome à paliers. Un second onglet prépare une audition sur une valse anonyme du XIXe siècle : carte des 48 mesures, travail par passage, plan jour par jour, notes d'aisance, filages. Chaque passage est donné en portée et en toutes lettres. Un journal d'efforts note tempo et essais réussis. Points, rangs et progression synchronisée entre appareils. Un troisième onglet, « Gammes et accords », propose huit fiches de gammes et d'accords en sol majeur, do majeur et la majeur, prises dans les positions et les doigtés des deux pièces, dont la bascule sol → do du trio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -115,7 +115,7 @@ select,.inp{font:16px "Source Serif 4",serif;min-height:44px;border-radius:2px;b
 <body>
 <header><div class="wrap hd">
   <div>
-    <div class="tabs" role="tablist"><button role="tab" id="tab-and" aria-selected="true">Étude n°3, Andantino</button><button role="tab" id="tab-val" aria-selected="false">Audition : la valse</button></div>
+    <div class="tabs" role="tablist"><button role="tab" id="tab-and" aria-selected="true">Étude n°3, Andantino</button><button role="tab" id="tab-val" aria-selected="false">Audition : la valse</button><button role="tab" id="tab-gam" aria-selected="false">Gammes et accords</button></div>
     <h1 id="h1">Andantino</h1>
     <p class="sub" id="sub"></p>
   </div>
@@ -336,6 +336,72 @@ select,.inp{font:16px "Source Serif 4",serif;min-height:44px;border-radius:2px;b
 </div></main>
 </div>
 
+<div id="v-gam" hidden>
+<nav class="scroll" aria-label="Sommaire des gammes et accords"><a href="#g-pourquoi">Le principe</a><a href="#g-tons">Les trois tonalités</a><a href="#g-bascule">Bascule sol → do</a><a href="#g-sol">Sol majeur</a><a href="#g-do">Do majeur</a><a href="#g-la">La majeur</a><a href="#g-routine">Routine</a><a href="#journal">Journal</a></nav>
+<main><div class="wrap">
+
+<section id="g-pourquoi">
+  <h2>Pourquoi une gamme travaillée musicalement sert le morceau</h2>
+  <p class="lead">Une gamme jouée avec la mesure, le tempo, la nuance et le son d'un morceau installe dans l'oreille et dans la main la « carte » de sa tonalité. Elle sert ensuite à tout morceau dans la même tonalité. Récitée mécaniquement, elle n'apporte que de l'agilité. Ici, chaque gamme et chaque accord est pris <b>dans la position, avec les doigtés et la formule de main droite des deux pièces</b>.</p>
+  <h3>« Musicalement », concrètement</h3>
+  <div class="scroll"><table><thead><tr><th>Paramètre</th><th>Pour la valse (sol majeur, puis do majeur)</th><th>Pour l'Andantino (la majeur)</th></tr></thead><tbody>
+    <tr><td>Mesure</td><td>3/4 : appui sur le 1er temps, 2e et 3e temps légers. Une gamme en noires se compte donc par groupes de trois notes, la 1re appuyée.</td><td>4/4 en triolets de croches : léger appui sur la 1re croche de chaque temps, un peu plus marqué au 1er temps.</td></tr>
+    <tr><td>Tempo</td><td>D'abord ♩ = 120, puis ♩ = 144, c'est-à-dire ♩. = 48 : le tempo de travail conseillé pour la valse. Ensuite les paliers de l'onglet Valse.</td><td>Triolets à ♩ = 48, puis 54 et 60 : les paliers de l'étude.</td></tr>
+    <tr><td>Nuance</td><td>Celle de la partie qui utilise la tonalité : A <i>forte</i>, B <i>mezzo piano</i>, C (trio) <i>mezzo forte</i>.</td><td>Trois plans : chant le plus fort, basse pleine, arpège deux fois plus doux.</td></tr>
+    <tr><td>Son</td><td>Temps 1 buté par <b>a</b>, temps 2 et 3 pincés par <b>i</b> puis <b>m</b> : c'est la main droite des mesures 14, 30, 38 et 46.</td><td>Note du chant à l'annulaire, butée ; arpège i-m effleuré.</td></tr>
+    <tr><td>Phrasé</td><td colspan="2">Montée en crescendo, descente en diminuendo. La sensible (fa♯ en sol, si en do, sol♯ en la) se joue tendue et « tire » vers la tonique ; la tonique d'arrivée se pose, sans accent.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="g-tons">
+  <h2>Les trois tonalités de tes deux pièces</h2>
+  <p>Ce tableau ne retient que les accords <b>réellement écrits</b> dans les pièces. La cadence « I, IV, V7 » des manuels n'y est pas complète : la valse n'emploie jamais l'accord de do en sol majeur ni l'accord de fa en do majeur. Elle emploie en revanche mi mineur et la mineur (partie B).</p>
+  <div class="scroll"><table><thead><tr><th>Tonalité</th><th>Où</th><th>Armure</th><th>Accords écrits, avec leurs mesures</th><th>Position</th></tr></thead><tbody>
+    <tr><td><b>Sol majeur</b></td><td>Valse, A et B (m1–32)</td><td>fa♯</td><td>sol (I) : m1–4, 7–12, 15–16, 23–24, 31–32 · ré7 (V7) : m5–6, 13–14, 21–22, 29–30 · mi mineur (VI) : m17–18, 25–26 · la mineur (II) : m19–20, 27–28</td><td>A : chant sur la 1re corde, de la case 2 à la case 12, au-dessus des cordes à vide. B : ½ barré V, puis position I</td></tr>
+    <tr><td><b>Do majeur</b></td><td>Valse, C (trio, m33–48)</td><td>aucune : fa naturel</td><td>do (I) : m33–34, 39–42, 47–48 · sol7 (V7) : m35–38, 43–46</td><td>I, avec une sortie en position III à la mesure 38</td></tr>
+    <tr><td><b>La majeur</b></td><td>Andantino (m1–24)</td><td>fa♯, do♯, sol♯</td><td>la (I) : m1, 4, 5, 17, 19, 20, 24 · mi et mi7 (V, V7) : m2, 3, 8, 9, 18 (sur basse la), 23 · ré (IV) : m15 · fa♯ mineur (VI) : m14 · si mineur (II) : m22</td><td>I pour la gamme et la cadence ; les doigtés de B (m9–24) restent à vérifier sur ta partition</td></tr>
+  </tbody></table></div>
+  <p class="note">Relevé de la valse : ton fichier corrigé (Valse-bis-corrige.xml), doigtés compris. Relevé de l'Andantino : la carte de l'onglet Étude (édition Mutopia), sûre pour m1–8 seulement. « c1 case 3, d4 » veut dire : 1re corde, 3e case, 4e doigt. Toutes les notes sont nommées comme écrites ; la guitare sonne une octave plus bas.</p>
+</section>
+
+<section id="g-bascule">
+  <h2>La bascule sol majeur → do majeur</h2>
+  <p>C'est l'exercice central. Le passage de B à C (m32 → m33) et, au da capo, de C à A (m48 → m1) demandent à l'oreille de changer une seule note : <b>fa♯ devient fa</b>, et inversement. Joué sur les mêmes cordes, dans le même registre que le chant de la valse, l'exercice isole exactement cette différence.</p>
+  <div class="exs" id="gx-b"></div>
+</section>
+
+<section id="g-sol">
+  <h2>Sol majeur : parties A et B de la valse</h2>
+  <div class="exs" id="gx-s"></div>
+</section>
+
+<section id="g-do">
+  <h2>Do majeur : le trio (partie C)</h2>
+  <p>La partie la moins sûre. Les deux fiches ci-dessous reprennent les doigtés imprimés du trio, y compris la sortie en position III de la mesure 38 et la cadence des mesures 46–47, encore fragiles dans l'enregistrement du 13 décembre.</p>
+  <div class="exs" id="gx-d"></div>
+</section>
+
+<section id="g-la">
+  <h2>La majeur : l'Andantino</h2>
+  <p>L'onglet Étude contient déjà la gamme de la majeur sur deux octaves (positions I et IV), avec le manche interactif. Les deux fiches suivantes ajoutent la manière de la jouer musicalement, et la cadence de la tonalité dans la formule de main droite de l'étude.</p>
+  <div class="exs" id="gx-l"></div>
+</section>
+
+<section id="g-routine">
+  <h2>Routine de 12 minutes, avant le morceau</h2>
+  <p>Toujours dans cet ordre, puis on passe <b>directement</b> au passage du morceau qui utilise la même tonalité, sans pause : c'est ce transfert qui fait l'intérêt de l'exercice.</p>
+  <table><thead><tr><th>Ordre</th><th>Exercice</th><th>Durée</th><th>Enchaîner sur</th></tr></thead><tbody>
+    <tr><td class="n">1</td><td>Bascule sol → do, deux fois de suite</td><td class="n">3 min</td><td>m31–34 de la valse</td></tr>
+    <tr><td class="n">2</td><td>Gamme de do avec la sortie de la mesure 38</td><td class="n">2 min</td><td>m37–39</td></tr>
+    <tr><td class="n">3</td><td>Accords de do du trio</td><td class="n">2 min</td><td>m45–48</td></tr>
+    <tr><td class="n">4</td><td>Un des exercices de sol majeur (alterner d'un jour à l'autre)</td><td class="n">2 min</td><td>m1–5 ou m17–24</td></tr>
+    <tr><td class="n">5</td><td>Cadence de la majeur dans la formule de l'étude</td><td class="n">3 min</td><td>m1–4 de l'Andantino</td></tr>
+  </tbody></table>
+  <p class="note">Une fiche se valide quand son critère est rempli trois fois de suite dans la même séance. Elle compte une fois par jour (+15). Trois jours de réussite : acquis. Note aussi le tempo atteint dans le journal, rubrique « Gammes et accords ».</p>
+</section>
+</div></main>
+</div>
+
 <div class="wrap" style="padding-bottom:60px"><section id="journal">
   <h2>Journal d'efforts</h2>
   <p>Après chaque passage travaillé, note ce que tu as réellement fait : le tempo, le nombre d'essais et combien étaient sans faute. C'est ce journal, synchronisé, qui sert au contrôle : il montre ce qui progresse et ce qui stagne.</p>
@@ -408,7 +474,8 @@ const BADGES=[
  ['p66','Andantino','Palier ♩ = 66 validé',s=>s.pal.includes(66)],
  ['str','Régularité','7 jours de suite',s=>streak(s)>=7],
  ['all','Étude complète','Trois étoiles partout',s=>SECS.every(x=>stars(s.sec[x[0]]||0)===3)],
- ['aud','Prêt pour le jury','Trois filages de suite sans arrêt',s=>runK(s.v)>=3]
+ ['aud','Prêt pour le jury','Trois filages de suite sans arrêt',s=>runK(s.v)>=3],
+ ['ton','Trois tonalités','Les 8 fiches de gammes et accords réussies',s=>['b','s1','s2','s3','d1','d2','l1','l2'].every(k=>((s.gm||{})[k]||[]).length>0)]
 ];
 const VD=['2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14','2026-12-15'];
 const MAPV=[
@@ -470,7 +537,7 @@ const VPLAN=[
 const VP=[['A','A (m1–16)'],['B','B (m17–32)'],['C1','C, 1re phrase (m33–40)'],['C2','C, 2e phrase (m41–48)'],['C','C entière avec reprise'],['AB','A → B (m15–18)'],['BC','B → C (m31–34)'],['DC','Retour da capo (m47 → m1)'],['T','Valse entière']];
 const VREP=['m1 : début, ré aigu sur basse ré','m9 : retour du thème 1','m17 : thème 2, si sur basse mi (mp)','m25 : thème 2 repris','m33 : trio en do, mi sur basse do (mf)','m37 : fa sur basse ré','m41 : 2e phrase du trio','m45 : cadence finale'];
 const vdef=()=>({name:'Valse, anonyme (XIXe siècle)',plan:{},ev:{},runs:[],rep:VREP.slice(),repInit:true,tar:72,bpm:72,bar:true,pass:{},planV:2});
-const def=()=>({log:[],v:null,ts:0,wu:{},xp:0,q1s:0,q1best:0,q3ok:0,scale:0,scaleGuitar:0,pal:[],cur:40,cnt:0,sec:{},days:[],today:{d:'',c:[]},badges:[]});
+const def=()=>({log:[],v:null,ts:0,wu:{},xp:0,q1s:0,q1best:0,q3ok:0,scale:0,scaleGuitar:0,pal:[],cur:40,cnt:0,sec:{},days:[],today:{d:'',c:[]},badges:[],gm:{}});
 let S=def();
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -530,7 +597,7 @@ const N={
 const NTX={AF:'t',A1:'b'};
 const FR={c:'do',d:'ré',e:'mi',f:'fa',g:'sol',a:'la',b:'si'};
 const frName=k=>{const m=k.split('/')[0];return FR[m[0]]+(m[1]==='#'?'♯':'')};
-function ntText(ms){const lab=ms[0].v.length===1?['']:['chant','basse','temps 2 et 3'];return ms.map(m=>'<b>m. '+esc(m.n)+'</b> '+m.v.map((v,i)=>{const it=v.slice(1).map(x=>x.split(':')).filter(a=>a[0]!=='x'&&a[0]!=='r').map(a=>(a[0].includes('+')?'accord '+a[0].split('+').map(frName).join('–'):frName(a[0]))+(a[2]?(a[2]==='0'?' (à vide)':' (d'+a[2]+')'):'')+(a[3]&&lab.length===1?' '+a[3]:''));return it.length?(lab[i]?lab[i]+' : ':'')+it.join(', '):''}).filter(Boolean).join(' · ')).join(' &nbsp;|&nbsp; ')}
+function ntText(ms){const lab=ms[0].v.length===1?['']:['chant','basse','temps 2 et 3'];return ms.map(m=>'<b>m. '+esc(m.n)+'</b> '+m.v.map((v,i)=>{const it=v.slice(1).map(x=>x.split(':')).filter(a=>a[0]!=='x'&&a[0]!=='r').map(a=>(a[0].includes('+')?'accord '+a[0].split('+').map(frName).join('–'):frName(a[0]))+(a[2]?(a[2]==='0'?' (à vide)':' (d'+a[2]+')'):'')+(a[3]&&lab.length===1?' '+a[3]:''));const lb=i===0&&v.slice(1).some(x=>x.split(':')[0].includes('+'))&&lab[i]?'cordes aiguës':lab[i];return it.length?(lb?lb+' : ':'')+it.join(', '):''}).filter(Boolean).join(' · ')).join(' &nbsp;|&nbsp; ')}
 function drawNotes(el,ms){if(!el||!window.Vex)return;try{const VF=Vex.Flow;el.innerHTML='';const ws=ms.map((m,i)=>(m.w||150)+(i===0?70:0)+(i>0&&m.k!==ms[i-1].k?30:0)),W=ws.reduce((a,b)=>a+b,0)+12;
  const r=new VF.Renderer(el,VF.Renderer.Backends.SVG);r.resize(W,178);const ctx=r.getContext();el.style.minWidth=W+'px';let x=6;
  ms.forEach((m,i)=>{const st=new VF.Stave(x,34,ws[i]);if(i===0)st.addClef('treble').addKeySignature(m.k).addTimeSignature(m.t);else if(m.k!==ms[i-1].k)st.addKeySignature(m.k,ms[i-1].k);st.setMeasure(parseInt(m.n)||0);st.setContext(ctx).draw();x+=ws[i];
@@ -658,9 +725,36 @@ $('vbar').onchange=e=>{const v=V();v.bar=e.target.checked;v.bpm=v.bar?Math.max(4
 $('vset').onclick=()=>{const v=V();v.tar=v.bar?v.bpm:Math.round(v.bpm/3);save();renderVal()};
 function vTick(){const v=V(),dt=v.bar?60/v.bpm/3:60/v.bpm;while(vNext<ac.currentTime+0.12){const b=vSub%3;if(!v.bar||b===0)click(vNext,b===0?2:1);const d=(vNext-ac.currentTime)*1000;setTimeout(()=>[...$('vbt').children].forEach((x,i)=>x.classList.toggle('on',i===b)),Math.max(0,d));vNext+=dt;vSub++}}
 $('vmp').onclick=()=>{try{audio()}catch(e){return}vrun=!vrun;$('vmp').textContent=vrun?'Arrêter':'Démarrer';if(vrun){vNext=ac.currentTime+0.05;vSub=0;vT=setInterval(vTick,25)}else{clearInterval(vT);[...$('vbt').children].forEach(x=>x.classList.remove('on'))}};
+/* ---------- gammes et accords ---------- */
+const q3=(n,k,a,b,c,o)=>({n,k,t:'3/4',w:o||135,v:[[1,a,b,c]]});
+Object.assign(N,{
+ gb:[q3('1','G','g/4:q:0:a','a/4:q:2:i','b/4:q:0:m'),q3('2','G','c/5:q:1','d/5:q:3','e/5:q:0'),q3('3','G','f#/5:q:2','g/5:q:3','f#/5:q:2'),q3('4','G','e/5:q:0','d/5:q:3','c/5:q:1'),q3('5','G','b/4:q:0','a/4:q:2','g/4:q:0'),
+     q3('6','C','g/4:q:0','a/4:q:2','b/4:q:0'),q3('7','C','c/5:q:1','d/5:q:3','e/5:q:0'),q3('8','C','f/5:q:1','g/5:q:4','f/5:q:1'),q3('9','C','e/5:q:0','d/5:q:3','c/5:q:1'),q3('10','C','b/4:q:0','a/4:q:2','g/4:q:0'),{n:'11',k:'C',t:'3/4',w:110,v:[[1,'c/5:hd:1']]}],
+ gs:[q3('1','G','g/3:q:3:a','a/3:q:0:i','b/3:q:2:m',160),q3('2','G','c/4:q:3','d/4:q:0','e/4:q:2'),q3('3','G','f#/4:q:4','g/4:q:0','a/4:q:2'),q3('4','G','b/4:q:0','c/5:q:1','d/5:q:3'),q3('5','G','e/5:q:0','f#/5:q:2','g/5:q:3')],
+ g1:[mV('1','e/5:hd:0:a','d/4:hd::p','g/4:q::i','b/4:q::m'),mV('2','f#/5:hd:4','d/4','g/4','b/4'),mV('3','g/5:hd:4','d/4','g/4','b/4'),mV('4','a/5:hd:4','d/4','g/4','b/4'),mV('5','b/5:hd:4','d/4','g/4','b/4'),mV('6','c/6:hd:4','d/4','g/4','b/4'),mV('7','d/6:hd:4','d/4','g/4','b/4'),mV('8','e/6:hd:4','d/4','g/4','b/4')],
+ ga:[{n:'17',k:'G',t:'3/4',w:120,v:[[1,'g/4+b/4+b/5:hd'],[-1,'e/3:hd']]},{n:'19',k:'G',t:'3/4',w:120,v:[[1,'c/5+e/5+a/5:hd'],[-1,'a/3:hd']]},{n:'21',k:'G',t:'3/4',w:120,v:[[1,'a/4+c/5+f#/5:hd'],[-1,'d/4:hd']]},{n:'23',k:'G',t:'3/4',w:120,v:[[1,'g/4+b/4+g/5:hd'],[-1,'g/3:hd']]}],
+ dc:[q3('1','C','c/4:q:3:a','d/4:q:0:i','e/4:q:2:m',160),q3('2','C','f/4:q:3','g/4:q:0','a/4:q:2'),q3('3','C','b/4:q:0','c/5:q:1','d/5:q:4'),q3('4','C','e/5:q:0','f/5:q:1','g/5:q:1'),{n:'5',k:'C',t:'3/4',w:150,v:[[1,'a/5:q:4:a','g/5:q:1:i','f/5:q:1:m'],[-1,'g/4:hd:0:p']]},mV('6','e/5:hd:0','c/4:hd:3','g/4:q:0','c/5:q:1','C')],
+ da:[{n:'33',k:'C',t:'3/4',w:120,v:[[1,'g/4+c/5+e/5:hd'],[-1,'c/4:hd']]},{n:'35',k:'C',t:'3/4',w:120,v:[[1,'g/4+b/4+f/5:hd'],[-1,'d/4:hd']]},{n:'46',k:'C',t:'3/4',w:120,v:[[1,'d/5+f/5:hd'],[-1,'g/3:hd']]},{n:'47',k:'C',t:'3/4',w:120,v:[[1,'e/4+g/4+c/5:hd'],[-1,'c/4:hd']]}],
+ lk:[{n:'1',k:'A',t:'4/4',w:130,v:[[1,'a/4+c#/5+e/5:w'],[-1,'a/3:w']]},{n:'2',k:'A',t:'4/4',w:110,v:[[1,'a/4+d/5+f#/5:w'],[-1,'d/4:w']]},{n:'3',k:'A',t:'4/4',w:110,v:[[1,'g#/4+d/5+e/5:w'],[-1,'e/3:w']]},{n:'4',k:'A',t:'4/4',w:110,v:[[1,'a/4+c#/5+e/5:w'],[-1,'a/3:w']]}]
+});
+/* fiches : [id, titre, mesures, but, geste, consigne, réussi, piège, portée] */
+const GM={
+ b:[['b','1. La bascule : même gamme, une note change','m32 → m33 et m48 → m1','Entendre et jouer sans hésiter fa♯ dans la première moitié, fa naturel dans la seconde, avec la même pulsation de valse.','Position I, cordes 3 à 1, du sol à vide au sol de la 1re corde, aller et retour. Sol majeur (mesures 1 à 5) : sol à vide, la (c3 case 2, d2), si à vide, do (c2 case 1, d1), ré (c2 case 3, d3), mi à vide, fa♯ (c1 case 2, d2), sol (c1 case 3, d3, comme aux mesures 7 et 23). Do majeur (mesures 6 à 11) : mêmes notes, mais fa (c1 case 1, d1) et sol (c1 case 3, d4, comme aux mesures 34, 36 et 40, où le d3 tient la basse). La mesure 11 pose la tonique do (c2 case 1, d1). Main droite : a buté au 1er temps, i puis m pincés aux 2e et 3e temps.','D\'abord ♩ = 120 en noires, puis ♩ = 144 (♩. = 48). Sol majeur forte, do majeur mezzo forte. Enchaîne les 11 mesures sans arrêt : la mesure 6 arrive au temps, comme le trio après la mesure 32. Ensuite à l\'envers : do majeur puis sol majeur (c\'est le da capo). Chante le nom de la note qui tombe au 1er temps de la mesure 3 et de la mesure 8 : « fa dièse », puis « fa ».','Trois fois de suite à ♩ = 144 : aucune pulsation perdue entre les mesures 5 et 6, aucun fa♯ dans la seconde moitié, aucun fa naturel dans la première.','Le doigt 2 qui retombe en case 2 par habitude dans la mesure 8. La bonne image : en do majeur, le d1 reste « couché » en case 1 sur la 2e corde et la 1re corde (do, puis fa).','gb']],
+ s:[['s1','2. Gamme de sol majeur, deux octaves, en valse','A et B (m1–32)','Une gamme qui « valse » : groupes de trois notes, la 1re appuyée, et un vrai contraste forte / mezzo piano.','Position I. Sol grave (c6 case 3, d3), la (5e à vide), si (c5 case 2, d2), do (c5 case 3, d3), ré (4e à vide), mi (c4 case 2, d2), fa♯ (c4 case 4, d4), sol (3e à vide), la (c3 case 2, d2), si (2e à vide), do (c2 case 1, d1), ré (c2 case 3, d3), mi (1re à vide), fa♯ (c1 case 2, d2), sol (c1 case 3, d3). Puis la descente par le même chemin.','Montée forte, comme A ; descente mezzo piano, comme B. Main droite : a au 1er temps de chaque groupe, i et m ensuite. Les notes à vide ne doivent pas sonner plus fort que les autres. ♩ = 120, puis 144.','Trois aller-retour de suite sans faute à ♩ = 144, avec l\'appui de valse audible sur les cinq premiers temps (sol, do, fa♯, si, mi) et la différence de nuance entre montée et descente.','Le fa♯ grave (c4 case 4) pris avec le d3 : la main se décale et le sol à vide qui suit est retardé.','gs'],
+     ['s2','3. La gamme sur la 1re corde, dans la formule de A','m1–5 et m9–13','Mémoriser les cases du chant de A (2, 3, 5, 7, 8, 10, 12) en jouant la gamme sur une seule corde, avec la vraie formule de main droite.','Chaque mesure : a bute la note du chant sur la 1re corde pendant que p joue le ré grave (4e à vide), puis i pince sol, m pince si (cordes à vide). Gamme sur la 1re corde : mi à vide, fa♯ case 2, sol 3, la 5, si 7, do 8, ré 10, mi 12. Étape 1 : uniquement le d4, qui glisse sans quitter la corde, en relâchant la pression pendant le trajet : c\'est le geste des mesures 2 à 4 (case 12, puis 7, puis 3). Étape 2 : le doigté de la partition pour les cinq notes du thème (ré case 10 d2, mi case 12 d4, si case 7 d4, sol case 3 d4, fa♯ case 2 d3).','Montée puis descente, une note par mesure, ♩ = 120 puis 144. Le trajet du d4 se fait pendant les temps 2 et 3, quand seules les cordes à vide sonnent. Forte, chant nettement au-dessus de l\'accompagnement.','Trois fois de suite à ♩ = 144 : chaque note arrive juste sur le 1er temps, sans glissando audible ni bruit de frottement.','Regarder la main gauche à chaque glissé : regarde la case d\'arrivée dès le 2e temps, puis laisse la main y aller. Certaines notes frottent avec sol et si à vide : c\'est normal, l\'exercice règle le geste et la case.','g1'],
+     ['s3','4. Les accords de sol majeur dans la valse','m17–24 (et m4–7)','Enchaîner les quatre accords de B comme quatre blocs, sans trou entre les mesures.','Plaqués, p-i-m-a ensemble. m17 mi mineur : mi grave (6e à vide), sol et si à vide, si aigu (c1 case 7, d3). m19 la mineur : la (5e à vide), ½ barré V du d1 sur les cordes 1 à 3 (do, mi, la). m21 ré7 : ré (4e à vide), la (c3 case 2, d2), do (c2 case 1, d1), fa♯ (c1 case 2, d3), les trois doigts ensemble. m23 sol : sol grave (c6 case 3, d2), sol et si à vide, sol aigu (c1 case 3, d3).','Chaque accord dure trois temps, mezzo piano, la note du haut (a) plus présente que les autres. Les doigts quittent l\'accord au 3e temps et se posent ensemble sur le suivant. Main gauche seule (sans jouer) cinq fois, puis avec le son, ♩ = 120 puis 144. Ensuite m4–7 : sol, ré7 (deux mesures), sol.','Trois enchaînements m17–24 de suite à ♩ = 144, chaque accord sonnant net au 1er temps, sans corde étouffée.','Le saut du ½ barré V (m20) au ré7 en position I (m21) : c\'est le plus grand déplacement de B. Prépare-le dès le 3e temps de la mesure 20, le d1 sert de guide en glissant de la case 5 vers la case 1.','ga']],
+ d:[['d1','5. Gamme de do majeur, doigtés du trio','m33–39, surtout m38','Une gamme de do qui finit exactement comme la mesure 38 : la, sol, fa égaux, puis le mi de la mesure 39 sans trou.','Do (c5 case 3, d3), ré (4e à vide), mi (c4 case 2, d2), fa (c4 case 3, d3), sol (3e à vide), la (c3 case 2, d2), si (2e à vide), do (c2 case 1, d1), ré (c2 case 3, d4, comme à la mesure 46), mi (1re à vide), fa (c1 case 1, d1), sol (c1 case 3, le d1 glisse depuis la case 1). La (c1 case 5, d4) : la main est alors placée comme à la mesure 38, d1 en case 3, d4 en case 5. Mesure 5 = mesure 38 : la (d4), sol (d1), fa (d1, qui glisse de la case 3 à la case 1), par a-i-m, sur la basse sol à vide tenue. Mesure 6 = mesure 39 : mi à vide sur la basse do (c5 case 3, d3), puis sol et do.','Mezzo forte, crescendo jusqu\'au la, puis diminuendo. ♩ = 120, puis 144. La basse sol de la mesure 5 et la basse do de la mesure 6 sont jouées par p au 1er temps.','Trois fois de suite à ♩ = 144 : la, sol, fa de même durée et de même force, et le do grave de la mesure 6 posé au temps.','Le glissé du d1 de la case 3 à la case 1 trop appuyé : on entend « sol-fa♯-fa ». Le doigt garde le contact avec la corde, mais sans presser.','dc'],
+     ['d2','6. Les accords de do majeur du trio','m33–35 et m46–47','Passer de do à sol7 et retour en ne bougeant que les doigts nécessaires.','Plaqués. m33 do : do grave (c5 case 3, d3), sol à vide, do (c2 case 1, d1), mi à vide. m35 sol7 : ré (4e à vide), sol et si à vide, fa (c1 case 1, d1). Seul geste : le d1 passe de la 2e à la 1re corde dans la même case, le d3 se lève. m46 sol7 de la cadence : sol grave (c6 case 3, d3), ré (c2 case 3, d4), fa (c1 case 1, d1). m47 do : do grave (c5 case 3, d3), mi (c4 case 2, d2), sol à vide, do (c2 case 1, d1). De m46 à m47, le d3 descend d\'une corde (6e → 5e) dans la même case, le d1 passe de la 1re à la 2e corde.','Mezzo forte, chaque accord tenu trois temps. Main gauche seule cinq fois, puis avec le son : m33 → m35 → m33, puis m46 → m47, ♩ = 120 puis 144. Diminuendo sur m46–47, comme dans la partition.','Trois fois de suite à ♩ = 144 : les deux enchaînements sans corde étouffée et sans trou avant le 1er temps.','À la mesure 47, la main droite joue m avant i (sol par m, mi par i) : après les accords plaqués, rejoue m47 avec cette main droite pour ne pas la perdre.','da']],
+ l:[['l1','7. La gamme de la majeur, jouée comme l\'étude','Andantino, toute l\'étude','Une gamme qui chante : triolets égaux, léger appui sur chaque temps, crescendo jusqu\'au la aigu.','Position I, deux octaves, doigtés de la section « La gamme de la majeur » de l\'onglet Étude (portée ci-dessous). En triolets de croches : trois notes par temps, la 1re de chaque triolet à peine appuyée. Main droite i-m-a, comme le débit de l\'arpège de l\'étude.','Montée crescendo, descente diminuendo. Le sol♯ (sensible) tire vers le la : ne le raccourcis pas. ♩ = 48, puis 54 et 60.','Trois aller-retour de suite au palier du jour, triolets égaux à l\'oreille (enregistre-toi une fois pour vérifier) et la tonique la posée à chaque octave.','Accélérer dans la montée. Le métronome de l\'onglet Étude, avec « Faire entendre les triolets », sert de contrôle.','SC'],
+     ['l2','8. La cadence la – ré – mi7 – la dans la formule de l\'étude','m1–4, m15, m23–24','Entendre la tonalité de la majeur se refermer : la septième ré descend sur do♯, la sensible sol♯ monte sur la.','Position I. La : la (5e à vide), la (c3 case 2, d2), do♯ (c2 case 2, d3), mi (1re à vide). Ré : ré (4e à vide), la (c3 case 2, d1), ré (c2 case 3, d3), fa♯ (c1 case 2, d2). Mi7 : mi (6e à vide), sol♯ (c3 case 1, d1), ré (c2 case 3, d3 qui reste en place depuis l\'accord de ré), mi (1re à vide). La : le d3 glisse de la case 3 à la case 2 sur la 2e corde (ré → do♯), le d2 se pose sur la (c3 case 2).','D\'abord plaqué (portée). Puis chaque accord pendant une mesure dans la formule de l\'étude : p-i-m, a-i-m, a-i-m, p-i-m, avec p sur la basse, i sur la 3e corde, m sur la 2e, a sur la 1re. Triolets à ♩ = 48, a plus fort que i et m.','Trois cadences de suite sans arrêt dans la formule à ♩ = 48 : on entend clairement ré → do♯ (m, 2e corde) et sol♯ → la (i, 3e corde).','Ce sont des formes de base. Dans l\'étude, la note du chant change parfois le doigté (m1 : fa♯ en case 2 de la 1re corde au-dessus de l\'accord de la) : c\'est le doigté de ta partition qui fait foi.','lk']]
+};
+const GALL=[].concat(GM.b,GM.s,GM.d,GM.l);
+function renderGam(){if(!S.gm)S.gm={};const t=today();
+ [['gx-b','b'],['gx-s','s'],['gx-d','d'],['gx-l','l']].forEach(([el,k])=>{$(el).innerHTML=GM[k].map(w=>{const d=S.gm[w[0]]||[],m=d.length>=3,done=d.includes(t);return fiche(w,'<span class="note">Réussi '+d.length+' jour(s)'+(m?' · acquis':'')+'</span><button id="gb-'+w[0]+'" data-g="'+w[0]+'"'+(done?' disabled':'')+'>'+(done?'Validé aujourd\'hui':'Critère rempli : valider (+15)')+'</button>',m?' m':'',w[8])}).join('');drawAll($(el))})}
+$('v-gam').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b||b.disabled)return;if(!S.gm)S.gm={};const d=S.gm[b.dataset.g]||(S.gm[b.dataset.g]=[]);if(!d.includes(today()))d.push(today());gain(15);renderGam()});
 /* ---------- journal ---------- */
 function renderLog(){if(!S.log)S.log=[];const t=today();
- if(!$('jp').options.length)$('jp').innerHTML='<optgroup label="Valse">'+VPASS.map(w=>'<option value="V'+w[0]+'">'+esc(w[1]+' ('+w[2]+')')+'</option>').join('')+'<option value="VT">Filage complet</option></optgroup><optgroup label="Andantino">'+WU.map(w=>'<option value="A'+w[0]+'">'+esc(w[1])+'</option>').join('')+SECS.map(x=>'<option value="P'+x[0]+'">'+esc('Phrase '+x[0]+' (m'+x[1]+')')+'</option>').join('')+'</optgroup>';
+ if(!$('jp').options.length)$('jp').innerHTML='<optgroup label="Valse">'+VPASS.map(w=>'<option value="V'+w[0]+'">'+esc(w[1]+' ('+w[2]+')')+'</option>').join('')+'<option value="VT">Filage complet</option></optgroup><optgroup label="Andantino">'+WU.map(w=>'<option value="A'+w[0]+'">'+esc(w[1])+'</option>').join('')+SECS.map(x=>'<option value="P'+x[0]+'">'+esc('Phrase '+x[0]+' (m'+x[1]+')')+'</option>').join('')+'</optgroup><optgroup label="Gammes et accords">'+GALL.map(w=>'<option value="G'+w[0]+'">'+esc(w[1])+'</option>').join('')+'</optgroup>';
  const td=S.log.filter(e=>e.d===t),min=td.reduce((a,e)=>a+(e.m||0),0),wk=new Set(S.log.map(e=>e.d)).size;
  $('jsum').textContent='Aujourd\'hui : '+td.length+' passage(s) noté(s), '+min+' minute(s). Au total : '+S.log.length+' entrée(s) sur '+wk+' jour(s).';
  $('jl').innerHTML=S.log.slice(-30).reverse().map(e=>'<tr><td class="n">'+esc(e.d.slice(8)+'/'+e.d.slice(5,7)+' '+(e.h||''))+'</td><td>'+esc(e.l)+'</td><td class="n">'+esc(e.b)+'</td><td class="n">'+esc(e.o)+' / '+esc(e.n)+'</td><td class="n">'+esc(e.m)+'</td><td>'+esc(e.t||'')+'</td><td><button data-ts="'+esc(e.ts)+'" style="min-height:30px;padding:0 8px;font-size:13px">Retirer</button></td></tr>').join('')||'<tr><td colspan="7" class="note">Aucune entrée pour l\'instant.</td></tr>'}
@@ -668,14 +762,17 @@ $('ja').onclick=()=>{const n=Math.max(1,+$('jn').value||1),o=Math.min(n,Math.max
  S.log.push({ts:Date.now(),d:today(),h:d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}),p:sel.value,l:sel.options[sel.selectedIndex].textContent,b:Math.max(30,+$('jb').value||0),n,o,m:Math.max(1,+$('jm').value||1),t:$('jt').value.trim().slice(0,200)});
  if(S.log.length>400)S.log=S.log.slice(-400);$('jt').value='';const r=o/n;$('jmsg').textContent=r>=0.8?'Noté. Passage solide à ce tempo : monte d\'un palier demain.':r>=0.5?'Noté. Reste à ce tempo jusqu\'à quatre essais justes sur cinq.':'Noté. Moins d\'un essai sur deux : redescends d\'un palier.';$('jmsg').className='msg '+(r>=0.8?'ok':r>=0.5?'':'ko');gain(5);renderLog()};
 $('jl').addEventListener('click',e=>{const b=e.target.closest('button[data-ts]');if(!b)return;S.log=S.log.filter(x=>String(x.ts)!==b.dataset.ts);save();renderLog()});
-function showTab(val){$('v-and').hidden=val;$('v-val').hidden=!val;$('tab-and').setAttribute('aria-selected',String(!val));$('tab-val').setAttribute('aria-selected',String(val));
- $('h1').textContent=val?(V().name||'Valse'):'Andantino';
- $('sub').textContent=val?'Sol majeur, 3/4, ♩. = 72, 48 mesures. Audition le mardi 15 décembre 2026. La partie C (m33–48) d\'abord, chaque jour.':'Matteo Carcassi, 25 Études mélodiques et progressives op. 60, n°3. La majeur, 4/4, 24 mesures.';
- if(val)renderVal();else{drawNeck();drawStaff()}}
-$('tab-and').onclick=()=>{history.replaceState(null,'','#etude');showTab(false)};
-$('tab-val').onclick=()=>{history.replaceState(null,'','#valse');showTab(true)};
-window.addEventListener('hashchange',()=>{if(location.hash==='#journal')return;showTab(location.hash==='#valse'||location.hash.startsWith('#v-'))});
-function boot(){renderLog();drawNotes($('nt-scale'),N.SC);$('tx-scale').innerHTML=ntText(N.SC);V();setPos(pos);renderWU();checkBadges();renderTop();renderPal();setBpm(S.cur);renderSec();renderDay();$('s1').textContent=S.q1s;$('r1').textContent=S.q1best;$('g2').textContent=S.scale;newQ1();newQ3();showTab(location.hash==='#valse'||location.hash.startsWith('#v-'))}
+const hashTab=()=>{const h=location.hash;return h==='#valse'||h.startsWith('#v-')?'val':h==='#gammes'||h.startsWith('#g-')?'gam':'and'};
+function showTab(x){const t=x===true?'val':x===false?'and':x;$('v-and').hidden=t!=='and';$('v-val').hidden=t!=='val';$('v-gam').hidden=t!=='gam';
+ $('tab-and').setAttribute('aria-selected',String(t==='and'));$('tab-val').setAttribute('aria-selected',String(t==='val'));$('tab-gam').setAttribute('aria-selected',String(t==='gam'));
+ $('h1').textContent=t==='val'?(V().name||'Valse'):t==='gam'?'Gammes et accords':'Andantino';
+ $('sub').textContent=t==='val'?'Sol majeur, 3/4, ♩. = 72, 48 mesures. Audition le mardi 15 décembre 2026. La partie C (m33–48) d\'abord, chaque jour.':t==='gam'?'Sol majeur, do majeur et la majeur, travaillés dans les positions, les doigtés et la formule de main droite de la valse et de l\'Andantino. Douze minutes avant le morceau.':'Matteo Carcassi, 25 Études mélodiques et progressives op. 60, n°3. La majeur, 4/4, 24 mesures.';
+ if(t==='val')renderVal();else if(t==='gam')renderGam();else{drawNeck();drawStaff()}}
+$('tab-and').onclick=()=>{history.replaceState(null,'','#etude');showTab('and')};
+$('tab-val').onclick=()=>{history.replaceState(null,'','#valse');showTab('val')};
+$('tab-gam').onclick=()=>{history.replaceState(null,'','#gammes');showTab('gam')};
+window.addEventListener('hashchange',()=>{if(location.hash==='#journal')return;showTab(hashTab())});
+function boot(){renderLog();drawNotes($('nt-scale'),N.SC);$('tx-scale').innerHTML=ntText(N.SC);V();setPos(pos);renderWU();checkBadges();renderTop();renderPal();setBpm(S.cur);renderSec();renderDay();$('s1').textContent=S.q1s;$('r1').textContent=S.q1best;$('g2').textContent=S.scale;newQ1();newQ3();showTab(hashTab())}
 $('cg').onclick=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let c='';const r=new Uint32Array(16);crypto.getRandomValues(r);for(let i=0;i<16;i++)c+=a[r[i]%a.length];$('code').value=c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8,12)+'-'+c.slice(12);syMsg('Code créé : note-le, puis clique sur Synchroniser.')};
 $('cs').onclick=()=>{const c=$('code').value.trim();if(c.length<12){syMsg('Le code doit faire au moins 12 caractères.',false);return}code=c;try{localStorage.setItem(CK,code)}catch(e){}pull()};
 function start(d){load();if(d&&d.xp!==undefined)S=Object.assign(def(),d);boot();$('code').value=code;pull()}
