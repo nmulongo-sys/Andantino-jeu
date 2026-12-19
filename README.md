@@ -6,6 +6,8 @@ Carnet de défis pour travailler l'étude n°3 en la majeur (Andantino), op. 60 
 
 - **Pré-étude** : six échauffements tirés de l'étude (gamme, triolets à vide, chant sur l'arpège, enchaînement la, ré, mi7, basses tenues, passage difficile de B). Chacun rapporte des points et déverrouille les phrases qui l'utilisent.
 - **Quiz** sur les armures et sur les accords de l'étude.
+- **Exemples sonores** : les 24 mesures de l'étude, note pour note (édition Mutopia), jouées par une guitare synthétisée dans le navigateur. Choix du passage ou d'une mesure seule, tempo de ♩ = 30 à 90 (paliers 40 à 72, montée automatique de 2 par tour de boucle), variantes rythmiques de travail (long-court-court, court-court-long, court-long-court, groupé avec arrêt, accords plaqués), plans sonores (équilibre visé, chant exagéré, tout au même niveau, chant seul, chant et basse, sans le chant), clic du métronome.
+- **Bouton « Écouter »** sous chaque portée des fiches (exercices, gammes et accords, passages de la valse), avec tempo et variante rythmique.
 - **Manche interactif** pour rejouer la gamme de la majeur sur deux octaves.
 - **Métronome** avec triolets et paliers à débloquer (♩ = 40 à 72), règle des trois exécutions sans faute.
 - **Sections** notées en étoiles, **séance du jour**, rangs et badges.
@@ -24,4 +26,8 @@ La progression est gardée dans le navigateur, et synchronisée sur Supabase (pr
 
 ## Publication
 
-Fichier unique `index.html`, servi par GitHub Pages depuis la racine de la branche par défaut.
+`index.html`, servi par GitHub Pages depuis la racine de la branche par défaut. `sw.js` (service worker) garde la page et VexFlow en cache : après une première ouverture en ligne, la page et ses exemples sonores fonctionnent sans réseau. La synchronisation Supabase reprend au retour du réseau.
+
+## Journal
+
+- 19/12/2026 : exemples sonores (lecteur de l'étude, boutons « Écouter » sous les portées), mode hors connexion, mesure 23 corrigée dans la carte (chant fa♮ – mi, pas fa♯).
